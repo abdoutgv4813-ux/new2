@@ -131,86 +131,97 @@ test('Pistol, revolver, SMG, AR-X, bullpup, pump shotgun, break-action sawed-off
   }
 });
 
-test('Inspect showcases mechanics across every weapon class with aaa-gun-skills motion gates', () => {
+test('Inspect showcases prompt-faithful mechanics and exact durations across every weapon class', () => {
   const FPS = 30;
-  const DUR = 4.2;
-  const N = Math.round(DUR * FPS);
   const inspectCases = [
-    ['ar', 'ar_2', 'chargePull'],
-    ['pistol', 'pst_std', 'chargePull'],
-    ['revolver', 'rev_cannon', 'cylSwingNorm'],
-    ['smg', 'smg_2', 'chargePull'],
-    ['bullpup', 'bullpup_1', 'chargePull'],
-    ['shotgun', 'sg_pump', 'pumpPullNorm'],
-    ['shotgun_break', 'sg_sawed', 'barrelBreakNorm'],
-    ['sniper', 'sn_1', 'boltLiftNorm']
+    ['ar', 'ar_2', 4.0],
+    ['pistol', 'pst_std', 3.0],
+    ['revolver', 'rev_cannon', 4.0],
+    ['smg', 'smg_2', 3.6],
+    ['bullpup', 'bullpup_1', 4.0],
+    ['shotgun', 'sg_pump', 5.5],
+    ['shotgun_break', 'sg_sawed', 4.6],
+    ['sniper', 'sn_1', 7.0]
   ];
-  for (const [prof, cid, field] of inspectCases) {
-    let peak = 0;
+  for (const [prof, cid, expectedDur] of inspectCases) {
+    const dur = wa.getInspectDurationSec(prof, cid);
+    assert.equal(dur, expectedDur, `${cid} inspect duration must be ${expectedDur}s`);
+    const N = Math.round(dur * FPS);
     let maxPz = -Infinity;
     let maxStepCm = 0;
-    let holdFr = 0;
-    let rfMin = Infinity, rfMax = -Infinity;
-    let lhActive = 0;
-    let peakDegS = 0;
-    const speeds = [0];
+    let maxSpin = 0;
+    let maxMag = 0;
+    let maxCyl = 0;
+    let maxBrk = 0;
+    let maxPump = 0;
+    let maxCharge = 0;
+    let balanceFrames = 0;
+    let sawBullets = false;
+    let sawTossShell = false;
+    let sawPortShells = false;
+    let sawPalmShow = false;
+    let sawFingerFlex = false;
     let prev = null;
+
     for (let i = 0; i <= N; i++) {
       const s = wa.sampleInspect(prof, cid, i / N);
       if (i > 0 && i < N) {
         assert.equal(s.active, true);
         assertFiniteSample(s, `inspect:${cid}@${i}`);
       }
-      peak = Math.max(peak, s[field] || 0);
       maxPz = Math.max(maxPz, s.weaponPosOffset.z);
-      const rf = s.rightFingerShift || 0;
-      rfMin = Math.min(rfMin, rf);
-      rfMax = Math.max(rfMax, rf);
-      if (s.leftHandMode && s.leftHandMode !== 'rest') lhActive++;
+      maxSpin = Math.max(maxSpin, Math.abs(s.weaponSpinRad || 0));
+      maxMag = Math.max(maxMag, Math.hypot(s.magOffsetM.x, s.magOffsetM.y, s.magOffsetM.z));
+      maxCyl = Math.max(maxCyl, s.cylSwingNorm || 0);
+      maxBrk = Math.max(maxBrk, s.barrelBreakNorm || 0);
+      maxPump = Math.max(maxPump, s.pumpPullNorm || 0);
+      maxCharge = Math.max(maxCharge, s.chargePull || 0);
+      if (s.stage === 'balanceMuzzle') balanceFrames++;
+      if (s.showBullets) sawBullets = true;
+      if (s.tossShellVisible) sawTossShell = true;
+      if (s.showPortShells) sawPortShells = true;
+      if (s.leftHandMode === 'palmShow') sawPalmShow = true;
+      if (s.leftFingerMode === 'flex') sawFingerFlex = true;
       if (prev) {
-        const dp = Math.hypot(
+        const stepCm = Math.hypot(
           s.weaponPosOffset.x - prev.weaponPosOffset.x,
           s.weaponPosOffset.y - prev.weaponPosOffset.y,
           s.weaponPosOffset.z - prev.weaponPosOffset.z
-        );
-        const dr = Math.hypot(
-          s.weaponRotOffsetRad.x - prev.weaponRotOffsetRad.x,
-          s.weaponRotOffsetRad.y - prev.weaponRotOffsetRad.y,
-          s.weaponRotOffsetRad.z - prev.weaponRotOffsetRad.z
-        );
-        const stepCm = dp * 100;
-        const v = stepCm * FPS;
-        const degS = dr * (180 / Math.PI) * FPS;
+        ) * 100;
         maxStepCm = Math.max(maxStepCm, stepCm);
-        peakDegS = Math.max(peakDegS, degS);
-        speeds.push(v + dr * FPS * 25);
-        if (degS < 18 && v < 8) holdFr++;
       }
       prev = s;
     }
-    let moves = 0, inPeak = false, peakVal = 0;
-    for (let i = 1; i < speeds.length; i++) {
-      const sp = speeds[i];
-      if (!inPeak) {
-        if (sp > 12) { inPeak = true; peakVal = sp; moves++; }
-      } else {
-        if (sp > peakVal) peakVal = sp;
-        else if (sp < peakVal * 0.4 || sp <= 12) { inPeak = false; peakVal = 0; }
-      }
-    }
-    assert.ok(peak > 0.8, `${cid} inspect must actuate ${field}`);
-    assert.ok(maxPz <= 0.032 + 1e-6, `${cid} inspect must clear camera`);
+
+    assert.ok(maxPz <= 0.032 + 1e-6, `${cid} inspect must clear camera (maxPz=${maxPz})`);
     assert.ok(maxStepCm <= 6, `${cid} inspect max step (${maxStepCm.toFixed(2)} cm) must stay <= 6 cm`);
-    assert.ok(moves >= 8, `${cid} inspect must have >= 8 distinct moves (got ${moves})`);
-    assert.ok(peakDegS >= 400, `${cid} inspect peak turn rate (${peakDegS.toFixed(0)} deg/s) must be >= 400 deg/s`);
-    assert.ok(holdFr >= 20, `${cid} inspect must include clear holds (got ${holdFr} frames)`);
-    assert.ok(lhActive >= 15, `${cid} inspect must drive left-hand beats (got ${lhActive} frames)`);
-    assert.ok(rfMax - rfMin >= 0.5, `${cid} inspect must flex firing-hand grip`);
+    assert.equal(wa.sampleInspect(prof, cid, 0).active, false);
     assert.equal(wa.sampleInspect(prof, cid, 1).active, false);
+
+    if (prof === 'ar' || prof === 'bullpup') {
+      assert.ok(maxMag > 0.3, `${cid} inspect must remove/toss magazine`);
+      assert.ok(sawPalmShow && sawFingerFlex, `${cid} inspect must flex fingers and show open palm`);
+    } else if (prof === 'smg') {
+      assert.ok(maxMag > 0.1 && maxCharge > 0.8, `${cid} SMG inspect must drop mag and cycle bolt`);
+    } else if (prof === 'pistol') {
+      assert.ok(maxSpin >= Math.PI * 5.9, `${cid} pistol inspect must spin 3x`);
+    } else if (prof === 'revolver') {
+      assert.ok(maxCyl > 0.9, `${cid} revolver inspect must swing cylinder open`);
+    } else if (prof === 'sniper') {
+      const balSec = balanceFrames / FPS;
+      assert.ok(balSec >= 1.3 && balSec <= 1.75, `${cid} sniper must balance mag on muzzle ~1.5s (got ${balSec.toFixed(2)}s)`);
+      assert.ok(sawBullets, `${cid} sniper inspect must show bullets to camera`);
+      assert.ok(maxMag > 0.4, `${cid} sniper inspect must toss & reinsert mag`);
+    } else if (prof === 'shotgun') {
+      assert.ok(sawPortShells && sawTossShell, `${cid} shotgun inspect must show shells and toss red shell`);
+      assert.ok(maxPump > 0.8, `${cid} shotgun inspect must rack action`);
+    } else if (prof === 'shotgun_break') {
+      assert.ok(maxBrk > 0.8 && sawPortShells && sawTossShell, `${cid} sawed-off inspect must break barrel & toss shell`);
+    }
   }
 });
 
-test('Draw action drives left-hand control checks with exact zero endpoints across all 21 firearms', () => {
+test('Draw action drives per-weapon choreography with exact zero endpoints across all 21 firearms', () => {
   const profById = {
     pst_std: 'pistol', pst_classic: 'pistol', pst_match: 'pistol', pst_heavy: 'pistol',
     rev_mk1: 'revolver', rev_frontier: 'revolver', rev_cannon: 'revolver',
@@ -221,6 +232,10 @@ test('Draw action drives left-hand control checks with exact zero endpoints acro
   };
   for (const cid of ALL_21_CATALOG_IDS) {
     const prof = profById[cid];
+    const timings = wa.getDrawTimings(prof, cid);
+    assert.ok(timings && timings.totalSec >= 0.7 && timings.totalSec <= 1.1, `${cid} draw timing out of range`);
+    assert.ok(Math.abs(timings.dropOutSec + timings.riseInSec - timings.totalSec) < 1e-6);
+
     for (const empty of [false, true]) {
       const f0 = wa.sampleDrawAction(prof, cid, 0, empty);
       const f1 = wa.sampleDrawAction(prof, cid, 1, empty);
@@ -228,26 +243,80 @@ test('Draw action drives left-hand control checks with exact zero endpoints acro
       assert.equal(f1.active, false, `${cid} draw must be inactive at 1`);
       assert.equal(f0.weaponPosOffset.x, 0);
       assert.equal(f1.weaponPosOffset.y, 0);
-      let sawLh = false, sawOpen = false, sawBolt = false, maxStepCm = 0, prev = f0;
-      for (let i = 1; i <= 14; i++) {
-        const s = wa.sampleDrawAction(prof, cid, i / 14, empty);
+
+      let sawLh = false, sawRh = false, maxSpin = 0, maxCharge = 0, maxLift = 0, maxPump = 0, maxCyl = 0, maxBrk = 0;
+      let maxStepCm = 0, prev = null;
+      for (let i = 1; i <= 19; i++) {
+        const s = wa.sampleDrawAction(prof, cid, i / 20, empty);
         assertFiniteSample(s, `draw:${cid}:${empty}@${i}`);
         if (s.leftHandMode !== 'rest' && s.leftHandBlend > 0.5) sawLh = true;
-        if (s.leftFingerMode === 'open') sawOpen = true;
-        if (s.leftFingerMode === 'bolt') sawBolt = true;
-        if (prof === 'sniper') assert.equal(s.boltLiftNorm, 0, `${cid} draw must not float bolt without hand`);
-        if (prof === 'revolver') assert.equal(s.hammerCockNorm, 0, `${cid} draw must not float hammer without hand`);
-        const dp = Math.hypot(
-          s.weaponPosOffset.x - prev.weaponPosOffset.x,
-          s.weaponPosOffset.y - prev.weaponPosOffset.y,
-          s.weaponPosOffset.z - prev.weaponPosOffset.z
-        );
-        maxStepCm = Math.max(maxStepCm, dp * 100);
+        if (s.rightHandMode !== 'rest' && s.rightHandBlend > 0.5) sawRh = true;
+        maxSpin = Math.max(maxSpin, Math.abs(s.weaponSpinRad || 0));
+        maxCharge = Math.max(maxCharge, s.chargePull || 0);
+        maxLift = Math.max(maxLift, s.boltLiftNorm || 0);
+        maxPump = Math.max(maxPump, s.pumpPullNorm || 0);
+        maxCyl = Math.max(maxCyl, s.cylSwingNorm || 0);
+        maxBrk = Math.max(maxBrk, s.barrelBreakNorm || 0);
+        if (prev) {
+          const dp = Math.hypot(
+            s.weaponPosOffset.x - prev.weaponPosOffset.x,
+            s.weaponPosOffset.y - prev.weaponPosOffset.y,
+            s.weaponPosOffset.z - prev.weaponPosOffset.z
+          );
+          maxStepCm = Math.max(maxStepCm, dp * 100);
+        }
         prev = s;
       }
-      assert.ok(sawLh, `${cid} draw must engage left hand`);
-      assert.ok(sawOpen && sawBolt, `${cid} draw must open then close left fingers`);
-      assert.ok(maxStepCm <= 6, `${cid} draw max step (${maxStepCm.toFixed(2)} cm) must stay <= 6 cm`);
+
+      assert.ok(maxStepCm <= 6, `${cid} draw internal max step (${maxStepCm.toFixed(2)} cm) must stay <= 6 cm`);
+      if (prof === 'pistol') {
+        assert.ok(maxSpin >= Math.PI * 1.95 && maxCharge > 0.8 && sawLh, `${cid} pistol draw must flip 360 and rack slide`);
+      } else if (prof === 'sniper') {
+        assert.ok(sawRh && maxLift > 0.8 && maxCharge > 0.8, `${cid} sniper draw must work bolt with right hand`);
+      } else if (prof === 'shotgun') {
+        assert.ok(sawLh && maxPump > 0.8, `${cid} pump shotgun draw must rack pump`);
+      } else if (prof === 'shotgun_break') {
+        assert.ok(sawLh && maxBrk > 0.25, `${cid} break shotgun draw must close breech`);
+      } else if (prof === 'revolver') {
+        assert.ok(sawLh && maxCyl > 0.25, `${cid} revolver draw must flick cylinder shut`);
+      } else {
+        assert.ok(sawLh && maxCharge > 0.7, `${cid} rifle/SMG draw must pull charging handle`);
+      }
+    }
+  }
+});
+
+test('Draw and inspect sound cues map strictly to existing reload MP3 segments', () => {
+  const cases = [
+    ['ar', 'ar_2', 'ar_reload.mp3'],
+    ['ar', 'ar_x', 'AR_reload_2.mp3'],
+    ['smg', 'smg_2', 'smg_reload.mp3'],
+    ['pistol', 'pst_std', 'pistol_reload.mp3'],
+    ['revolver', 'rev_mk1', 'revolver_reload.mp3'],
+    ['sniper', 'sn_1', 'sniper_reload.mp3'],
+    ['sniper', 'sn_3', 'sniper_reload_2.mp3'],
+    ['shotgun', 'sg_pump', 'shotgun_reload.mp3'],
+    ['shotgun', 'sg_hunter', 'shotgun_reload_3.mp3'],
+    ['shotgun_break', 'sg_sawed', 'shotgun_reload.mp3']
+  ];
+  for (const [prof, cid, expectedFile] of cases) {
+    const dcues = wa.collectDrawSoundCues(0, 1, prof, cid);
+    assert.ok(dcues.length >= 1, `${cid} draw must emit reload-segment cue`);
+    for (const c of dcues) {
+      const seg = wa.resolveReloadAudioSegment(c, prof, cid);
+      assert.ok(seg && seg.file === expectedFile, `${cid} draw cue ${c} must resolve to ${expectedFile} (got ${seg && seg.file})`);
+      assert.ok(seg.start >= 0 && seg.dur > 0 && Number.isFinite(seg.gain));
+    }
+    const icues = wa.collectInspectSoundCues(0, 1, prof, cid);
+    if (prof === 'pistol') {
+      assert.equal(icues.length, 0, 'Pistol inspect spin/admire must remain silent');
+    } else {
+      assert.ok(icues.length >= 2, `${cid} inspect must emit mechanism cues`);
+      for (const c of icues) {
+        const seg = wa.resolveReloadAudioSegment(c, prof, cid);
+        assert.ok(seg && seg.file === expectedFile, `${cid} inspect cue ${c} must resolve to ${expectedFile}`);
+        assert.ok(seg.start >= 0 && seg.dur > 0 && Number.isFinite(seg.gain));
+      }
     }
   }
 });

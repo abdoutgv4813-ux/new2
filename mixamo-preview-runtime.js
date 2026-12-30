@@ -204,12 +204,12 @@
   var _liveDraftOverride = null;
   var _tunerStateChangedCb = null;
   var _buildInfo = {
-    version: 'v1.6.8',
-    label: 'Collision Fixes (Stairs, OBB Gaps, Shelter Crates & Debug Mode)',
-    buildTime: '2026-12-30T18:26:00Z',
-    buildDisplay: '2026-12-30 18:26 UTC',
-    buildStamp: '20261230-1826Z',
-    zipFilename: 'polygun-tactical-ops-v1.6.8-20261230-1826Z.zip',
+    version: 'v1.6.9',
+    label: 'FPP Weapon Draw, Idle Inspect & Reload-Segment Mechanism Audio',
+    buildTime: '2026-12-30T19:00:00Z',
+    buildDisplay: '2026-12-30 19:00 UTC',
+    buildStamp: '20261230-1900Z',
+    zipFilename: 'polygun-tactical-ops-v1.6.9-20261230-1900Z.zip',
   };
 
   function httpNoCacheSuffix() {
