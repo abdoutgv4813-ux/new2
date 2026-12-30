@@ -42,7 +42,7 @@ function readBuildInfo() {
   try {
     const raw = fs.readFileSync(BUILD_INFO_PATH, 'utf8');
     const parsed = JSON.parse(raw);
-    const version = String(parsed.version || 'v1.6.9').replace(/[^a-zA-Z0-9._-]/g, '');
+    const version = String(parsed.version || 'v1.6.12').replace(/[^a-zA-Z0-9._-]/g, '');
     const buildTime = String(parsed.buildTime || new Date().toISOString());
     const buildDisplay = String(parsed.buildDisplay || buildTime.replace('T', ' ').slice(0, 16) + ' UTC');
     const buildStamp = String(parsed.buildStamp || buildTime.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z').slice(0, 14)).replace(/[^a-zA-Z0-9._-]/g, '');
@@ -53,12 +53,12 @@ function readBuildInfo() {
     const now = new Date().toISOString();
     const stamp = now.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z').slice(0, 14);
     return {
-      version: 'v1.6.9',
-      label: 'FPP Weapon Draw, Idle Inspect & Reload-Segment Mechanism Audio',
+      version: 'v1.6.12',
+      label: 'Phase 1: Pistol Draw, Standing Spin & Sprint Slide-Check',
       buildTime: now,
       buildDisplay: now.replace('T', ' ').slice(0, 16) + ' UTC',
       buildStamp: stamp,
-      zipFilename: `polygun-tactical-ops-v1.6.9-${stamp}.zip`,
+      zipFilename: `polygun-tactical-ops-v1.6.12-${stamp}.zip`,
     };
   }
 }
@@ -147,15 +147,19 @@ function applyNoStoreHeaders(res) {
 const staticMediaOpts = {
   index: false,
   maxAge: 0,
-  etag: false,
-  lastModified: false,
+  etag: true,
+  lastModified: true,
   setHeaders: (res, filePath) => {
     if (/\.(html|htm|js|mjs|json)$/i.test(filePath) || /verify_shots/i.test(filePath)) {
       applyNoStoreHeaders(res);
     } else if (/\.mp4$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'no-cache');
-    } else if (/\.(glb|mp3|jpg|jpeg|png|webp|wasm)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=86400, immutable');
+    } else if (/\.glb$/i.test(filePath)) {
+      res.setHeader('Content-Type', 'model/gltf-binary');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    } else if (/\.(mp3|jpg|jpeg|png|webp|wasm)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
     }
   },
 };
@@ -165,7 +169,6 @@ function serveEntryHtml(req, res) {
   const tag = `${info.version}_${info.buildStamp}`;
   const cookies = String(req.headers.cookie || '');
   if (!cookies.includes(`pg_build=${tag}`)) {
-    res.setHeader('Clear-Site-Data', '"cache"');
     res.setHeader('Set-Cookie', `pg_build=${tag}; Path=/; Max-Age=31536000; SameSite=None; Secure`);
   }
   applyNoStoreHeaders(res);
