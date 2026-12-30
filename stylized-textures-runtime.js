@@ -1546,22 +1546,40 @@
               const center = new T.Vector3();
               box.getSize(size);
               box.getCenter(center);
-              if (size.x > 0.15 && size.y > 0.15 && size.z > 0.15) {
-                const kind = choosePropReplacementKind(meshName, replaceIdx, size.x, size.y, size.z);
+              let pW = size.x, pH = size.y, pD = size.z, pYaw = 0;
+              if (mesh.geometry) {
+                if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+                const bb = mesh.geometry.boundingBox;
+                const el = mesh.matrixWorld && mesh.matrixWorld.elements;
+                if (bb && el) {
+                  const lx = Math.hypot(el[0], el[1], el[2]);
+                  const ly = Math.hypot(el[4], el[5], el[6]);
+                  const lz = Math.hypot(el[8], el[9], el[10]);
+                  if (lx > 1e-5 && ly > 1e-5 && lz > 1e-5 && Math.abs(el[5] / ly) > 0.98) {
+                    pW = (bb.max.x - bb.min.x) * lx;
+                    pH = (bb.max.y - bb.min.y) * ly;
+                    pD = (bb.max.z - bb.min.z) * lz;
+                    pYaw = Math.atan2(-el[2], el[0]);
+                  }
+                }
+              }
+              if (pW > 0.15 && pH > 0.15 && pD > 0.15) {
+                const kind = choosePropReplacementKind(meshName, replaceIdx, pW, pH, pD);
                 let prop;
                 if (kind === "crate") {
-                  prop = buildBeveledCrate(size.x, size.y, size.z, propMats, T);
+                  prop = buildBeveledCrate(pW, pH, pD, propMats, T);
                 } else if (kind === "barrel") {
-                  prop = buildBeveledBarrel(size.x, size.y, size.z, propMats, T, replaceIdx);
+                  prop = buildBeveledBarrel(pW, pH, pD, propMats, T, replaceIdx);
                 } else if (kind === "hay_bale") {
-                  prop = buildHayBale(size.x, size.y, size.z, propMats, T);
+                  prop = buildHayBale(pW, pH, pD, propMats, T);
                 } else if (kind === "fence") {
-                  prop = buildStylizedFence(size.x, size.y, size.z, propMats, T);
+                  prop = buildStylizedFence(pW, pH, pD, propMats, T);
                 } else {
-                  prop = buildStylizedTyreStack(size.x, size.y, size.z, propMats, T, tyreGeoCache);
+                  prop = buildStylizedTyreStack(pW, pH, pD, propMats, T, tyreGeoCache);
                 }
                 prop.name = `Prop_${kind}_${meshName}`;
                 prop.position.set(center.x, box.min.y, center.z);
+                if (pYaw) prop.rotation.y = pYaw;
                 propsGroup.add(prop);
                 mesh.visible = false;
                 stats.propsReplacedTotal++;

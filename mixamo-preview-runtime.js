@@ -204,12 +204,12 @@
   var _liveDraftOverride = null;
   var _tunerStateChangedCb = null;
   var _buildInfo = {
-    version: 'v1.6.6',
-    label: 'All 21 Weapons FPP Animations',
-    buildTime: '2026-12-30T16:15:00Z',
-    buildDisplay: '2026-12-30 16:15 UTC',
-    buildStamp: '20261230-1615Z',
-    zipFilename: 'polygun-tactical-ops-v1.6.6-20261230-1615Z.zip',
+    version: 'v1.6.8',
+    label: 'Collision Fixes (Stairs, OBB Gaps, Shelter Crates & Debug Mode)',
+    buildTime: '2026-12-30T18:26:00Z',
+    buildDisplay: '2026-12-30 18:26 UTC',
+    buildStamp: '20261230-1826Z',
+    zipFilename: 'polygun-tactical-ops-v1.6.8-20261230-1826Z.zip',
   };
 
   function httpNoCacheSuffix() {

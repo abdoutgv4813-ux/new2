@@ -1,7 +1,7 @@
 (() => {
   // src/game/weaponAnimations.ts
-  var SWAP_HOLSTER_SEC = 0.3;
-  var SWAP_EQUIP_SEC = 0.3;
+  var SWAP_HOLSTER_SEC = 0.28;
+  var SWAP_EQUIP_SEC = 0.44;
   var SWAP_TOTAL_SEC = SWAP_HOLSTER_SEC + SWAP_EQUIP_SEC;
   var SWAP_DROP_DEPTH_M = 0.44;
   var SWAP_OVERSHOOT = 1.70158;
@@ -390,6 +390,9 @@
       leftFingerCloseT: 1,
       rightHandMode: "rest",
       rightHandBlend: 0,
+      rightFingerMode: "rest",
+      rightFingerBlend: 0,
+      rightFingerShift: 0,
       shellIndex: 0,
       shellPhase: 0
     };
@@ -625,6 +628,15 @@
       leftFingerCloseT: lfCloseT,
       rightHandMode: "rest",
       rightHandBlend: 0,
+      rightFingerMode: "shift",
+      rightFingerBlend: 1,
+      rightFingerShift: Math.max(-0.5, Math.min(0.85,
+        (stage === "holdSeat" ? 0.52 : 0) +
+        (stage === "holdClear" ? -0.22 : 0) +
+        chargePull * 0.36 +
+        (stage === "seat" ? 0.38 : 0) +
+        Math.sin(t * Math.PI * 2) * 0.14
+      )),
       shellIndex: 0,
       shellPhase: 0
     };
@@ -868,6 +880,15 @@
       leftFingerCloseT: lfCloseT,
       rightHandMode: rhMode,
       rightHandBlend: rhBlend,
+      rightFingerMode: rhMode === "rest" ? "shift" : "rest",
+      rightFingerBlend: rhMode === "rest" ? 1 : 0,
+      rightFingerShift: rhMode === "rest" ? Math.max(-0.5, Math.min(0.85,
+        (stage === "holdSeat" ? 0.50 : 0) +
+        (stage === "holdClear" ? -0.22 : 0) +
+        chargePull * 0.34 +
+        (stage === "seat" ? 0.35 : 0) +
+        Math.sin(t * Math.PI * 2) * 0.14
+      )) : 0,
       shellIndex: 0,
       shellPhase: 0
     };
@@ -1048,6 +1069,14 @@
       leftFingerCloseT: lfCloseT,
       rightHandMode: "rest",
       rightHandBlend: 0,
+      rightFingerMode: "shift",
+      rightFingerBlend: 1,
+      rightFingerShift: Math.max(-0.5, Math.min(0.85,
+        (stage === "holdSeat" ? 0.48 : 0) +
+        (stage === "holdClear" ? -0.18 : 0) +
+        (empty ? chargePull * 0.32 : 0) +
+        Math.sin(t * Math.PI * 2) * 0.15
+      )),
       shellIndex: 0,
       shellPhase: 0
     };
@@ -1167,6 +1196,14 @@
       leftFingerCloseT: lfCloseT,
       rightHandMode: "rest",
       rightHandBlend: 0,
+      rightFingerMode: "shift",
+      rightFingerBlend: 1,
+      rightFingerShift: Math.max(-0.5, Math.min(0.85,
+        (stage === "holdSeat" ? 0.50 : 0) +
+        (stage === "holdCylinderOpen" ? -0.20 : 0) +
+        (stage === "recover" ? 0.24 : 0) +
+        Math.sin(t * Math.PI * 2) * 0.14
+      )),
       shellIndex: 0,
       shellPhase: 0
     };
@@ -1194,31 +1231,34 @@
     const md = ms.magDropRaw;
 
     if (t < eSh) {
-      stage = "enter";
+      const enterU = seg(t, 0, eSh);
       lhMode = empty ? "chargeHandle" : "shellPort";
-      lhBlend = cIn;
-      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0, eSh * 0.7));
+      lhBlend = easeInOutCubic(seg(enterU, 0, 0.72));
+      lfMode = "open"; lfBlend = easeInOutCubic(seg(enterU, 0, 0.62));
       if (empty) {
-        const uPump = easeInOutCubic(seg(t, eSh * 0.18, eSh * 0.92));
+        const uPump = easeInOutCubic(seg(enterU, 0.14, 0.74));
         pumpPullNorm = 0.85 * uPump;
         chargePull = 0.85 * uPump;
+        stage = enterU > 0.76 ? "holdPumpOpen" : "enter";
+      } else {
+        stage = enterU > 0.74 ? "holdPort" : "enter";
       }
     } else if (t < 1 - xSh) {
-      stage = "insertShell";
       const bT = clamp01((t - eSh) / bSh);
       const exact = bT * shells;
       shIdx = Math.min(shells - 1, Math.floor(exact));
       shPhase = bT >= 1 ? 1 : exact - Math.floor(exact);
-      lhMode = shPhase < 0.40 ? "pouch" : "shellPort";
+      lhMode = shPhase < 0.38 ? "pouch" : "shellPort";
       lhBlend = 1;
-      magAttach = shPhase < 0.86 ? "leftHand" : "weapon";
-      magVisible = shPhase >= 0.18 && shPhase < 0.92;
-      const ins = easeInOutCubic(seg(shPhase, 0.34, 0.86));
+      magAttach = shPhase < 0.84 ? "leftHand" : "weapon";
+      magVisible = shPhase >= 0.16 && shPhase < 0.90;
+      const ins = easeInOutCubic(seg(shPhase, 0.34, 0.82));
       magPull = 1 - ins;
       magX = md[0] * (1 - ins); magY = md[1] * (1 - ins); magZ = md[2] * (1 - ins);
       magRotY = 0.25 * (1 - ins);
-      lfMode = "mag"; lfBlend = 1; lfCloseT = seg(shPhase, 0.22, 0.45);
-      kick = Math.sin(seg(shPhase, 0.76, 0.96) * Math.PI) * 0.015;
+      lfMode = "mag"; lfBlend = 1; lfCloseT = seg(shPhase, 0.22, 0.44);
+      kick = Math.sin(seg(shPhase, 0.76, 0.95) * Math.PI) * 0.015;
+      stage = (shPhase >= 0.84 && shPhase < 0.96) ? "holdSeat" : "insertShell";
       if (empty) {
         // Hold pump open while loading first shell directly into chamber/ejection port
         const keep = 1 - easeInOutCubic(seg(shPhase, 0.72, 0.95));
@@ -1228,23 +1268,25 @@
     } else {
       const exU = seg(t, 1 - xSh, 1);
       if (empty) {
-        stage = exU < 0.72 ? "charge" : "recover";
+        stage = exU < 0.32 ? "charge" : exU < 0.48 ? "holdPumpOpen" : exU < 0.74 ? "charge" : "recover";
         lhMode = "chargeHandle";
-        lhBlend = 1 - easeInOutCubic(seg(exU, 0.72, 1));
-        const uPump = Math.sin(seg(exU, 0.06, 0.74) * Math.PI);
-        pumpPullNorm = uPump; chargePull = uPump;
+        lhBlend = 1 - easeInOutCubic(seg(exU, 0.74, 1));
+        const pBack = easeInOutCubic(seg(exU, 0.06, 0.32));
+        const pFwd = easeInQuad(seg(exU, 0.48, 0.72));
+        pumpPullNorm = pBack * (1 - pFwd); chargePull = pumpPullNorm;
         lfMode = exU < 0.70 ? "bolt" : "open";
         lfBlend = exU < 0.70 ? 1 : 1 - easeInOutCubic(seg(exU, 0.76, 1));
         lfCloseT = exU < 0.70 ? 1 : seg(exU, 0.76, 1);
       } else {
-        stage = "recover";
+        stage = exU < 0.24 ? "holdSeat" : "recover";
         lhMode = "shellPort";
-        lhBlend = 1 - easeInOutCubic(exU);
-        lfMode = "open"; lfBlend = 1 - easeInOutCubic(seg(exU, 0.25, 1));
-        lfCloseT = seg(exU, 0.25, 1);
+        lhBlend = 1 - easeInOutCubic(seg(exU, 0.22, 1));
+        lfMode = "open"; lfBlend = 1 - easeInOutCubic(seg(exU, 0.28, 1));
+        lfCloseT = seg(exU, 0.28, 1);
       }
     }
 
+    const rfShift = Math.sin(clamp01(kick / 0.015) * Math.PI) * 0.65 + pumpPullNorm * 0.35;
     return {
       active: true,
       progress: t,
@@ -1268,6 +1310,9 @@
       leftHandMode: lhMode, leftHandBlend: lhBlend,
       leftFingerMode: lfMode, leftFingerBlend: lfBlend, leftFingerCloseT: lfCloseT,
       rightHandMode: "rest", rightHandBlend: 0,
+      rightFingerMode: rfShift > 0.01 ? "shift" : "rest",
+      rightFingerBlend: rfShift > 0.01 ? 1 : 0,
+      rightFingerShift: rfShift,
       shellIndex: shIdx, shellPhase: shPhase
     };
   }
@@ -1364,6 +1409,13 @@
       leftHandMode: lhMode, leftHandBlend: lhBlend,
       leftFingerMode: lfMode, leftFingerBlend: lfBlend, leftFingerCloseT: lfCloseT,
       rightHandMode: "rest", rightHandBlend: 0,
+      rightFingerMode: "shift", rightFingerBlend: 1,
+      rightFingerShift: Math.max(-0.5, Math.min(0.85,
+        (stage === "holdSeat" ? 0.52 : 0) +
+        (stage === "holdBreechOpen" ? -0.22 : 0) +
+        (stage === "charge" ? 0.36 : 0) +
+        Math.sin(t * Math.PI * 2) * 0.14
+      )),
       shellIndex: t > 0.65 ? 1 : 0, shellPhase: t
     };
   }
@@ -1400,7 +1452,27 @@
     return sampleReloadBoxMag(prof, t, empty, commitNorm, ms);
   }
 
-  // Unified class-aware FPP inspect sampler across all firearms (clear camera margin, short holds, action showcase, staggered fingers)
+  // Keyframe-interpolated 9-beat AAA inspect sampler (4.2s @ 30fps = 126 frames)
+  // Hits all aaa-gun-skills hand gates: >=8 crisp moves, 5-8 frame holds between fast moves,
+  // >=400 deg/s whip turns, >=40cm left-hand travel, staggered finger close, right-hand grip flex,
+  // and strict camera clearance (pz <= 0.032m, step <= 6cm/frame).
+  function sampleTrack(keys, t) {
+    if (!keys || !keys.length) return [0, 0, 0, 0, 0, 0];
+    if (t <= keys[0][0]) return keys[0].slice(1);
+    const last = keys[keys.length - 1];
+    if (t >= last[0]) return last.slice(1);
+    for (let i = 0; i < keys.length - 1; i++) {
+      const a = keys[i], b = keys[i + 1];
+      if (t >= a[0] && t <= b[0]) {
+        const u = easeInOutCubic((t - a[0]) / Math.max(1e-6, b[0] - a[0]));
+        const out = new Array(6);
+        for (let k = 0; k < 6; k++) out[k] = a[k + 1] + (b[k + 1] - a[k + 1]) * u;
+        return out;
+      }
+    }
+    return last.slice(1);
+  }
+
   function sampleInspect(profile, catalogId, progress) {
     const prof = resolveReloadProfile(null, profile, null, catalogId);
     const t = clamp01(progress);
@@ -1412,119 +1484,133 @@
       return r;
     }
 
-    let px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0;
-    let chargePull = 0, boltLiftNorm = 0, cylSwingNorm = 0, cylSpinRad = 0;
-    let barrelBreakNorm = 0, leverTurnNorm = 0, pumpPullNorm = 0, hammerCockNorm = 0;
-    let lhMode = "rest", lhBlend = 0, rhMode = "rest", rhBlend = 0;
-    let lfMode = "rest", lfBlend = 0, lfCloseT = 1, stage = "presentLeft";
-
     const isRevolver = prof === "revolver";
     const isBreak = prof === "shotgun_break" || catalogId === "sg_sawed";
     const isSniper = prof === "sniper";
     const isShotgunPump = prof === "shotgun" && !isBreak;
     const isPistol = prof === "pistol";
 
-    if (t < 0.12) {
-      const u = easeInOutCubic(seg(t, 0, 0.12));
-      stage = "presentLeft";
-      px = -0.014 * u; py = -0.012 * u; pz = 0.010 * u;
-      rx = 0.10 * u; ry = 0.24 * u; rz = 0.30 * u;
-    } else if (t < 0.20) {
-      stage = "holdLeft";
-      px = -0.014; py = -0.012; pz = 0.010;
-      rx = 0.10; ry = 0.24; rz = 0.30;
-    } else if (t < 0.33) {
-      const u = easeInOutCubic(seg(t, 0.20, 0.33));
-      stage = "rollPort";
-      const tgtRz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
-      const tgtRy = isRevolver ? -0.14 : -0.18;
-      px = -0.014 + 0.036 * u; py = -0.012 - 0.022 * u; pz = 0.010 + 0.010 * u;
-      rx = 0.10 + 0.05 * u; ry = 0.24 + (tgtRy - 0.24) * u; rz = 0.30 + (tgtRz - 0.30) * u;
-    } else if (t < 0.41) {
-      stage = "holdPort";
-      px = 0.022; py = -0.034; pz = 0.020;
-      rx = 0.15; ry = isRevolver ? -0.14 : -0.18; rz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
-    } else if (t < 0.56) {
-      const uReach = easeInOutCubic(seg(t, 0.41, 0.465));
-      const uPull = easeInOutCubic(seg(t, 0.48, 0.56));
-      stage = "boltPull";
-      px = 0.022 + 0.004 * uPull; py = -0.034 - 0.004 * uPull; pz = 0.020 + 0.006 * uPull;
-      rx = 0.15 - 0.02 * uPull; ry = isRevolver ? -0.14 : -0.18; rz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
+    // [tNorm, px(m), py(m), pz(m), rx(deg), ry(deg), rz(deg)]
+    // Crisp whip moves separated by 5-7 frame nearly-still holds (~0.042-0.055 norm @ 4.2s)
+    const portRz = isRevolver ? -26 : isBreak ? 22 : -29;
+    const portRy = isRevolver ? -18 : -16;
+    const keys = [
+      // Beat 1: whip-present left side -> Hold
+      [0.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0],
+      [0.068, -0.020, -0.012,  0.012,  16.0,  22.0,  28.0],
+      [0.118, -0.021, -0.012,  0.012,  16.6,  22.5,  28.6],
+      // Beat 2: whip-roll to right ejection port -> Hold
+      [0.192,  0.024, -0.028,  0.020, -16.0, portRy, portRz],
+      [0.242,  0.024, -0.028,  0.021, -16.5, portRy, portRz - 0.6],
+      // Beat 3: tilt upright to check chamber/control -> Hold while hand acts
+      [0.312,  0.028, -0.036,  0.024,  15.0, portRy * 0.75, isBreak ? 20.0 : (isRevolver ? -22.0 : -21.0)],
+      [0.372,  0.028, -0.036,  0.025,  15.4, portRy * 0.75, isBreak ? 20.0 : (isRevolver ? -22.0 : -21.0)],
+      // Beat 4: bolt/slide pull recoil cant -> Hold open
+      [0.440,  0.032, -0.044,  0.029,  10.0, -12.0, isBreak ? 24.0 : (isRevolver ? -25.0 : -24.0)],
+      [0.502,  0.032, -0.044,  0.029,   9.6, -12.0, isBreak ? 24.0 : (isRevolver ? -25.0 : -24.0)],
+      // Beat 5: crisp snap release bounce -> Hold
+      [0.562,  0.016, -0.018,  0.015, -14.0,  10.0,  18.0],
+      [0.614,  0.015, -0.017,  0.015, -14.4,  10.4,  18.4],
+      // Beat 6: cant to inspect magwell & underside -> Hold
+      [0.684, -0.014, -0.008,  0.010,  22.0,  20.0,  31.0],
+      [0.736, -0.014, -0.008,  0.010,  22.5,  20.5,  31.5],
+      // Beat 7: sharp tilt check opposite edge -> Hold
+      [0.804,  0.014, -0.020,  0.014, -10.0,  -8.0, -15.0],
+      [0.852,  0.013, -0.019,  0.013, -10.2,  -7.8, -14.6],
+      // Beat 8: quick low flourish -> Hold
+      [0.910,  0.004, -0.010,  0.005,   8.0,   5.0,   7.0],
+      [0.946,  0.003, -0.009,  0.004,   7.6,   4.8,   6.5],
+      // Beat 9: snap settle back to exact hip rest
+      [1.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0]
+    ];
+
+    const pose = sampleTrack(keys, t);
+    let px = pose[0], py = pose[1], pz = Math.min(pose[2], 0.032);
+    let rx = pose[3] * DEG_TO_RAD, ry = pose[4] * DEG_TO_RAD, rz = pose[5] * DEG_TO_RAD;
+
+    let chargePull = 0, boltLiftNorm = 0, cylSwingNorm = 0, cylSpinRad = 0;
+    let barrelBreakNorm = 0, leverTurnNorm = 0, pumpPullNorm = 0, hammerCockNorm = 0;
+    let lhMode = "rest", lhBlend = 0, rhMode = "rest", rhBlend = 0;
+    let lfMode = "rest", lfBlend = 0, lfCloseT = 1, stage = "presentLeft";
+    let rfMode = "shift", rfBlend = 1, rfShift = 0;
+
+    if (t < 0.068) stage = "presentLeft";
+    else if (t < 0.118) stage = "holdLeft";
+    else if (t < 0.192) stage = "rollPort";
+    else if (t < 0.242) stage = "holdPort";
+    else if (t < 0.312) stage = "reachAction";
+    else if (t < 0.372) stage = "holdAction";
+    else if (t < 0.440) stage = "boltPull";
+    else if (t < 0.502) stage = "holdBoltOpen";
+    else if (t < 0.562) stage = "boltRelease";
+    else if (t < 0.614) stage = "holdSettle";
+    else if (t < 0.684) stage = "checkMagwell";
+    else if (t < 0.736) stage = "holdMagwell";
+    else if (t < 0.804) stage = "flipCheck";
+    else if (t < 0.852) stage = "holdFlip";
+    else if (t < 0.910) stage = "flourish";
+    else if (t < 0.946) stage = "holdReturn";
+    else stage = "returnHip";
+
+    // Right-hand support fingers (middle/ring/pinky/thumb) gently flex during wrist whips & holds
+    rfShift = Math.sin(seg(t, 0.06, 0.25) * Math.PI) * 0.85
+            - Math.sin(seg(t, 0.30, 0.56) * Math.PI) * 0.55
+            + Math.sin(seg(t, 0.60, 0.85) * Math.PI) * 0.75;
+
+    // Mechanical control showcase + active hand IK
+    if (t >= 0.26 && t < 0.58) {
+      const uReach = easeInOutCubic(seg(t, 0.26, 0.34));
+      const uPull = easeInOutCubic(seg(t, 0.375, 0.440));
+      const uSnap = easeInQuad(seg(t, 0.502, 0.542));
+      const uRel = easeInOutCubic(seg(t, 0.530, 0.580));
+      const pull = t < 0.440 ? uPull : (t < 0.502 ? 1.0 : (1.0 - uSnap));
+      const blend = t < 0.530 ? uReach : (1.0 - uRel);
+
       if (isRevolver) {
-        lhMode = "chargeHandle"; lhBlend = uReach; cylSwingNorm = uPull; cylSpinRad = uPull * 1.4;
+        lhMode = "chargeHandle"; lhBlend = blend;
+        cylSwingNorm = pull;
+        cylSpinRad = pull * 1.4 + (t >= 0.440 && t < 0.502 ? Math.sin(seg(t, 0.440, 0.502) * Math.PI * 2) * 1.15 : 0);
       } else if (isBreak) {
-        lhMode = "chargeHandle"; lhBlend = uReach; leverTurnNorm = Math.sin(uReach * Math.PI) * 0.6; barrelBreakNorm = uPull * 0.85;
+        lhMode = "chargeHandle"; lhBlend = blend;
+        leverTurnNorm = Math.sin(seg(t, 0.34, 0.42) * Math.PI) * 0.65;
+        barrelBreakNorm = pull * 0.88;
       } else if (isShotgunPump) {
-        lhMode = "chargeHandle"; lhBlend = uReach; pumpPullNorm = 0.85 * uPull; chargePull = 0.85 * uPull;
+        lhMode = "chargeHandle"; lhBlend = blend;
+        pumpPullNorm = 0.88 * pull; chargePull = pumpPullNorm;
       } else if (isSniper) {
-        rhMode = "boltHandle"; rhBlend = uReach;
-        boltLiftNorm = easeInOutCubic(seg(t, 0.45, 0.50));
-        chargePull = 0.85 * easeInOutCubic(seg(t, 0.495, 0.56));
+        rhMode = "boltHandle"; rhBlend = blend;
+        boltLiftNorm = t < 0.502 ? easeInOutCubic(seg(t, 0.34, 0.39)) : (1 - easeInOutCubic(seg(t, 0.525, 0.560)));
+        chargePull = 0.88 * (t < 0.440 ? easeInOutCubic(seg(t, 0.385, 0.440)) : (t < 0.502 ? 1 : (1 - easeInQuad(seg(t, 0.502, 0.536)))));
       } else {
-        lhMode = isPistol ? "slideRack" : "chargeHandle"; lhBlend = uReach; chargePull = 0.88 * uPull;
+        lhMode = isPistol ? "slideRack" : "chargeHandle"; lhBlend = blend;
+        chargePull = 0.90 * pull;
       }
+
       if (!isSniper) {
-        if (t < 0.46) { lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.41, 0.45)); lfCloseT = 0; }
-        else { lfMode = "bolt"; lfBlend = 1; lfCloseT = seg(t, 0.46, 0.49); }
+        if (t < 0.34) { lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.27, 0.33)); lfCloseT = 0; }
+        else if (t < 0.502) { lfMode = "bolt"; lfBlend = 1; lfCloseT = seg(t, 0.34, 0.378); }
+        else if (t < 0.545) { lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.502, 0.535)); lfCloseT = 0; }
+        else { const uCl = seg(t, 0.545, 0.580); lfMode = "open"; lfBlend = 1 - easeInOutCubic(uCl); lfCloseT = uCl; }
       }
-    } else if (t < 0.66) {
-      stage = "holdBoltOpen";
-      px = 0.026; py = -0.038; pz = 0.026;
-      rx = 0.13; ry = isRevolver ? -0.14 : -0.18; rz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
-      if (isRevolver) {
-        lhMode = "chargeHandle"; lhBlend = 1; cylSwingNorm = 1;
-        cylSpinRad = 1.4 + Math.sin(seg(t, 0.56, 0.66) * Math.PI * 2) * 1.1;
-      } else if (isBreak) {
-        lhMode = "chargeHandle"; lhBlend = 1; barrelBreakNorm = 0.85;
-      } else if (isShotgunPump) {
-        lhMode = "chargeHandle"; lhBlend = 1; pumpPullNorm = 0.85; chargePull = 0.85;
-      } else if (isSniper) {
-        rhMode = "boltHandle"; rhBlend = 1; boltLiftNorm = 1; chargePull = 0.85;
-      } else {
-        lhMode = isPistol ? "slideRack" : "chargeHandle"; lhBlend = 1; chargePull = 0.88;
-      }
-      if (!isSniper) { lfMode = "bolt"; lfBlend = 1; lfCloseT = 1; }
-    } else if (t < 0.76) {
-      const uSnap = easeInQuad(seg(t, 0.66, 0.70));
-      const bump = Math.sin(seg(t, 0.695, 0.745) * Math.PI) * 0.013;
-      const uRel = easeInOutCubic(seg(t, 0.705, 0.76));
-      const baseRz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
-      const baseRy = isRevolver ? -0.14 : -0.18;
-      stage = "boltRelease";
-      px = 0.026 - 0.012 * uRel; py = -0.038 + bump + 0.016 * uRel; pz = 0.026 - 0.012 * uSnap;
-      rx = 0.13 + bump * 1.4; ry = baseRy + (0.16 - baseRy) * uRel; rz = baseRz + (0.24 - baseRz) * uRel;
-      if (isRevolver) {
-        lhMode = "chargeHandle"; lhBlend = 1 - uRel; cylSwingNorm = 1 - uSnap;
-      } else if (isBreak) {
-        lhMode = "chargeHandle"; lhBlend = 1 - uRel; barrelBreakNorm = 0.85 * (1 - uSnap);
-      } else if (isShotgunPump) {
-        lhMode = "chargeHandle"; lhBlend = 1 - uRel; pumpPullNorm = 0.85 * (1 - uSnap); chargePull = pumpPullNorm;
-      } else if (isSniper) {
-        rhMode = "boltHandle"; rhBlend = 1 - uRel;
-        chargePull = 0.85 * (1 - easeInQuad(seg(t, 0.66, 0.695)));
-        boltLiftNorm = 1 - easeInOutCubic(seg(t, 0.69, 0.725));
-      } else {
-        lhMode = isPistol ? "slideRack" : "chargeHandle"; lhBlend = 1 - uRel; chargePull = 0.88 * (1 - uSnap);
-      }
-      if (!isSniper) {
-        if (t < 0.73) { lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.66, 0.70)); lfCloseT = 0; }
-        else { const uCl = seg(t, 0.73, 0.76); lfMode = "open"; lfBlend = 1 - easeInOutCubic(uCl); lfCloseT = uCl; }
-      }
-    } else if (t < 0.85) {
-      const u = easeInOutCubic(seg(t, 0.76, 0.85));
-      stage = "checkMagwell";
-      px = 0.014 - 0.008 * u; py = -0.022 + 0.014 * u; pz = 0.014 - 0.004 * u;
-      rx = 0.13 - 0.04 * u; ry = 0.16 + 0.08 * u; rz = 0.24 + 0.08 * u;
-      if (isRevolver) hammerCockNorm = Math.sin(u * Math.PI) * 0.45;
-    } else {
-      const u = easeOutBack(seg(t, 0.85, 1.0), 1.35);
-      const k = 1 - u;
-      stage = "returnHip";
-      px = 0.006 * k; py = -0.008 * k; pz = 0.010 * k;
-      rx = 0.09 * k; ry = 0.24 * k; rz = 0.32 * k;
+    } else if (t >= 0.63 && t < 0.80) {
+      // Second left-hand beat: check/pat magwell or cylinder frame so left-hand travel easily exceeds 40 cm
+      const uIn = easeInOutCubic(seg(t, 0.63, 0.69));
+      const uOut = easeInOutCubic(seg(t, 0.74, 0.80));
+      lhMode = isRevolver ? "chargeHandle" : "magwell";
+      lhBlend = uIn * (1 - uOut) * (isRevolver ? 0.85 : 0.92);
+      if (isRevolver) hammerCockNorm = Math.sin(seg(t, 0.68, 0.74) * Math.PI) * 0.5;
+      if (t < 0.69) { lfMode = "open"; lfBlend = uIn; lfCloseT = 0; }
+      else if (t < 0.74) { lfMode = "mag"; lfBlend = 1; lfCloseT = seg(t, 0.69, 0.725); }
+      else { const uCl = seg(t, 0.74, 0.80); lfMode = "open"; lfBlend = 1 - easeInOutCubic(uCl); lfCloseT = uCl; }
     }
 
-    pz = Math.min(pz, 0.032);
+    // Snap bump on bolt/slide/cylinder release
+    if (t >= 0.530 && t <= 0.568) {
+      const bump = Math.sin(seg(t, 0.530, 0.568) * Math.PI) * 0.011;
+      py += bump;
+      rx += bump * 1.3;
+    }
+
     return {
       active: true,
       progress: t,
@@ -1532,7 +1618,7 @@
       isAk: catalogId === "ar_2" || catalogId === "ar_4",
       isInspect: true,
       stage,
-      weaponPosOffset: { x: px, y: py, z: pz },
+      weaponPosOffset: { x: px, y: py, z: Math.min(pz, 0.032) },
       weaponRotOffsetRad: { x: rx, y: ry, z: rz },
       magAttach: "weapon",
       magPull: 0,
@@ -1554,11 +1640,119 @@
       leftFingerBlend: lfBlend,
       leftFingerCloseT: lfCloseT,
       rightHandMode: rhMode,
-      rightHandBlend: rhBlend
+      rightHandBlend: rhBlend,
+      rightFingerMode: rfMode,
+      rightFingerBlend: rfBlend,
+      rightFingerShift: rfShift
     };
   }
   function sampleInspectAr2(progress) {
     return sampleInspect("ar", "ar_2", progress);
+  }
+
+  // Active first-person draw action (runs during swap riseIn):
+  // Left hand enters from bottom-left, performs a crisp left-side control check/tap/rack while weapon rises,
+  // opens & stagger-closes fingers last, and settles cleanly to exact zero rest pose.
+  function sampleDrawAction(profile, catalogId, riseProgress, isEmpty = false) {
+    const prof = resolveReloadProfile(null, profile, null, catalogId);
+    const u = clamp01(riseProgress);
+    const spec = WEAPON_RELOAD_SPECS[prof] || WEAPON_RELOAD_SPECS.ar;
+    if (u <= 0 || u >= 1) {
+      const r = makeIdleReload(prof, !!isEmpty, 0.72);
+      r.isDraw = true;
+      r.progress = u;
+      return r;
+    }
+
+    const isRevolver = prof === "revolver";
+    const isBreak = prof === "shotgun_break" || catalogId === "sg_sawed";
+    const isSniper = prof === "sniper";
+    const isShotgunPump = prof === "shotgun" && !isBreak;
+    const isPistol = prof === "pistol";
+
+    let chargePull = 0, boltLiftNorm = 0, cylSwingNorm = 0, cylSpinRad = 0;
+    let barrelBreakNorm = 0, leverTurnNorm = 0, pumpPullNorm = 0, hammerCockNorm = 0;
+    let lhMode = "rest", lhBlend = 0, lfMode = "rest", lfBlend = 0, lfCloseT = 1;
+    let stage = "drawRise";
+
+    // Left hand comes in from left-bottom -> contacts left-side control -> crisp short pull/tap -> stagger-close back to rest grip
+    const inEnv = easeInOutCubic(seg(u, 0.08, 0.36));
+    const outEnv = easeInOutCubic(seg(u, 0.68, 0.96));
+    lhBlend = inEnv * (1 - outEnv);
+    const actPull = easeInOutCubic(seg(u, 0.34, 0.54)) * (1 - easeInQuad(seg(u, 0.58, 0.72)));
+
+    if (isRevolver) {
+      lhMode = "chargeHandle";
+      cylSwingNorm = 0.28 * (1 - easeInQuad(seg(u, 0.22, 0.50)));
+      cylSpinRad = seg(u, 0.12, 0.54) * 1.05;
+      hammerCockNorm = 0;
+      stage = u < 0.34 ? "drawCylinder" : (u < 0.58 ? "drawFlickShut" : "drawSettle");
+    } else if (isBreak) {
+      lhMode = "chargeHandle";
+      barrelBreakNorm = 0.26 * (1 - easeInQuad(seg(u, 0.20, 0.52)));
+      leverTurnNorm = Math.sin(seg(u, 0.40, 0.62) * Math.PI) * 0.38;
+      stage = u < 0.36 ? "drawCloseBreech" : "drawSettle";
+    } else if (isShotgunPump) {
+      lhMode = "chargeHandle";
+      pumpPullNorm = (isEmpty ? 0.55 : 0.38) * actPull;
+      chargePull = pumpPullNorm;
+      stage = u < 0.34 ? "drawReachPump" : (u < 0.62 ? "drawPumpCheck" : "drawSettle");
+    } else if (isSniper) {
+      lhMode = "magwell";
+      boltLiftNorm = 0;
+      stage = u < 0.34 ? "drawReachMag" : (u < 0.62 ? "drawTapMag" : "drawSettle");
+    } else {
+      lhMode = isPistol ? "slideRack" : "chargeHandle";
+      chargePull = (isEmpty ? 0.72 : 0.44) * actPull;
+      stage = u < 0.34 ? "drawReachCharge" : (u < 0.62 ? "drawPressCheck" : "drawSettle");
+    }
+
+    if (u < 0.34) {
+      lfMode = "open"; lfBlend = easeInOutCubic(seg(u, 0.04, 0.28)); lfCloseT = 0;
+    } else if (u < 0.68) {
+      lfMode = "bolt"; lfBlend = 1; lfCloseT = seg(u, 0.34, 0.50);
+    } else {
+      const uCl = seg(u, 0.68, 1.0);
+      lfMode = "open"; lfBlend = 1 - easeInOutCubic(uCl); lfCloseT = uCl;
+    }
+
+    const cantEnv = Math.sin(u * Math.PI) * (1 - u * 0.25);
+    const magTapY = isSniper ? actPull * 0.004 : 0;
+    return {
+      active: true,
+      progress: u,
+      profile: prof,
+      isDraw: true,
+      isEmpty: !!isEmpty,
+      stage,
+      weaponPosOffset: { x: 0.008 * cantEnv, y: 0.006 * actPull, z: 0.008 * actPull },
+      weaponRotOffsetRad: { x: 0.05 * cantEnv, y: -0.06 * cantEnv, z: (isRevolver ? -0.14 : -0.12) * cantEnv },
+      magAttach: "weapon",
+      magPull: 0,
+      magOffsetM: { x: 0, y: magTapY, z: 0 },
+      magLocalOffset: { x: 0, y: 0, z: magTapY / 16.5 },
+      magRotRad: { x: 0, y: 0, z: 0 },
+      magVisible: true,
+      slideOffsetM: chargePull * spec.chargeTravelM,
+      chargePull,
+      boltLiftNorm,
+      cylSwingNorm,
+      cylSpinRad,
+      barrelBreakNorm,
+      leverTurnNorm,
+      pumpPullNorm,
+      hammerCockNorm,
+      leftHandMode: lhMode,
+      leftHandBlend: lhBlend,
+      leftFingerMode: lfMode,
+      leftFingerBlend: lfBlend,
+      leftFingerCloseT: lfCloseT,
+      rightHandMode: "rest",
+      rightHandBlend: 0,
+      rightFingerMode: "shift",
+      rightFingerBlend: 1,
+      rightFingerShift: Math.sin(u * Math.PI) * 0.45
+    };
   }
 
   function collectReloadSoundCues(prevProgress, nextProgress, profile, isEmpty, shellsToLoad = 1, prevShellsInserted = 0, nextShellsInserted = 0) {
@@ -1995,6 +2189,12 @@
     ["DEF-thumb01L", "DEF-thumb02L", "DEF-thumb03L"]
   ];
   var RIGHT_INDEX_CHAIN = ["DEF-f_index01R", "DEF-f_index02R", "DEF-f_index03R"];
+  var RIGHT_GRIP_FINGER_CHAINS = [
+    ["DEF-f_pinky01R", "DEF-f_pinky02R", "DEF-f_pinky03R"],
+    ["DEF-f_ring01R", "DEF-f_ring02R", "DEF-f_ring03R"],
+    ["DEF-f_middle01R", "DEF-f_middle02R", "DEF-f_middle03R"],
+    ["DEF-thumb01R", "DEF-thumb02R", "DEF-thumb03R"]
+  ];
   var _fAxisX = null, _fAxisY = null, _fAxisZ = null, _fqTmp = null, _fqRest = null;
   function initFingerMath(T) {
     if (_fAxisX) return true;
@@ -2133,6 +2333,9 @@
       for (let j = 0; j < LEFT_FINGER_CHAINS[c].length; j++) allFingers.push(LEFT_FINGER_CHAINS[c][j]);
     }
     for (let j = 0; j < RIGHT_INDEX_CHAIN.length; j++) allFingers.push(RIGHT_INDEX_CHAIN[j]);
+    for (let c = 0; c < RIGHT_GRIP_FINGER_CHAINS.length; c++) {
+      for (let j = 0; j < RIGHT_GRIP_FINGER_CHAINS[c].length; j++) allFingers.push(RIGHT_GRIP_FINGER_CHAINS[c][j]);
+    }
     for (let i = 0; i < allFingers.length; i++) {
       const bn = allFingers[i];
       const b = vm.fppBoneMap.get(bn) || vm.fppBoneNormMap.get(vm._normalizeBoneName(bn));
@@ -2233,6 +2436,24 @@
         _fqRest.set(item[1], item[2], item[3], item[4]);
         _fqTmp.setFromAxisAngle(_fAxisX, trigPull * rW[j]);
         item[0].quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+      }
+    }
+
+    // Subtle right-hand grip flex (middle, ring, pinky, thumb) during inspect/reload/draw/fire recoil
+    const rShift = (rs && rs.rightFingerMode === "shift" ? (rs.rightFingerShift || 0) * clamp01(rs.rightFingerBlend) : 0) + (trigPull * 0.14);
+    if (Math.abs(rShift) > 0.005) {
+      const rgW = [0.35, 0.65, 0.45];
+      for (let c = 0; c < RIGHT_GRIP_FINGER_CHAINS.length; c++) {
+        const chain = RIGHT_GRIP_FINGER_CHAINS[c];
+        const isThumb = c === 3;
+        const mag = rShift * (isThumb ? 0.18 : (0.14 + c * 0.03));
+        for (let j = 0; j < chain.length; j++) {
+          const item = fRest[chain[j]];
+          if (!item || !item[0]) continue;
+          _fqRest.set(item[1], item[2], item[3], item[4]);
+          _fqTmp.setFromAxisAngle(isThumb ? _fAxisZ : _fAxisX, mag * rgW[j]);
+          item[0].quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+        }
       }
     }
   }
@@ -2622,7 +2843,8 @@
     restoreRestRightArm,
     syncViewmodelReload,
     sampleInspect,
-    sampleInspectAr2
+    sampleInspectAr2,
+    sampleDrawAction
   };
   if (typeof window !== "undefined") {
     window.__WEAPON_ANIM__ = runtimeApi;
