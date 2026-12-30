@@ -9,8 +9,8 @@
   var WEAPON_RELOAD_SPECS = {
     pistol: {
       profile: "pistol",
-      tacticalReloadSec: 1.12,
-      emptyReloadSec: 1.5,
+      tacticalReloadSec: 1.18,
+      emptyReloadSec: 1.56,
       tacticalMagCommitNorm: 0.78,
       emptyMagCommitNorm: 0.62,
       cantRollDeg: -22,
@@ -24,13 +24,13 @@
     },
     revolver: {
       profile: "revolver",
-      tacticalReloadSec: 1.68,
-      emptyReloadSec: 2,
-      tacticalMagCommitNorm: 0.76,
+      tacticalReloadSec: 1.74,
+      emptyReloadSec: 2.04,
+      tacticalMagCommitNorm: 0.75,
       emptyMagCommitNorm: 0.72,
-      cantRollDeg: -26,
-      cantPitchDeg: 8,
-      cantYawRad: 0.16,
+      cantRollDeg: -24,
+      cantPitchDeg: 9,
+      cantYawRad: 0.18,
       magPullDropM: 0.1,
       magFlipDeg: 180,
       chargeTravelM: 0.028,
@@ -39,9 +39,9 @@
     },
     smg: {
       profile: "smg",
-      tacticalReloadSec: 1.32,
-      emptyReloadSec: 1.75,
-      tacticalMagCommitNorm: 0.76,
+      tacticalReloadSec: 1.38,
+      emptyReloadSec: 1.82,
+      tacticalMagCommitNorm: 0.78,
       emptyMagCommitNorm: 0.64,
       cantRollDeg: -22,
       cantPitchDeg: 7,
@@ -75,7 +75,7 @@
       emptyMagCommitNorm: 0.65,
       cantRollDeg: -24,
       cantPitchDeg: 8,
-      cantYawRad: 0.15,
+      cantYawRad: 0.16,
       magPullDropM: 0.11,
       magFlipDeg: 170,
       chargeTravelM: 0.052,
@@ -96,20 +96,39 @@
       chargeTravelM: 0.055,
       hasChargingHandle: true,
       isSlideLockPistol: false,
-      shotgunEnterSec: 0.22,
-      shotgunShellSec: 0.36,
-      shotgunTacticalExitSec: 0.16,
+      shotgunEnterSec: 0.24,
+      shotgunShellSec: 0.38,
+      shotgunTacticalExitSec: 0.18,
+      shotgunEmptyExitSec: 0.36
+    },
+    shotgun_break: {
+      profile: "shotgun",
+      tacticalReloadSec: 1.32,
+      emptyReloadSec: 1.68,
+      tacticalMagCommitNorm: 0.76,
+      emptyMagCommitNorm: 0.76,
+      cantRollDeg: -16,
+      cantPitchDeg: 10,
+      cantYawRad: 0.12,
+      magPullDropM: 0.09,
+      magFlipDeg: 0,
+      chargeTravelM: 0.045,
+      hasChargingHandle: false,
+      isSlideLockPistol: false,
+      shotgunEnterSec: 0.34,
+      shotgunShellSec: 0.44,
+      shotgunTacticalExitSec: 0.30,
       shotgunEmptyExitSec: 0.34
     },
     sniper: {
       profile: "sniper",
-      tacticalReloadSec: 1.68,
-      emptyReloadSec: 2.28,
-      tacticalMagCommitNorm: 0.76,
+      tacticalReloadSec: 1.72,
+      emptyReloadSec: 2.34,
+      tacticalMagCommitNorm: 0.78,
       emptyMagCommitNorm: 0.64,
       cantRollDeg: -20,
-      cantPitchDeg: 7,
-      cantYawRad: 0.14,
+      cantPitchDeg: 8,
+      cantYawRad: 0.15,
       magPullDropM: 0.115,
       magFlipDeg: 145,
       chargeTravelM: 0.068,
@@ -132,6 +151,151 @@
       isSlideLockPistol: false
     }
   };
+
+  // Exact per-model split part specs (indexed by catalogId or .glb base name)
+  // Coordinates are in raw GLB space (+X forward barrel, +Y left, +Z up).
+  var SPLIT_MODEL_SPECS = {
+    assault_rifle_2: {
+      kind: "ar_rock", scaleFac: 1.0, boltTravelRaw: -0.0056,
+      magDropRaw: [0.0034, 0.0022, -0.0092],
+      magGripRaw: [-0.0018, 0.0026, -0.0082], boltGripRaw: [-0.0022, 0.0012, -0.0068]
+    },
+    assault_rifle_4: {
+      kind: "ar_rock", scaleFac: 1.0, boltTravelRaw: -0.0056,
+      magDropRaw: [0.0034, 0.0022, -0.0092],
+      magGripRaw: [-0.0018, 0.0026, -0.0082], boltGripRaw: [-0.0022, 0.0012, -0.0068]
+    },
+    assault_rifle_2b: {
+      kind: "ar_straight", scaleFac: 1.0, boltTravelRaw: -0.0046,
+      magDropRaw: [-0.0005, 0.0020, -0.0095],
+      magGripRaw: [-0.0010, 0.0024, -0.0072], boltGripRaw: [-0.0092, 0.0014, -0.0018]
+    },
+    bullpup_1: {
+      kind: "bullpup", scaleFac: 1.0, boltTravelRaw: -0.0048,
+      magDropRaw: [-0.0020, 0.0024, -0.0074],
+      magGripRaw: [-0.0002, 0.0022, -0.0050], boltGripRaw: [0.0002, 0.0016, -0.0018]
+    },
+    submachine_gun_2: {
+      kind: "smg", scaleFac: 1.0, boltTravelRaw: -0.0044,
+      magDropRaw: [0.0004, 0.0018, -0.0090],
+      magGripRaw: [0.0, 0.0020, -0.0075], boltGripRaw: [0.0022, 0.0016, -0.0018]
+    },
+    submachine_gun_3: {
+      kind: "smg", scaleFac: 1.0, boltTravelRaw: -0.0044,
+      magDropRaw: [0.0004, 0.0018, -0.0085],
+      magGripRaw: [0.0, 0.0020, -0.0070], boltGripRaw: [0.0022, 0.0016, -0.0018]
+    },
+    pistol_1: {
+      kind: "pistol", scaleFac: 1.0, boltTravelRaw: -0.0042,
+      magDropRaw: [-0.0022, 0.0014, -0.0068],
+      magGripRaw: [-0.0008, 0.0022, -0.0046], boltGripRaw: [-0.0052, 0.0018, -0.0008]
+    },
+    pistol_3: {
+      kind: "pistol", scaleFac: 1.0, boltTravelRaw: -0.0042,
+      magDropRaw: [-0.0022, 0.0014, -0.0068],
+      magGripRaw: [-0.0008, 0.0022, -0.0046], boltGripRaw: [-0.0052, 0.0018, -0.0008]
+    },
+    pistol_5: {
+      kind: "pistol", scaleFac: 1.0, boltTravelRaw: -0.0042,
+      magDropRaw: [-0.0022, 0.0014, -0.0068],
+      magGripRaw: [-0.0008, 0.0022, -0.0046], boltGripRaw: [-0.0052, 0.0018, -0.0008]
+    },
+    pistol_6: {
+      kind: "pistol", scaleFac: 1.0, boltTravelRaw: -0.0044,
+      magDropRaw: [-0.0022, 0.0014, -0.0068],
+      magGripRaw: [-0.0008, 0.0022, -0.0046], boltGripRaw: [-0.0072, 0.0018, -0.0008]
+    },
+    revolver_1: {
+      kind: "revolver", scaleFac: 1.0, boltTravelRaw: 0.0,
+      magDropRaw: [-0.0022, 0.0038, -0.0052],
+      magGripRaw: [-0.0028, 0.0032, -0.0046], boltGripRaw: [-0.0018, 0.0022, -0.0038]
+    },
+    revolver_3: {
+      kind: "revolver", scaleFac: 5.6133, boltTravelRaw: 0.0,
+      magDropRaw: [-0.0123, 0.0213, -0.0292],
+      magGripRaw: [-0.0157, 0.0180, -0.0258], boltGripRaw: [-0.0101, 0.0124, -0.0213]
+    },
+    revolver_5: {
+      kind: "revolver", scaleFac: 1.0, boltTravelRaw: 0.0,
+      magDropRaw: [-0.0022, 0.0038, -0.0052],
+      magGripRaw: [-0.0028, 0.0032, -0.0046], boltGripRaw: [-0.0018, 0.0022, -0.0038]
+    },
+    shotgun_2: {
+      kind: "shotgun_pump", scaleFac: 1.0, boltTravelRaw: -0.0050,
+      magDropRaw: [-0.0018, 0.0032, -0.0054],
+      magGripRaw: [0.0, 0.0020, -0.0030], boltGripRaw: [0.0, 0.0020, -0.0026]
+    },
+    shotgun_3: {
+      kind: "shotgun_pump", scaleFac: 1.0, boltTravelRaw: -0.0050,
+      magDropRaw: [-0.0018, 0.0032, -0.0054],
+      magGripRaw: [0.0, 0.0020, -0.0030], boltGripRaw: [0.0, 0.0020, -0.0026]
+    },
+    shotgun_short_stock: {
+      kind: "shotgun_pump", scaleFac: 1.0, boltTravelRaw: -0.0050,
+      magDropRaw: [-0.0018, 0.0032, -0.0054],
+      magGripRaw: [0.0, 0.0020, -0.0030], boltGripRaw: [0.0, 0.0020, -0.0026]
+    },
+    shotgun_sawed_off: {
+      kind: "shotgun_break", scaleFac: 1.0, boltTravelRaw: 0.0,
+      magDropRaw: [0.0012, 0.0034, -0.0058],
+      magGripRaw: [0.0020, 0.0036, -0.0066], boltGripRaw: [0.0068, 0.0030, -0.0052]
+    },
+    sniper_rifle_1: {
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
+      magDropRaw: [0.0, 0.0020, -0.0062],
+      magGripRaw: [0.0, 0.0020, -0.0032], boltGripRaw: [0.0004, -0.0034, -0.0018]
+    },
+    sniper_rifle_3: {
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
+      magDropRaw: [0.0, 0.0020, -0.0060],
+      magGripRaw: [0.0, 0.0020, -0.0030], boltGripRaw: [0.0004, -0.0034, -0.0018]
+    },
+    sniper_rifle_4: {
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
+      magDropRaw: [0.0, 0.0020, -0.0062],
+      magGripRaw: [0.0, 0.0020, -0.0032], boltGripRaw: [0.0004, -0.0034, -0.0018]
+    },
+    sniper_rifle_5: {
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
+      magDropRaw: [0.0, 0.0020, -0.0062],
+      magGripRaw: [0.0, 0.0020, -0.0032], boltGripRaw: [0.0004, -0.0034, -0.0018]
+    }
+  };
+  var CATALOG_TO_MODEL = {
+    ar_2: "assault_rifle_2",
+    ar_4: "assault_rifle_4",
+    ar_x: "assault_rifle_2b",
+    bullpup_1: "bullpup_1",
+    smg_2: "submachine_gun_2",
+    smg_3: "submachine_gun_3",
+    pst_classic: "pistol_1",
+    pst_match: "pistol_3",
+    pst_std: "pistol_5",
+    pst_heavy: "pistol_6",
+    rev_mk1: "revolver_1",
+    rev_frontier: "revolver_3",
+    rev_cannon: "revolver_5",
+    sg_pump: "shotgun_2",
+    sg_hunter: "shotgun_3",
+    sg_tactical: "shotgun_short_stock",
+    sg_sawed: "shotgun_sawed_off",
+    sn_1: "sniper_rifle_1",
+    sn_3: "sniper_rifle_3",
+    sn_4: "sniper_rifle_4",
+    sn_5: "sniper_rifle_5"
+  };
+  function resolveSplitSpec(entryOrId) {
+    if (!entryOrId) return SPLIT_MODEL_SPECS.assault_rifle_2;
+    if (typeof entryOrId === "string") {
+      const m = CATALOG_TO_MODEL[entryOrId] || entryOrId;
+      return SPLIT_MODEL_SPECS[m] || null;
+    }
+    const f = String(entryOrId.file || "");
+    if (SPLIT_MODEL_SPECS[f]) return SPLIT_MODEL_SPECS[f];
+    const m = CATALOG_TO_MODEL[entryOrId.id];
+    return SPLIT_MODEL_SPECS[m] || null;
+  }
+
   function clamp01(t) {
     if (!Number.isFinite(t)) return 0;
     return t < 0 ? 0 : t > 1 ? 1 : t;
@@ -157,7 +321,8 @@
     const m = c - 1;
     return 1 + c3 * m * m * m + s * m * m;
   }
-  function resolveReloadProfile(weaponSlot, reloadProfile, weaponClass) {
+  function resolveReloadProfile(weaponSlot, reloadProfile, weaponClass, catalogId) {
+    if (catalogId === "sg_sawed" || catalogId === "shotgun_sawed_off") return "shotgun_break";
     const candidates = [reloadProfile, weaponClass, weaponSlot];
     for (const raw of candidates) {
       const key = String(raw || "").trim().toLowerCase();
@@ -167,432 +332,1235 @@
     }
     return "ar";
   }
-  function getReloadDurationSec(profile, isEmpty, shellsToLoad = 1) {
+  function getReloadDurationSec(profile, isEmpty, shellsToLoad = 1, catalogId) {
+    if (catalogId === "sg_sawed" || profile === "shotgun_break") {
+      const specB = WEAPON_RELOAD_SPECS.shotgun_break;
+      return isEmpty ? specB.emptyReloadSec : specB.tacticalReloadSec;
+    }
     const spec = WEAPON_RELOAD_SPECS[profile] || WEAPON_RELOAD_SPECS.ar;
     if (profile === "shotgun") {
       const shells = Math.max(1, Math.round(shellsToLoad || 1));
-      const enter = spec.shotgunEnterSec ?? 0.22;
-      const perShell = spec.shotgunShellSec ?? 0.36;
-      const exit = isEmpty ? spec.shotgunEmptyExitSec ?? 0.34 : spec.shotgunTacticalExitSec ?? 0.16;
+      const enter = spec.shotgunEnterSec ?? 0.24;
+      const perShell = spec.shotgunShellSec ?? 0.38;
+      const exit = isEmpty ? spec.shotgunEmptyExitSec ?? 0.36 : spec.shotgunTacticalExitSec ?? 0.18;
       return enter + shells * perShell + exit;
     }
     return isEmpty ? spec.emptyReloadSec : spec.tacticalReloadSec;
   }
-  function getMagCommitNorm(profile, isEmpty) {
+  function getMagCommitNorm(profile, isEmpty, catalogId) {
+    if (catalogId === "sg_sawed" || profile === "shotgun_break") {
+      return isEmpty ? WEAPON_RELOAD_SPECS.shotgun_break.emptyMagCommitNorm : WEAPON_RELOAD_SPECS.shotgun_break.tacticalMagCommitNorm;
+    }
     const spec = WEAPON_RELOAD_SPECS[profile] || WEAPON_RELOAD_SPECS.ar;
     return isEmpty ? spec.emptyMagCommitNorm : spec.tacticalMagCommitNorm;
   }
-  function sampleReload(weapon, progress, shellsToLoad = 1, profile, isEmpty = false) {
-    const prof = resolveReloadProfile(weapon, profile, null);
-    const spec = WEAPON_RELOAD_SPECS[prof];
-    const t = clamp01(progress);
-    const empty = !!isEmpty;
-    const commitNorm = getMagCommitNorm(prof, empty);
-    if (prof === "shotgun") {
-      const shells = Math.max(1, Math.round(shellsToLoad || 1));
-      const enter = spec.shotgunEnterSec ?? 0.22;
-      const perShell = spec.shotgunShellSec ?? 0.36;
-      const exit = empty ? spec.shotgunEmptyExitSec ?? 0.34 : spec.shotgunTacticalExitSec ?? 0.16;
-      const total = Math.max(0.1, enter + shells * perShell + exit);
-      const eSh = enter / total;
-      const xSh = exit / total;
-      const bSh = Math.max(0.05, 1 - eSh - xSh);
-      const cIn2 = easeInOutCubic(seg(t, 0, eSh));
-      const cOut2 = easeInOutCubic(seg(t, 1 - xSh, 1));
-      const cf2 = cIn2 * (1 - cOut2);
-      const roll2 = cf2 * spec.cantRollDeg * DEG_TO_RAD;
-      const pitch2 = cf2 * spec.cantPitchDeg * DEG_TO_RAD;
-      const yaw2 = cf2 * spec.cantYawRad;
-      let magAttach2 = "hidden";
-      let magPull2 = 0;
-      let magOff2 = { x: 0, y: 0, z: 0 };
-      let lhMode2 = "rest";
-      let lhBlend2 = 0;
-      let shIdx = 0;
-      let shPhase = 0;
-      let kick = 0;
-      let chargePull2 = 0;
-      let stage2 = "enter";
-      if (t < eSh) {
-        stage2 = "enter";
-        lhMode2 = "shellPort";
-        lhBlend2 = cIn2;
-        if (empty) {
-          chargePull2 = easeInOutCubic(seg(t, eSh * 0.2, eSh * 0.9)) * 0.72;
-        }
-      } else if (t < 1 - xSh) {
-        stage2 = "insertShell";
-        const bT = clamp01((t - eSh) / bSh);
-        const exact = bT * shells;
-        shIdx = Math.min(shells - 1, Math.floor(exact));
-        shPhase = bT >= 1 ? 1 : exact - Math.floor(exact);
-        lhMode2 = shPhase < 0.42 ? "pouch" : "shellPort";
-        lhBlend2 = 1;
-        magAttach2 = shPhase < 0.88 ? "leftHand" : "weapon";
-        const ins = easeInOutCubic(seg(shPhase, 0.34, 0.88));
-        magPull2 = 1 - ins;
-        magOff2 = {
-          x: -0.028 * (1 - ins),
-          y: -0.115 * (1 - ins),
-          z: 0.02 * (1 - ins)
-        };
-        kick = Math.sin(seg(shPhase, 0.76, 0.96) * Math.PI) * 0.015;
-        if (empty && shIdx === 0 && shPhase < 0.4) {
-          chargePull2 = 0.72 * (1 - seg(shPhase, 0, 0.35));
-        }
-      } else {
-        stage2 = empty ? "charge" : "recover";
-        const exU = seg(t, 1 - xSh, 1);
-        if (empty) {
-          lhMode2 = "chargeHandle";
-          lhBlend2 = 1 - easeInOutCubic(seg(exU, 0.72, 1));
-          chargePull2 = Math.sin(seg(exU, 0.06, 0.78) * Math.PI);
-        } else {
-          lhMode2 = "shellPort";
-          lhBlend2 = 1 - easeInOutCubic(exU);
-        }
-      }
-      return {
-        active: t > 0 && t < 1,
-        progress: t,
-        profile: "shotgun",
-        isEmpty: empty,
-        stage: stage2,
-        magCommitNorm: commitNorm,
-        weaponPosOffset: {
-          x: -0.018 * cf2,
-          y: -0.052 * cf2 + kick,
-          z: 0.025 * cf2 + chargePull2 * 0.012
-        },
-        weaponRotOffsetRad: {
-          x: pitch2 + chargePull2 * 0.03,
-          y: yaw2,
-          z: roll2
-        },
-        magAttach: magAttach2,
-        magPull: magPull2,
-        magOffsetM: magOff2,
-        magRotRad: { x: 0, y: 0, z: 0 },
-        slideOffsetM: chargePull2 * spec.chargeTravelM,
-        chargePull: chargePull2,
-        leftHandMode: lhMode2,
-        leftHandBlend: lhBlend2,
-        rightHandMode: "rest",
-        rightHandBlend: 0,
-        shellIndex: shIdx,
-        shellPhase: shPhase
-      };
-    }
-    if (prof === "revolver") {
-      const cIn2 = easeInOutCubic(seg(t, 0, 0.14));
-      const cOut2 = easeInOutCubic(seg(t, 0.88, 1));
-      const cf2 = cIn2 * (1 - cOut2);
-      const roll2 = cf2 * spec.cantRollDeg * DEG_TO_RAD;
-      const pitch2 = cf2 * spec.cantPitchDeg * DEG_TO_RAD;
-      let magAttach2 = "weapon";
-      let magPull2 = 0;
-      let magOff2 = { x: 0, y: 0, z: 0 };
-      let magRot2 = { x: 0, y: 0, z: 0 };
-      let lhMode2 = "rest";
-      let lhBlend2 = 0;
-      let chargePull2 = 0;
-      let stage2 = "openCylinder";
-      if (t < 0.18) {
-        stage2 = "openCylinder";
-        lhMode2 = "chargeHandle";
-        lhBlend2 = easeInOutCubic(seg(t, 0.02, 0.18));
-        chargePull2 = easeInOutCubic(seg(t, 0.06, 0.18));
-      } else if (t < 0.45) {
-        stage2 = "pouch";
-        const u = easeInOutCubic(seg(t, 0.18, 0.45));
-        magAttach2 = "leftHand";
-        lhMode2 = "pouch";
-        lhBlend2 = 1;
-        magPull2 = u;
-        magOff2 = {
-          x: -0.03 * u,
-          y: -spec.magPullDropM * Math.sin(u * Math.PI * 0.85),
-          z: 0.02 * u
-        };
-        magRot2 = { x: 0, y: 0, z: u * Math.PI };
-        chargePull2 = 1;
-      } else if (t < 0.76) {
-        stage2 = "insert";
-        const u = easeInOutCubic(seg(t, 0.45, 0.76));
-        magAttach2 = t < commitNorm ? "leftHand" : "weapon";
-        lhMode2 = "magwell";
-        lhBlend2 = 1;
-        magPull2 = 1 - u;
-        magOff2 = {
-          x: -0.03 * (1 - u),
-          y: -0.09 * (1 - u),
-          z: 0
-        };
-        chargePull2 = 1;
-      } else if (t < 0.91) {
-        stage2 = "charge";
-        const u = seg(t, 0.76, 0.91);
-        lhMode2 = "chargeHandle";
-        lhBlend2 = u < 0.8 ? 1 : 1 - (u - 0.8) / 0.2;
-        chargePull2 = 1 - easeInOutCubic(seg(u, 0.15, 0.65));
-      } else {
-        stage2 = "recover";
-        lhMode2 = "chargeHandle";
-        lhBlend2 = 1 - easeInOutCubic(seg(t, 0.91, 1));
-      }
-      return {
-        active: t > 0 && t < 1,
-        progress: t,
-        profile: "revolver",
-        isEmpty: empty,
-        stage: stage2,
-        magCommitNorm: commitNorm,
-        weaponPosOffset: {
-          x: -0.016 * cf2,
-          y: -0.05 * cf2,
-          z: 0.018 * cf2
-        },
-        weaponRotOffsetRad: {
-          x: pitch2,
-          y: spec.cantYawRad * cf2,
-          z: roll2
-        },
-        magAttach: magAttach2,
-        magPull: magPull2,
-        magOffsetM: magOff2,
-        magRotRad: magRot2,
-        slideOffsetM: chargePull2 * spec.chargeTravelM,
-        chargePull: chargePull2,
-        leftHandMode: lhMode2,
-        leftHandBlend: lhBlend2,
-        rightHandMode: "rest",
-        rightHandBlend: 0,
-        shellIndex: 0,
-        shellPhase: 0
-      };
-    }
-    if (!empty) {
-      const isArProf = prof === "ar";
-      const cIn2 = easeInOutCubic(seg(t, 0, isArProf ? 0.13 : 0.15));
-      const cOut2 = easeInOutCubic(seg(t, isArProf ? 0.84 : 0.86, isArProf ? 0.96 : 1));
-      const cf2 = cIn2 * (1 - cOut2);
-      const seatBump2 = isArProf ? Math.sin(seg(t, 0.72, 0.82) * Math.PI) * 0.021 : 0;
-      const roll2 = cf2 * spec.cantRollDeg * DEG_TO_RAD;
-      const pitch2 = cf2 * spec.cantPitchDeg * DEG_TO_RAD;
-      const yaw2 = cf2 * spec.cantYawRad;
-      const tap2 = isArProf ? seatBump2 : Math.sin(seg(t, 0.76, 0.85) * Math.PI) * 0.015;
-      let magAttach2 = "weapon";
-      let magPull2 = 0;
-      let magOff2 = { x: 0, y: 0, z: 0 };
-      let magRot2 = { x: 0, y: 0, z: 0 };
-      let lhMode2 = "rest";
-      let lhBlend2 = 0;
-      let stage2 = "cant";
-      if (t < 0.15) {
-        stage2 = "cant";
-        lhMode2 = "magwell";
-        lhBlend2 = easeInOutCubic(seg(t, isArProf ? 0.04 : 0.02, 0.15));
-      } else if (t < 0.34) {
-        stage2 = "drop";
-        const u = easeInOutCubic(seg(t, 0.15, isArProf ? 0.30 : 0.34)); // brief hold 0.30-0.34 for ar
-        magAttach2 = "leftHand";
-        lhMode2 = "magwell";
-        lhBlend2 = 1;
-        magPull2 = u;
-        magOff2 = {
-          x: -0.018 * u,
-          y: -spec.magPullDropM * u,
-          z: 0.018 * u
-        };
-      } else if (t < 0.6) {
-        stage2 = "pouch";
-        const u = easeInOutCubic(seg(t, isArProf ? 0.36 : 0.34, 0.6));
-        const dip = Math.sin(u * Math.PI);
-        magAttach2 = "leftHand";
-        lhMode2 = "pouch";
-        lhBlend2 = 1;
-        magPull2 = 1;
-        magOff2 = {
-          x: -0.02 - 0.036 * dip,
-          y: -spec.magPullDropM - 0.055 * dip,
-          z: 0.02 + 0.025 * dip
-        };
-        magRot2 = {
-          x: u * spec.magFlipDeg * DEG_TO_RAD,
-          y: 0.22 * dip,
-          z: 0.28 * dip
-        };
-      } else if (t < 0.85) {
-        stage2 = "insert";
-        const u = easeInOutCubic(seg(t, 0.6, isArProf ? 0.77 : 0.85)); // seat hold 0.77-0.85 for ar
-        magAttach2 = t < commitNorm ? "leftHand" : "weapon";
-        lhMode2 = "magwell";
-        lhBlend2 = 1;
-        magPull2 = 1 - u;
-        magOff2 = {
-          x: -0.018 * (1 - u),
-          y: -spec.magPullDropM * (1 - u),
-          z: 0.018 * (1 - u)
-        };
-      } else {
-        stage2 = "recover";
-        lhMode2 = "magwell";
-        lhBlend2 = 1 - easeInOutCubic(seg(t, 0.85, 1));
-      }
-      return {
-        active: t > 0 && t < 1,
-        progress: t,
-        profile: prof,
-        isEmpty: false,
-        stage: stage2,
-        magCommitNorm: commitNorm,
-        weaponPosOffset: {
-          x: -0.018 * cf2,
-          y: -0.048 * cf2 + tap2,
-          z: 0.02 * cf2
-        },
-        weaponRotOffsetRad: {
-          x: pitch2 + tap2 * 1.4,
-          y: yaw2,
-          z: roll2
-        },
-        magAttach: magAttach2,
-        magPull: magPull2,
-        magOffsetM: magOff2,
-        magRotRad: magRot2,
-        slideOffsetM: 0,
-        chargePull: 0,
-        leftHandMode: lhMode2,
-        leftHandBlend: lhBlend2,
-        rightHandMode: "rest",
-        rightHandBlend: 0,
-        shellIndex: 0,
-        shellPhase: 0
-      };
-    }
-    const cIn = easeInOutCubic(seg(t, 0, 0.12));
-    const cOut = easeInOutCubic(seg(t, 0.9, 1));
-    const cf = cIn * (1 - cOut);
-    const roll = cf * spec.cantRollDeg * DEG_TO_RAD;
-    const pitch = cf * spec.cantPitchDeg * DEG_TO_RAD;
-    const yaw = cf * spec.cantYawRad;
-    const tap = Math.sin(seg(t, 0.62, 0.68) * Math.PI) * 0.015;
-    let magAttach = "weapon";
-    let magPull = 0;
-    let magOff = { x: 0, y: 0, z: 0 };
-    let magRot = { x: 0, y: 0, z: 0 };
-    let lhMode = "rest";
-    let lhBlend = 0;
-    let chargePull = spec.isSlideLockPistol ? 1 : 0;
-    let stage = "cant";
-    if (t < 0.12) {
-      stage = "cant";
-      lhMode = "magwell";
-      lhBlend = easeInOutCubic(seg(t, 0.02, 0.12));
-    } else if (t < 0.3) {
-      stage = "drop";
-      const u = easeInOutCubic(seg(t, 0.12, 0.3));
-      magAttach = "leftHand";
-      lhMode = "magwell";
-      lhBlend = 1;
-      magPull = u;
-      magOff = {
-        x: -0.02 * u,
-        y: -spec.magPullDropM * u,
-        z: 0.02 * u
-      };
-    } else if (t < 0.49) {
-      stage = "pouch";
-      const u = easeInOutCubic(seg(t, 0.3, 0.49));
-      const dip = Math.sin(u * Math.PI);
-      magAttach = "leftHand";
-      lhMode = "pouch";
-      lhBlend = 1;
-      magPull = 1;
-      magOff = {
-        x: -0.02 - 0.04 * dip,
-        y: -spec.magPullDropM - 0.06 * dip,
-        z: 0.02 + 0.03 * dip
-      };
-      magRot = {
-        x: u * spec.magFlipDeg * DEG_TO_RAD,
-        y: 0.25 * dip,
-        z: 0.35 * dip
-      };
-    } else if (t < 0.68) {
-      stage = "insert";
-      const u = easeInOutCubic(seg(t, 0.49, 0.68));
-      magAttach = t < commitNorm ? "leftHand" : "weapon";
-      lhMode = "magwell";
-      lhBlend = 1;
-      magPull = 1 - u;
-      magOff = {
-        x: -0.02 * (1 - u),
-        y: -spec.magPullDropM * (1 - u),
-        z: 0.02 * (1 - u)
-      };
-    } else if (t < 0.9) {
-      stage = "charge";
-      const u4 = seg(t, 0.68, 0.9);
-      magAttach = "weapon";
-      lhMode = spec.isSlideLockPistol ? "slideRack" : "chargeHandle";
-      lhBlend = u4 < 0.85 ? 1 : 1 - (u4 - 0.85) / 0.15;
-      if (spec.isSlideLockPistol) {
-        if (u4 < 0.28) chargePull = 1;
-        else if (u4 <= 0.54) chargePull = 1 + 0.18 * easeInOutCubic((u4 - 0.28) / 0.26);
-        else if (u4 <= 0.78) chargePull = 1.18 * (1 - easeInQuad((u4 - 0.54) / 0.24));
-        else chargePull = 0;
-      } else {
-        if (prof === "ar") {
-          // AR charging handle: crisp pull, short hold at full open so bolt check reads, hard snap home
-          if (u4 >= 0.14 && u4 <= 0.44) chargePull = easeInOutCubic((u4 - 0.14) / 0.30);
-          else if (u4 > 0.44 && u4 <= 0.62) chargePull = 1.0;
-          else if (u4 > 0.62 && u4 <= 0.80) chargePull = 1 - easeInQuad((u4 - 0.62) / 0.18);
-          else chargePull = 0;
-        } else {
-          if (u4 >= 0.16 && u4 <= 0.6) chargePull = easeInOutCubic((u4 - 0.16) / 0.44);
-          else if (u4 > 0.6 && u4 <= 0.84) chargePull = 1 - easeInQuad((u4 - 0.6) / 0.24);
-          else chargePull = 0;
-        }
-      }
-    } else {
-      stage = "recover";
-      chargePull = 0;
-      lhMode = spec.isSlideLockPistol ? "slideRack" : "chargeHandle";
-      lhBlend = 1 - easeInOutCubic(seg(t, 0.9, 1));
-    }
-    const slideOffsetM = chargePull * spec.chargeTravelM;
+
+  function makeIdleReload(prof, isEmpty, commitNorm) {
     return {
-      active: t > 0 && t < 1,
-      progress: t,
+      active: false,
+      progress: 0,
       profile: prof,
-      isEmpty: true,
-      stage,
+      isEmpty: !!isEmpty,
+      stage: "idle",
       magCommitNorm: commitNorm,
-      weaponPosOffset: {
-        x: -0.02 * cf,
-        y: -0.052 * cf + tap,
-        z: 0.022 * cf + slideOffsetM * 0.18
-      },
-      weaponRotOffsetRad: {
-        x: pitch + chargePull * 0.045,
-        y: yaw,
-        z: roll
-      },
-      magAttach,
-      magPull,
-      magOffsetM: magOff,
-      magRotRad: magRot,
-      slideOffsetM,
-      chargePull,
-      leftHandMode: lhMode,
-      leftHandBlend: lhBlend,
+      weaponPosOffset: { x: 0, y: 0, z: 0 },
+      weaponRotOffsetRad: { x: 0, y: 0, z: 0 },
+      magAttach: "weapon",
+      magPull: 0,
+      magOffsetM: { x: 0, y: 0, z: 0 },
+      magRotRad: { x: 0, y: 0, z: 0 },
+      magLocalOffset: { x: 0, y: 0, z: 0 },
+      magLocalRotX: 0,
+      magLocalRotY: 0,
+      magLocalRotZ: 0,
+      magVisible: true,
+      slideOffsetM: 0,
+      chargePull: 0,
+      boltLiftNorm: 0,
+      cylSwingNorm: 0,
+      cylSpinRad: 0,
+      barrelBreakNorm: 0,
+      leverTurnNorm: 0,
+      pumpPullNorm: 0,
+      hammerCockNorm: 0,
+      leftHandMode: "rest",
+      leftHandBlend: 0,
+      leftFingerMode: "rest",
+      leftFingerBlend: 0,
+      leftFingerCloseT: 1,
       rightHandMode: "rest",
       rightHandBlend: 0,
       shellIndex: 0,
       shellPhase: 0
     };
   }
+
+  // Dedicated AK / rock-and-lock rifle (ar_2, ar_4) tactical & empty reload sampler
+  function sampleReloadAr2(progress, isEmpty = false, catalogId = "ar_2") {
+    const t = clamp01(progress);
+    const empty = !!isEmpty;
+    const spec = WEAPON_RELOAD_SPECS.ar;
+    const commitNorm = empty ? spec.emptyMagCommitNorm : spec.tacticalMagCommitNorm;
+    if (t <= 0 || t >= 1) {
+      const r = makeIdleReload("ar", empty, commitNorm);
+      r.isAk = true;
+      r.progress = t;
+      return r;
+    }
+
+    const ms = resolveSplitSpec(catalogId) || SPLIT_MODEL_SPECS.assault_rifle_2;
+    const md = ms.magDropRaw;
+    let magX = 0, magY = 0, magZ = 0;
+    let magRotX = 0, magRotY = 0, magRotZ = 0;
+    let magVisible = true;
+    let magAttach = "weapon";
+    let magPull = 0;
+    let chargePull = 0;
+    let lhMode = "rest";
+    let lhBlend = 0;
+    let lfMode = "rest";
+    let lfBlend = 0;
+    let lfCloseT = 1;
+    let stage = "cant";
+    let px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0;
+
+    if (!empty) {
+      const cIn = easeInOutCubic(seg(t, 0, 0.12));
+      const cOut = easeInOutCubic(seg(t, 0.84, 0.97));
+      const cf = cIn * (1 - cOut);
+      const seatBump = Math.sin(seg(t, 0.74, 0.81) * Math.PI) * 0.022;
+      const pullDip = Math.sin(seg(t, 0.16, 0.28) * Math.PI) * -0.009;
+      px = 0.046 * cf;
+      py = -0.022 * cf + seatBump + pullDip;
+      pz = 0.010 * cf;
+      rx = (18 * DEG_TO_RAD) * cf + seatBump * 1.5;
+      ry = 0.14 * cf;
+      rz = 0.34 * cf;
+
+      if (t < 0.11) {
+        stage = "cant";
+        lhMode = "magwell"; lhBlend = easeInOutCubic(seg(t, 0.02, 0.11));
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.09));
+      } else if (t < 0.16) {
+        stage = "gripMag";
+        lhMode = "magwell"; lhBlend = 1;
+        lfMode = "mag"; lfBlend = 1; lfCloseT = seg(t, 0.11, 0.155);
+      } else if (t < 0.31) {
+        stage = "drop";
+        const uRock = easeInOutCubic(seg(t, 0.16, 0.24));
+        const uDrop = easeInOutCubic(seg(t, 0.21, 0.31));
+        magAttach = "leftHand"; magPull = uDrop;
+        magRotY = -0.58 * uRock;
+        magX = md[0] * uDrop; magY = md[1] * uDrop; magZ = md[2] * uDrop;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.36) {
+        stage = "holdClear";
+        magAttach = "leftHand"; magPull = 1; magRotY = -0.58;
+        magX = md[0]; magY = md[1]; magZ = md[2];
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.55) {
+        stage = "pouch";
+        const u = easeInOutCubic(seg(t, 0.36, 0.55));
+        const dip = Math.sin(u * Math.PI);
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0] - 0.0024 * dip;
+        magY = md[1] + 0.0048 * dip;
+        magZ = md[2] - 0.0110 * dip;
+        magRotY = u < 0.5 ? (-0.58 - 0.26 * dip) : (-0.60 - 0.22 * dip);
+        magRotX = 0.24 * dip; magRotZ = -0.20 * dip;
+        magVisible = dip < 0.88;
+        lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.70) {
+        stage = "insert";
+        const uRise = easeInOutCubic(seg(t, 0.55, 0.66));
+        magAttach = "leftHand"; magPull = 1 - uRise;
+        magX = md[0] * (1 - uRise); magY = md[1] * (1 - uRise); magZ = md[2] * (1 - uRise);
+        magRotY = -0.60;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.79) {
+        stage = "seat";
+        const uRockIn = easeInOutCubic(seg(t, 0.70, 0.78));
+        magAttach = t < commitNorm ? "leftHand" : "weapon";
+        magRotY = -0.60 * (1 - uRockIn);
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.84) {
+        stage = "holdSeat";
+        magAttach = "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else {
+        stage = "recover";
+        const uOpen = seg(t, 0.84, 0.89);
+        const uRet = easeInOutCubic(seg(t, 0.85, 0.96));
+        const uClose = seg(t, 0.92, 1.0);
+        lhMode = "magwell"; lhBlend = 1 - uRet;
+        if (t < 0.92) { lfMode = "open"; lfBlend = easeInOutCubic(uOpen); lfCloseT = 0; }
+        else { lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose; }
+      }
+    } else {
+      const cIn = easeInOutCubic(seg(t, 0, 0.10));
+      const cOut = easeInOutCubic(seg(t, 0.90, 0.99));
+      const cf = cIn * (1 - cOut);
+      const boltPhase = easeInOutCubic(seg(t, 0.64, 0.74)) * (1 - easeInOutCubic(seg(t, 0.90, 0.98)));
+      const magPhase = cf * (1 - boltPhase);
+      const seatBump = Math.sin(seg(t, 0.61, 0.67) * Math.PI) * 0.022;
+      const snapBump = Math.sin(seg(t, 0.90, 0.95) * Math.PI) * 0.015;
+      const pullDip = Math.sin(seg(t, 0.13, 0.23) * Math.PI) * -0.009;
+      px = 0.046 * magPhase + 0.032 * boltPhase;
+      py = -0.022 * magPhase - 0.048 * boltPhase + seatBump + snapBump + pullDip;
+      pz = 0.010 * magPhase + 0.016 * boltPhase;
+      rx = (18 * DEG_TO_RAD) * magPhase + 0.08 * boltPhase + seatBump * 1.4 + snapBump * 1.3;
+      ry = 0.14 * magPhase - 0.22 * boltPhase;
+      rz = 0.34 * magPhase - 0.44 * boltPhase;
+
+      if (t < 0.09) {
+        stage = "cant";
+        lhMode = "magwell"; lhBlend = easeInOutCubic(seg(t, 0.01, 0.09));
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.075));
+      } else if (t < 0.125) {
+        stage = "gripMag";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1; lfCloseT = seg(t, 0.09, 0.125);
+      } else if (t < 0.25) {
+        stage = "drop";
+        const uRock = easeInOutCubic(seg(t, 0.125, 0.19));
+        const uDrop = easeInOutCubic(seg(t, 0.16, 0.25));
+        magAttach = "leftHand"; magPull = uDrop;
+        magRotY = -0.58 * uRock;
+        magX = md[0] * uDrop; magY = md[1] * uDrop; magZ = md[2] * uDrop;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.29) {
+        stage = "holdClear";
+        magAttach = "leftHand"; magPull = 1; magRotY = -0.58;
+        magX = md[0]; magY = md[1]; magZ = md[2];
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.44) {
+        stage = "pouch";
+        const u = easeInOutCubic(seg(t, 0.29, 0.44));
+        const dip = Math.sin(u * Math.PI);
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0] - 0.0024 * dip; magY = md[1] + 0.0048 * dip; magZ = md[2] - 0.0110 * dip;
+        magRotY = u < 0.5 ? (-0.58 - 0.26 * dip) : (-0.60 - 0.22 * dip);
+        magRotX = 0.24 * dip; magRotZ = -0.20 * dip;
+        magVisible = dip < 0.88;
+        lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.57) {
+        stage = "insert";
+        const uRise = easeInOutCubic(seg(t, 0.44, 0.53));
+        magAttach = "leftHand"; magPull = 1 - uRise;
+        magX = md[0] * (1 - uRise); magY = md[1] * (1 - uRise); magZ = md[2] * (1 - uRise);
+        magRotY = -0.60;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.64) {
+        stage = "seat";
+        const uRockIn = easeInOutCubic(seg(t, 0.57, 0.635));
+        magAttach = t < commitNorm ? "leftHand" : "weapon";
+        magRotY = -0.60 * (1 - uRockIn);
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.68) {
+        stage = "holdSeat";
+        magAttach = "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.75) {
+        stage = "reachBolt";
+        magAttach = "weapon"; lhMode = "chargeHandle"; lhBlend = 1;
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.68, 0.72)); lfCloseT = 0;
+      } else if (t < 0.83) {
+        stage = "charge";
+        const uClose = seg(t, 0.75, 0.775);
+        const uPull = easeInOutCubic(seg(t, 0.765, 0.83));
+        chargePull = uPull; magAttach = "weapon"; lhMode = "chargeHandle"; lhBlend = 1;
+        lfMode = "bolt"; lfBlend = 1; lfCloseT = uClose;
+      } else if (t < 0.88) {
+        stage = "holdBoltOpen";
+        chargePull = 1.0; magAttach = "weapon"; lhMode = "chargeHandle"; lhBlend = 1;
+        lfMode = "bolt"; lfBlend = 1; lfCloseT = 1;
+      } else if (t < 0.92) {
+        stage = "chargeRelease";
+        const uSnap = easeInQuad(seg(t, 0.88, 0.915));
+        chargePull = 1 - uSnap; magAttach = "weapon"; lhMode = "chargeHandle"; lhBlend = 1;
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.88, 0.92)); lfCloseT = 0;
+      } else {
+        stage = "recover";
+        chargePull = 0;
+        const uRet = easeInOutCubic(seg(t, 0.92, 0.975));
+        const uClose = seg(t, 0.955, 1.0);
+        lhMode = "chargeHandle"; lhBlend = 1 - uRet;
+        lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose;
+      }
+      pz += chargePull * 0.008;
+      rx += chargePull * 0.025;
+    }
+
+    return {
+      active: true,
+      progress: t,
+      profile: "ar",
+      isAk: true,
+      isEmpty: empty,
+      stage,
+      magCommitNorm: commitNorm,
+      weaponPosOffset: { x: px, y: py, z: pz },
+      weaponRotOffsetRad: { x: rx, y: ry, z: rz },
+      magAttach,
+      magPull,
+      magOffsetM: { x: -magY * 16.5, y: magZ * 16.5, z: -magX * 16.5 },
+      magRotRad: { x: magRotX, y: magRotY, z: magRotZ },
+      magLocalOffset: { x: magX, y: magY, z: magZ },
+      magLocalRotX: magRotX,
+      magLocalRotY: magRotY,
+      magLocalRotZ: magRotZ,
+      magVisible,
+      slideOffsetM: chargePull * spec.chargeTravelM,
+      chargePull,
+      boltLiftNorm: 0,
+      cylSwingNorm: 0,
+      cylSpinRad: 0,
+      barrelBreakNorm: 0,
+      leverTurnNorm: 0,
+      pumpPullNorm: 0,
+      hammerCockNorm: 0,
+      leftHandMode: lhMode,
+      leftHandBlend: lhBlend,
+      leftFingerMode: lfMode,
+      leftFingerBlend: lfBlend,
+      leftFingerCloseT: lfCloseT,
+      rightHandMode: "rest",
+      rightHandBlend: 0,
+      shellIndex: 0,
+      shellPhase: 0
+    };
+  }
+
+  // Straight-insertion box magazine + rear/top/side bolt reload (SMG, AR-X, Bullpup, Sniper)
+  function sampleReloadBoxMag(prof, t, empty, commitNorm, ms) {
+    const spec = WEAPON_RELOAD_SPECS[prof] || WEAPON_RELOAD_SPECS.ar;
+    const md = ms.magDropRaw;
+    const isBullpup = prof === "bullpup";
+    const isSniper = prof === "sniper";
+    let magX = 0, magY = 0, magZ = 0;
+    let magRotX = 0, magRotY = 0, magRotZ = 0;
+    let magVisible = true, magAttach = "weapon", magPull = 0, chargePull = 0, boltLiftNorm = 0;
+    let lhMode = "rest", lhBlend = 0, lfMode = "rest", lfBlend = 0, lfCloseT = 1;
+    let rhMode = "rest", rhBlend = 0;
+    let stage = "cant";
+    let px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0;
+
+    // Roll/cant orientation exposes magwell clearly without clipping the camera
+    const rollTarget = isBullpup ? 0.30 : 0.32;
+    const pitchTarget = isBullpup ? 0.20 : ((isSniper ? 14 : 15) * DEG_TO_RAD);
+    const yawTarget = isBullpup ? 0.16 : 0.12;
+
+    if (!empty) {
+      const cIn = easeInOutCubic(seg(t, 0, 0.12));
+      const cOut = easeInOutCubic(seg(t, 0.84, 0.97));
+      const cf = cIn * (1 - cOut);
+      const seatBump = Math.sin(seg(t, 0.74, 0.81) * Math.PI) * 0.020;
+      const pullDip = Math.sin(seg(t, 0.16, 0.27) * Math.PI) * -0.008;
+      px = (isBullpup ? 0.048 : 0.042) * cf;
+      py = (isBullpup ? 0.026 : -0.020) * cf + seatBump + pullDip;
+      pz = (isBullpup ? -0.032 : 0.012) * cf;
+      rx = pitchTarget * cf + seatBump * 1.4;
+      ry = yawTarget * cf;
+      rz = rollTarget * cf;
+
+      if (t < 0.11) {
+        stage = "cant"; lhMode = "magwell"; lhBlend = easeInOutCubic(seg(t, 0.02, 0.11));
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.09));
+      } else if (t < 0.16) {
+        stage = "gripMag"; lhMode = "magwell"; lhBlend = 1;
+        lfMode = "mag"; lfBlend = 1; lfCloseT = seg(t, 0.11, 0.155);
+      } else if (t < 0.31) {
+        stage = "drop";
+        const u = easeInOutCubic(seg(t, 0.16, 0.31));
+        magAttach = "leftHand"; magPull = u;
+        magX = md[0] * u; magY = md[1] * u; magZ = md[2] * u;
+        magRotY = (isBullpup ? 0.22 : -0.14) * u;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.36) {
+        stage = "holdClear";
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0]; magY = md[1]; magZ = md[2];
+        magRotY = isBullpup ? 0.22 : -0.14;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.56) {
+        stage = "pouch";
+        const u = easeInOutCubic(seg(t, 0.36, 0.56));
+        const dip = Math.sin(u * Math.PI);
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0] - 0.0020 * dip; magY = md[1] + 0.0044 * dip; magZ = md[2] - 0.0095 * dip;
+        magRotX = 0.22 * dip; magRotY = (isBullpup ? 0.20 : -0.18) - 0.34 * dip; magRotZ = -0.18 * dip;
+        magVisible = dip < 0.88;
+        lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.72) {
+        stage = "insert";
+        const u = easeInOutCubic(seg(t, 0.56, 0.70));
+        magAttach = t < commitNorm ? "leftHand" : "weapon";
+        magPull = 1 - u;
+        magX = md[0] * (1 - u); magY = md[1] * (1 - u); magZ = md[2] * (1 - u);
+        magRotY = (isBullpup ? 0.14 : -0.10) * (1 - u);
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.79) {
+        stage = "seat";
+        magAttach = t < commitNorm ? "leftHand" : "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.84) {
+        stage = "holdSeat";
+        magAttach = "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else {
+        stage = "recover";
+        const uOpen = seg(t, 0.84, 0.89);
+        const uRet = easeInOutCubic(seg(t, 0.85, 0.96));
+        const uClose = seg(t, 0.92, 1.0);
+        lhMode = "magwell"; lhBlend = 1 - uRet;
+        if (t < 0.92) { lfMode = "open"; lfBlend = easeInOutCubic(uOpen); lfCloseT = 0; }
+        else { lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose; }
+      }
+    } else {
+      const cIn = easeInOutCubic(seg(t, 0, 0.10));
+      const cOut = easeInOutCubic(seg(t, 0.90, 0.99));
+      const cf = cIn * (1 - cOut);
+      const boltPhase = easeInOutCubic(seg(t, 0.64, 0.74)) * (1 - easeInOutCubic(seg(t, 0.90, 0.98)));
+      const magPhase = cf * (1 - boltPhase);
+      const seatBump = Math.sin(seg(t, 0.61, 0.67) * Math.PI) * 0.020;
+      const snapBump = Math.sin(seg(t, 0.90, 0.95) * Math.PI) * 0.015;
+      const pullDip = Math.sin(seg(t, 0.13, 0.23) * Math.PI) * -0.008;
+      // Snipers roll slightly left/up for right-side bolt lift+pull; SMG/AR/Bullpup lower left-side for charging handle
+      const boltRz = isSniper ? 0.24 : -0.34;
+      const boltRy = isSniper ? -0.14 : -0.18;
+      px = (isBullpup ? 0.048 : 0.042) * magPhase + (isSniper ? 0.010 : 0.026) * boltPhase;
+      py = (isBullpup ? 0.026 : -0.020) * magPhase - 0.036 * boltPhase + seatBump + snapBump + pullDip;
+      pz = (isBullpup ? -0.032 : 0.012) * magPhase + 0.014 * boltPhase;
+      rx = pitchTarget * magPhase + 0.08 * boltPhase + seatBump * 1.4 + snapBump * 1.2;
+      ry = yawTarget * magPhase + boltRy * boltPhase;
+      rz = rollTarget * magPhase + boltRz * boltPhase;
+
+      if (t < 0.09) {
+        stage = "cant"; lhMode = "magwell"; lhBlend = easeInOutCubic(seg(t, 0.01, 0.09));
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.075));
+      } else if (t < 0.125) {
+        stage = "gripMag"; lhMode = "magwell"; lhBlend = 1;
+        lfMode = "mag"; lfBlend = 1; lfCloseT = seg(t, 0.09, 0.125);
+      } else if (t < 0.25) {
+        stage = "drop";
+        const u = easeInOutCubic(seg(t, 0.125, 0.25));
+        magAttach = "leftHand"; magPull = u;
+        magX = md[0] * u; magY = md[1] * u; magZ = md[2] * u;
+        magRotY = (isBullpup ? 0.22 : -0.14) * u;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.29) {
+        stage = "holdClear";
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0]; magY = md[1]; magZ = md[2];
+        magRotY = isBullpup ? 0.22 : -0.14;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.44) {
+        stage = "pouch";
+        const u = easeInOutCubic(seg(t, 0.29, 0.44));
+        const dip = Math.sin(u * Math.PI);
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0] - 0.0020 * dip; magY = md[1] + 0.0044 * dip; magZ = md[2] - 0.0095 * dip;
+        magRotX = 0.22 * dip; magRotY = (isBullpup ? 0.20 : -0.18) - 0.34 * dip; magRotZ = -0.18 * dip;
+        magVisible = dip < 0.88;
+        lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.58) {
+        stage = "insert";
+        const u = easeInOutCubic(seg(t, 0.44, 0.56));
+        magAttach = "leftHand"; magPull = 1 - u;
+        magX = md[0] * (1 - u); magY = md[1] * (1 - u); magZ = md[2] * (1 - u);
+        magRotY = (isBullpup ? 0.14 : -0.10) * (1 - u);
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.64) {
+        stage = "seat";
+        magAttach = t < commitNorm ? "leftHand" : "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.68) {
+        stage = "holdSeat";
+        magAttach = "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.75) {
+        stage = "reachBolt";
+        magAttach = "weapon";
+        if (isSniper) {
+          lhMode = "magwell"; lhBlend = 1 - easeInOutCubic(seg(t, 0.68, 0.73));
+          rhMode = "boltHandle"; rhBlend = easeInOutCubic(seg(t, 0.68, 0.75));
+          boltLiftNorm = easeInOutCubic(seg(t, 0.71, 0.75));
+        } else {
+          lhMode = "chargeHandle"; lhBlend = 1;
+          lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.68, 0.72)); lfCloseT = 0;
+        }
+      } else if (t < 0.83) {
+        stage = "charge";
+        const uPull = easeInOutCubic(seg(t, 0.76, 0.83));
+        chargePull = uPull; magAttach = "weapon";
+        if (isSniper) {
+          rhMode = "boltHandle"; rhBlend = 1; boltLiftNorm = 1;
+        } else {
+          lhMode = "chargeHandle"; lhBlend = 1;
+          lfMode = "bolt"; lfBlend = 1; lfCloseT = seg(t, 0.75, 0.775);
+        }
+      } else if (t < 0.88) {
+        stage = "holdBoltOpen";
+        chargePull = 1.0; magAttach = "weapon";
+        if (isSniper) {
+          rhMode = "boltHandle"; rhBlend = 1; boltLiftNorm = 1;
+        } else {
+          lhMode = "chargeHandle"; lhBlend = 1;
+          lfMode = "bolt"; lfBlend = 1; lfCloseT = 1;
+        }
+      } else if (t < 0.93) {
+        stage = "chargeRelease";
+        const uSnap = easeInQuad(seg(t, 0.88, 0.915));
+        chargePull = 1 - uSnap; magAttach = "weapon";
+        if (isSniper) {
+          rhMode = "boltHandle"; rhBlend = 1;
+          boltLiftNorm = 1 - easeInOutCubic(seg(t, 0.905, 0.93));
+        } else {
+          lhMode = "chargeHandle"; lhBlend = 1;
+          lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.88, 0.92)); lfCloseT = 0;
+        }
+      } else {
+        stage = "recover";
+        chargePull = 0; boltLiftNorm = 0;
+        const uRet = easeInOutCubic(seg(t, 0.93, 0.98));
+        const uClose = seg(t, 0.955, 1.0);
+        if (isSniper) {
+          rhMode = "boltHandle"; rhBlend = 1 - uRet;
+        } else {
+          lhMode = "chargeHandle"; lhBlend = 1 - uRet;
+          lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose;
+        }
+      }
+      pz += chargePull * 0.008;
+      rx += chargePull * 0.024;
+    }
+
+    return {
+      active: true,
+      progress: t,
+      profile: prof,
+      isEmpty: empty,
+      stage,
+      magCommitNorm: commitNorm,
+      weaponPosOffset: { x: px, y: py, z: pz },
+      weaponRotOffsetRad: { x: rx, y: ry, z: rz },
+      magAttach,
+      magPull,
+      magOffsetM: { x: -magY * 16.5, y: magZ * 16.5, z: -magX * 16.5 },
+      magRotRad: { x: magRotX, y: magRotY, z: magRotZ },
+      magLocalOffset: { x: magX, y: magY, z: magZ },
+      magLocalRotX: magRotX,
+      magLocalRotY: magRotY,
+      magLocalRotZ: magRotZ,
+      magVisible,
+      slideOffsetM: chargePull * spec.chargeTravelM,
+      chargePull,
+      boltLiftNorm,
+      cylSwingNorm: 0,
+      cylSpinRad: 0,
+      barrelBreakNorm: 0,
+      leverTurnNorm: 0,
+      pumpPullNorm: 0,
+      hammerCockNorm: 0,
+      leftHandMode: lhMode,
+      leftHandBlend: lhBlend,
+      leftFingerMode: lfMode,
+      leftFingerBlend: lfBlend,
+      leftFingerCloseT: lfCloseT,
+      rightHandMode: rhMode,
+      rightHandBlend: rhBlend,
+      shellIndex: 0,
+      shellPhase: 0
+    };
+  }
+
+  // Pistol reload: angled grip mag extraction, internal black column + brass round, slide lock & rack on empty
+  function sampleReloadPistol(t, empty, commitNorm, ms) {
+    const spec = WEAPON_RELOAD_SPECS.pistol;
+    const md = ms.magDropRaw;
+    let magX = 0, magY = 0, magZ = 0, magRotX = 0, magRotY = 0, magRotZ = 0;
+    let magVisible = true, magAttach = "weapon", magPull = 0;
+    let chargePull = empty ? 1 : 0;
+    let lhMode = "rest", lhBlend = 0, lfMode = "rest", lfBlend = 0, lfCloseT = 1;
+    let stage = "cant";
+    let px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0;
+
+    if (!empty) {
+      const cIn = easeInOutCubic(seg(t, 0, 0.13));
+      const cOut = easeInOutCubic(seg(t, 0.84, 0.98));
+      const cf = cIn * (1 - cOut);
+      const seatBump = Math.sin(seg(t, 0.74, 0.82) * Math.PI) * 0.017;
+      px = 0.046 * cf;
+      py = 0.055 * cf + seatBump;
+      pz = -0.016 * cf;
+      rx = (16 * DEG_TO_RAD) * cf + seatBump * 1.4;
+      ry = 0.22 * cf;
+      rz = 0.36 * cf;
+
+      if (t < 0.12) {
+        stage = "cant"; lhMode = "magwell"; lhBlend = easeInOutCubic(seg(t, 0.02, 0.12));
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.10));
+      } else if (t < 0.32) {
+        stage = "drop";
+        const u = easeInOutCubic(seg(t, 0.12, 0.28));
+        magAttach = "leftHand"; magPull = u;
+        magX = md[0] * u; magY = md[1] * u; magZ = md[2] * u;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1; lfCloseT = seg(t, 0.12, 0.18);
+      } else if (t < 0.37) {
+        stage = "holdClear";
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0]; magY = md[1]; magZ = md[2];
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.56) {
+        stage = "pouch";
+        const u = easeInOutCubic(seg(t, 0.37, 0.56));
+        const dip = Math.sin(u * Math.PI);
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0] - 0.0018 * dip; magY = md[1] + 0.0038 * dip; magZ = md[2] - 0.0085 * dip;
+        magRotX = 0.24 * dip; magRotY = -0.35 * dip;
+        magVisible = dip < 0.88;
+        lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.78) {
+        stage = "insert";
+        const u = easeInOutCubic(seg(t, 0.56, 0.74));
+        magAttach = t < commitNorm ? "leftHand" : "weapon";
+        magPull = 1 - u;
+        magX = md[0] * (1 - u); magY = md[1] * (1 - u); magZ = md[2] * (1 - u);
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.84) {
+        stage = "holdSeat";
+        magAttach = "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else {
+        stage = "recover";
+        const uOpen = seg(t, 0.84, 0.89);
+        const uRet = easeInOutCubic(seg(t, 0.85, 0.96));
+        const uClose = seg(t, 0.92, 1.0);
+        lhMode = "magwell"; lhBlend = 1 - uRet;
+        if (t < 0.92) { lfMode = "open"; lfBlend = easeInOutCubic(uOpen); lfCloseT = 0; }
+        else { lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose; }
+      }
+    } else {
+      const cIn = easeInOutCubic(seg(t, 0, 0.11));
+      const cOut = easeInOutCubic(seg(t, 0.90, 0.99));
+      const cf = cIn * (1 - cOut);
+      const slidePhase = easeInOutCubic(seg(t, 0.64, 0.74)) * (1 - easeInOutCubic(seg(t, 0.90, 0.98)));
+      const magPhase = cf * (1 - slidePhase);
+      const seatBump = Math.sin(seg(t, 0.60, 0.66) * Math.PI) * 0.017;
+      const snapBump = Math.sin(seg(t, 0.87, 0.93) * Math.PI) * 0.014;
+      px = 0.046 * magPhase + 0.026 * slidePhase;
+      py = 0.055 * magPhase + 0.012 * slidePhase + seatBump + snapBump;
+      pz = -0.016 * magPhase + 0.004 * slidePhase;
+      rx = (16 * DEG_TO_RAD) * magPhase + 0.08 * slidePhase + seatBump * 1.3 + snapBump * 1.2;
+      ry = 0.22 * magPhase - 0.14 * slidePhase;
+      rz = 0.36 * magPhase - 0.28 * slidePhase;
+
+      if (t < 0.10) {
+        stage = "cant"; lhMode = "magwell"; lhBlend = easeInOutCubic(seg(t, 0.01, 0.10));
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.08));
+      } else if (t < 0.26) {
+        stage = "drop";
+        const u = easeInOutCubic(seg(t, 0.10, 0.26));
+        magAttach = "leftHand"; magPull = u;
+        magX = md[0] * u; magY = md[1] * u; magZ = md[2] * u;
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1; lfCloseT = seg(t, 0.10, 0.15);
+      } else if (t < 0.30) {
+        stage = "holdClear";
+        magAttach = "leftHand"; magPull = 1; magX = md[0]; magY = md[1]; magZ = md[2];
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.46) {
+        stage = "pouch";
+        const u = easeInOutCubic(seg(t, 0.30, 0.46));
+        const dip = Math.sin(u * Math.PI);
+        magAttach = "leftHand"; magPull = 1;
+        magX = md[0] - 0.0018 * dip; magY = md[1] + 0.0038 * dip; magZ = md[2] - 0.0085 * dip;
+        magRotX = 0.24 * dip; magRotY = -0.35 * dip;
+        magVisible = dip < 0.88;
+        lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.62) {
+        stage = "insert";
+        const u = easeInOutCubic(seg(t, 0.46, 0.60));
+        magAttach = t < commitNorm ? "leftHand" : "weapon";
+        magPull = 1 - u;
+        magX = md[0] * (1 - u); magY = md[1] * (1 - u); magZ = md[2] * (1 - u);
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.67) {
+        stage = "holdSeat";
+        magAttach = "weapon";
+        lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+      } else if (t < 0.74) {
+        stage = "reachSlide";
+        chargePull = 1; magAttach = "weapon";
+        lhMode = "slideRack"; lhBlend = 1;
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.67, 0.71)); lfCloseT = 0;
+      } else if (t < 0.83) {
+        stage = "charge";
+        const uPull = easeInOutCubic(seg(t, 0.74, 0.80));
+        chargePull = 1 + 0.16 * uPull;
+        magAttach = "weapon"; lhMode = "slideRack"; lhBlend = 1;
+        lfMode = "bolt"; lfBlend = 1; lfCloseT = seg(t, 0.74, 0.77);
+      } else if (t < 0.90) {
+        stage = "chargeRelease";
+        const uSnap = easeInQuad(seg(t, 0.83, 0.875));
+        chargePull = 1.16 * (1 - uSnap);
+        magAttach = "weapon"; lhMode = "slideRack"; lhBlend = 1;
+        lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.83, 0.87)); lfCloseT = 0;
+      } else {
+        stage = "recover";
+        chargePull = 0;
+        const uRet = easeInOutCubic(seg(t, 0.90, 0.97));
+        const uClose = seg(t, 0.94, 1.0);
+        lhMode = "slideRack"; lhBlend = 1 - uRet;
+        lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose;
+      }
+    }
+
+    return {
+      active: true,
+      progress: t,
+      profile: "pistol",
+      isEmpty: empty,
+      stage,
+      magCommitNorm: commitNorm,
+      weaponPosOffset: { x: px, y: py, z: pz },
+      weaponRotOffsetRad: { x: rx, y: ry, z: rz },
+      magAttach,
+      magPull,
+      magOffsetM: { x: -magY * 16.5, y: magZ * 16.5, z: -magX * 16.5 },
+      magRotRad: { x: magRotX, y: magRotY, z: magRotZ },
+      magLocalOffset: { x: magX, y: magY, z: magZ },
+      magLocalRotX: magRotX,
+      magLocalRotY: magRotY,
+      magLocalRotZ: magRotZ,
+      magVisible,
+      slideOffsetM: chargePull * spec.chargeTravelM,
+      chargePull,
+      boltLiftNorm: 0,
+      cylSwingNorm: 0,
+      cylSpinRad: 0,
+      barrelBreakNorm: 0,
+      leverTurnNorm: 0,
+      pumpPullNorm: 0,
+      hammerCockNorm: 0,
+      leftHandMode: lhMode,
+      leftHandBlend: lhBlend,
+      leftFingerMode: lfMode,
+      leftFingerBlend: lfBlend,
+      leftFingerCloseT: lfCloseT,
+      rightHandMode: "rest",
+      rightHandBlend: 0,
+      shellIndex: 0,
+      shellPhase: 0
+    };
+  }
+
+  // Revolver reload: unlatch cylinder, swing LEFT (-rotX), tilt/eject, holdOpen, insert brass speedloader, flick wrist shut
+  function sampleReloadRevolver(t, empty, commitNorm, ms) {
+    const md = ms.magDropRaw;
+    const cIn = easeInOutCubic(seg(t, 0, 0.14));
+    const cOut = easeInOutCubic(seg(t, 0.87, 0.99));
+    const cf = cIn * (1 - cOut);
+    const snapFlick = Math.sin(seg(t, 0.81, 0.89) * Math.PI);
+    const dumpTilt = Math.sin(seg(t, 0.18, 0.34) * Math.PI);
+
+    let px = 0.042 * cf;
+    let py = 0.016 * cf + dumpTilt * 0.014 - snapFlick * 0.014;
+    let pz = -0.008 * cf;
+    let rx = (18 * DEG_TO_RAD) * cf + dumpTilt * 0.14;
+    let ry = -0.28 * cf;
+    let rz = -0.26 * cf + snapFlick * 0.20; // cant right slightly & turn barrel right so left swung-out cylinder + speedloader sit in clear view!
+
+    let cylSwingNorm = 0;
+    let cylSpinRad = 0;
+    let magX = 0, magY = 0, magZ = 0, magRotX = 0, magRotY = 0, magRotZ = 0;
+    let magVisible = false, magAttach = "weapon", magPull = 0;
+    let lhMode = "rest", lhBlend = 0, lfMode = "rest", lfBlend = 0, lfCloseT = 1;
+    let stage = "openCylinder";
+
+    if (t < 0.18) {
+      stage = "openCylinder";
+      cylSwingNorm = easeInOutCubic(seg(t, 0.06, 0.18));
+      lhMode = "chargeHandle"; lhBlend = easeInOutCubic(seg(t, 0.01, 0.12));
+      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.10));
+    } else if (t < 0.26) {
+      stage = "holdCylinderOpen";
+      cylSwingNorm = 1;
+      cylSpinRad = seg(t, 0.18, 0.26) * 0.6;
+      lhMode = "chargeHandle"; lhBlend = 1;
+      lfMode = "open"; lfBlend = 1; lfCloseT = 0;
+    } else if (t < 0.48) {
+      stage = "pouch";
+      cylSwingNorm = 1;
+      const u = easeInOutCubic(seg(t, 0.26, 0.48));
+      const appear = u > 0.35;
+      const uIn = seg(u, 0.35, 1.0);
+      magAttach = "leftHand"; magVisible = appear; magPull = 1 - uIn * 0.3;
+      magX = md[0] * (1 - uIn * 0.5);
+      magY = md[1] * (1 - uIn * 0.2) + 0.0024 * ms.scaleFac;
+      magZ = md[2] * (1 - uIn * 0.5);
+      magRotX = (1 - uIn) * 0.35;
+      lhMode = "pouch"; lhBlend = 1;
+      lfMode = "mag"; lfBlend = 1; lfCloseT = seg(u, 0.35, 0.65);
+    } else if (t < 0.72) {
+      stage = "insert";
+      cylSwingNorm = 1;
+      const u = easeInOutCubic(seg(t, 0.48, 0.68));
+      magAttach = t < commitNorm ? "leftHand" : "weapon";
+      magVisible = t < commitNorm + 0.04;
+      magPull = 1 - u;
+      magX = (md[0] * 0.45) * (1 - u) - 0.0020 * ms.scaleFac * (1 - u);
+      magY = 0.0032 * ms.scaleFac + (md[1] * 0.8 - 0.0032 * ms.scaleFac) * (1 - u);
+      magZ = 0.0018 * ms.scaleFac + (md[2] * 0.4 - 0.0018 * ms.scaleFac) * (1 - u);
+      lhMode = "magwell"; lhBlend = 1;
+      lfMode = "mag"; lfBlend = 1;
+    } else if (t < 0.78) {
+      stage = "holdSeat";
+      cylSwingNorm = 1; magVisible = false;
+      lhMode = "magwell"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+    } else if (t < 0.88) {
+      stage = "charge";
+      const uShut = easeInQuad(seg(t, 0.79, 0.86));
+      cylSwingNorm = 1 - uShut;
+      cylSpinRad = uShut * 0.85;
+      magVisible = false;
+      lhMode = "chargeHandle"; lhBlend = 1;
+      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.83, 0.88)); lfCloseT = 0;
+    } else {
+      stage = "recover";
+      cylSwingNorm = 0; magVisible = false;
+      const uRet = easeInOutCubic(seg(t, 0.88, 0.96));
+      const uClose = seg(t, 0.93, 1.0);
+      lhMode = "chargeHandle"; lhBlend = 1 - uRet;
+      lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose;
+    }
+
+    return {
+      active: true,
+      progress: t,
+      profile: "revolver",
+      isEmpty: empty,
+      stage,
+      magCommitNorm: commitNorm,
+      weaponPosOffset: { x: px, y: py, z: pz },
+      weaponRotOffsetRad: { x: rx, y: ry, z: rz },
+      magAttach,
+      magPull,
+      magOffsetM: { x: -magY * 16.5, y: magZ * 16.5, z: -magX * 16.5 },
+      magRotRad: { x: magRotX, y: magRotY, z: magRotZ },
+      magLocalOffset: { x: magX, y: magY, z: magZ },
+      magLocalRotX: magRotX,
+      magLocalRotY: magRotY,
+      magLocalRotZ: magRotZ,
+      magVisible,
+      slideOffsetM: 0,
+      chargePull: cylSwingNorm,
+      boltLiftNorm: 0,
+      cylSwingNorm,
+      cylSpinRad,
+      barrelBreakNorm: 0,
+      leverTurnNorm: 0,
+      pumpPullNorm: 0,
+      hammerCockNorm: 0,
+      leftHandMode: lhMode,
+      leftHandBlend: lhBlend,
+      leftFingerMode: lfMode,
+      leftFingerBlend: lfBlend,
+      leftFingerCloseT: lfCloseT,
+      rightHandMode: "rest",
+      rightHandBlend: 0,
+      shellIndex: 0,
+      shellPhase: 0
+    };
+  }
+
+  // Pump shotgun shell-by-shell reload (open pump on empty entry, feed 12ga shell(s), rack closed on exit)
+  function sampleReloadShotgun(t, shellsToLoad, empty, commitNorm, ms) {
+    const spec = WEAPON_RELOAD_SPECS.shotgun;
+    const shells = Math.max(1, Math.round(shellsToLoad || 1));
+    const enter = spec.shotgunEnterSec ?? 0.24;
+    const perShell = spec.shotgunShellSec ?? 0.38;
+    const exit = empty ? (spec.shotgunEmptyExitSec ?? 0.36) : (spec.shotgunTacticalExitSec ?? 0.18);
+    const total = Math.max(0.1, enter + shells * perShell + exit);
+    const eSh = enter / total;
+    const xSh = exit / total;
+    const bSh = Math.max(0.05, 1 - eSh - xSh);
+    const cIn = easeInOutCubic(seg(t, 0, eSh));
+    const cOut = easeInOutCubic(seg(t, 1 - xSh, 1));
+    const cf = cIn * (1 - cOut);
+
+    let magAttach = "hidden", magPull = 0, magVisible = false;
+    let magX = 0, magY = 0, magZ = 0, magRotY = 0;
+    let lhMode = "rest", lhBlend = 0, lfMode = "rest", lfBlend = 0, lfCloseT = 1;
+    let shIdx = 0, shPhase = 0, kick = 0, chargePull = 0, pumpPullNorm = 0, stage = "enter";
+    const md = ms.magDropRaw;
+
+    if (t < eSh) {
+      stage = "enter";
+      lhMode = empty ? "chargeHandle" : "shellPort";
+      lhBlend = cIn;
+      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0, eSh * 0.7));
+      if (empty) {
+        const uPump = easeInOutCubic(seg(t, eSh * 0.18, eSh * 0.92));
+        pumpPullNorm = 0.85 * uPump;
+        chargePull = 0.85 * uPump;
+      }
+    } else if (t < 1 - xSh) {
+      stage = "insertShell";
+      const bT = clamp01((t - eSh) / bSh);
+      const exact = bT * shells;
+      shIdx = Math.min(shells - 1, Math.floor(exact));
+      shPhase = bT >= 1 ? 1 : exact - Math.floor(exact);
+      lhMode = shPhase < 0.40 ? "pouch" : "shellPort";
+      lhBlend = 1;
+      magAttach = shPhase < 0.86 ? "leftHand" : "weapon";
+      magVisible = shPhase >= 0.18 && shPhase < 0.92;
+      const ins = easeInOutCubic(seg(shPhase, 0.34, 0.86));
+      magPull = 1 - ins;
+      magX = md[0] * (1 - ins); magY = md[1] * (1 - ins); magZ = md[2] * (1 - ins);
+      magRotY = 0.25 * (1 - ins);
+      lfMode = "mag"; lfBlend = 1; lfCloseT = seg(shPhase, 0.22, 0.45);
+      kick = Math.sin(seg(shPhase, 0.76, 0.96) * Math.PI) * 0.015;
+      if (empty) {
+        // Hold pump open while loading first shell directly into chamber/ejection port
+        const keep = 1 - easeInOutCubic(seg(shPhase, 0.72, 0.95));
+        pumpPullNorm = shIdx === 0 ? 0.85 * keep : 0;
+        chargePull = pumpPullNorm;
+      }
+    } else {
+      const exU = seg(t, 1 - xSh, 1);
+      if (empty) {
+        stage = exU < 0.72 ? "charge" : "recover";
+        lhMode = "chargeHandle";
+        lhBlend = 1 - easeInOutCubic(seg(exU, 0.72, 1));
+        const uPump = Math.sin(seg(exU, 0.06, 0.74) * Math.PI);
+        pumpPullNorm = uPump; chargePull = uPump;
+        lfMode = exU < 0.70 ? "bolt" : "open";
+        lfBlend = exU < 0.70 ? 1 : 1 - easeInOutCubic(seg(exU, 0.76, 1));
+        lfCloseT = exU < 0.70 ? 1 : seg(exU, 0.76, 1);
+      } else {
+        stage = "recover";
+        lhMode = "shellPort";
+        lhBlend = 1 - easeInOutCubic(exU);
+        lfMode = "open"; lfBlend = 1 - easeInOutCubic(seg(exU, 0.25, 1));
+        lfCloseT = seg(exU, 0.25, 1);
+      }
+    }
+
+    return {
+      active: true,
+      progress: t,
+      profile: "shotgun",
+      isEmpty: empty,
+      stage,
+      magCommitNorm: commitNorm,
+      weaponPosOffset: { x: 0.022 * cf, y: -0.026 * cf + kick, z: 0.016 * cf + pumpPullNorm * 0.012 },
+      weaponRotOffsetRad: { x: (12 * DEG_TO_RAD) * cf + pumpPullNorm * 0.03, y: 0.16 * cf, z: 0.38 * cf },
+      magAttach,
+      magPull,
+      magOffsetM: { x: -magY * 16.5, y: magZ * 16.5, z: -magX * 16.5 },
+      magRotRad: { x: 0, y: magRotY, z: 0 },
+      magLocalOffset: { x: magX, y: magY, z: magZ },
+      magLocalRotX: 0, magLocalRotY: magRotY, magLocalRotZ: 0,
+      magVisible,
+      slideOffsetM: chargePull * spec.chargeTravelM,
+      chargePull,
+      boltLiftNorm: 0, cylSwingNorm: 0, cylSpinRad: 0,
+      barrelBreakNorm: 0, leverTurnNorm: 0, pumpPullNorm, hammerCockNorm: 0,
+      leftHandMode: lhMode, leftHandBlend: lhBlend,
+      leftFingerMode: lfMode, leftFingerBlend: lfBlend, leftFingerCloseT: lfCloseT,
+      rightHandMode: "rest", rightHandBlend: 0,
+      shellIndex: shIdx, shellPhase: shPhase
+    };
+  }
+
+  // Break-action double-barrel sawed-off shotgun reload: lever twist, barrels swing down, twin shells insert, crisp flick shut
+  function sampleReloadSawedOff(t, empty, commitNorm, ms) {
+    const md = ms.magDropRaw;
+    const cIn = easeInOutCubic(seg(t, 0, 0.15));
+    const cOut = easeInOutCubic(seg(t, 0.86, 0.99));
+    const cf = cIn * (1 - cOut);
+    const snapFlick = Math.sin(seg(t, 0.78, 0.88) * Math.PI);
+    const dumpBump = Math.sin(seg(t, 0.18, 0.30) * Math.PI);
+
+    let px = 0.056 * cf;
+    let py = -0.006 * cf - dumpBump * 0.010 + snapFlick * 0.016;
+    let pz = -0.045 * cf;
+    let rx = 0.14 * cf - dumpBump * 0.10 + snapFlick * 0.14;
+    let ry = 0.28 * cf;
+    let rz = 0.22 * cf;
+
+    let barrelBreakNorm = 0, leverTurnNorm = 0;
+    let magX = 0, magY = 0, magZ = 0, magVisible = false, magAttach = "hidden", magPull = 0;
+    let lhMode = "rest", lhBlend = 0, lfMode = "rest", lfBlend = 0, lfCloseT = 1;
+    let stage = "openBreech";
+
+    if (t < 0.22) {
+      stage = "openBreech";
+      leverTurnNorm = Math.sin(seg(t, 0.02, 0.20) * Math.PI);
+      barrelBreakNorm = easeInOutCubic(seg(t, 0.08, 0.22));
+      lhMode = "chargeHandle"; lhBlend = easeInOutCubic(seg(t, 0.01, 0.14));
+      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.12));
+    } else if (t < 0.30) {
+      stage = "holdBreechOpen";
+      barrelBreakNorm = 1;
+      lhMode = "chargeHandle"; lhBlend = 1;
+      lfMode = "open"; lfBlend = 1; lfCloseT = 0;
+    } else if (t < 0.50) {
+      stage = "pouch";
+      barrelBreakNorm = 1;
+      const u = easeInOutCubic(seg(t, 0.30, 0.50));
+      magAttach = "leftHand"; magVisible = u > 0.32;
+      const uIn = seg(u, 0.32, 1.0);
+      magPull = 1 - uIn * 0.25;
+      magX = md[0] * (1 - uIn * 0.5); magY = md[1] * (1 - uIn * 0.5); magZ = md[2] * (1 - uIn * 0.5);
+      lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1; lfCloseT = seg(u, 0.32, 0.62);
+    } else if (t < 0.72) {
+      stage = "insertShell";
+      barrelBreakNorm = 1;
+      const u = easeInOutCubic(seg(t, 0.50, 0.70));
+      magAttach = t < commitNorm ? "leftHand" : "weapon";
+      magVisible = true;
+      magPull = 1 - u;
+      magX = (md[0] * 0.5) * (1 - u); magY = (md[1] * 0.5) * (1 - u); magZ = (md[2] * 0.5) * (1 - u);
+      lhMode = "shellPort"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+    } else if (t < 0.78) {
+      stage = "holdSeat";
+      barrelBreakNorm = 1; magVisible = true; magAttach = "weapon";
+      lhMode = "chargeHandle"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
+    } else if (t < 0.87) {
+      stage = "charge";
+      const uShut = easeInQuad(seg(t, 0.78, 0.85));
+      barrelBreakNorm = 1 - uShut;
+      leverTurnNorm = Math.sin(seg(t, 0.82, 0.87) * Math.PI) * 0.45;
+      magVisible = barrelBreakNorm > 0.08;
+      lhMode = "chargeHandle"; lhBlend = 1;
+      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.81, 0.87)); lfCloseT = 0;
+    } else {
+      stage = "recover";
+      barrelBreakNorm = 0; magVisible = false;
+      const uRet = easeInOutCubic(seg(t, 0.87, 0.96));
+      const uClose = seg(t, 0.92, 1.0);
+      lhMode = "chargeHandle"; lhBlend = 1 - uRet;
+      lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose;
+    }
+
+    return {
+      active: true,
+      progress: t,
+      profile: "shotgun",
+      isEmpty: empty,
+      stage,
+      magCommitNorm: commitNorm,
+      weaponPosOffset: { x: px, y: py, z: pz },
+      weaponRotOffsetRad: { x: rx, y: ry, z: rz },
+      magAttach, magPull,
+      magOffsetM: { x: -magY * 16.5, y: magZ * 16.5, z: -magX * 16.5 },
+      magRotRad: { x: 0, y: 0, z: 0 },
+      magLocalOffset: { x: magX, y: magY, z: magZ },
+      magLocalRotX: 0, magLocalRotY: 0, magLocalRotZ: 0,
+      magVisible,
+      slideOffsetM: 0, chargePull: 0,
+      boltLiftNorm: 0, cylSwingNorm: 0, cylSpinRad: 0,
+      barrelBreakNorm, leverTurnNorm, pumpPullNorm: 0, hammerCockNorm: 0,
+      leftHandMode: lhMode, leftHandBlend: lhBlend,
+      leftFingerMode: lfMode, leftFingerBlend: lfBlend, leftFingerCloseT: lfCloseT,
+      rightHandMode: "rest", rightHandBlend: 0,
+      shellIndex: t > 0.65 ? 1 : 0, shellPhase: t
+    };
+  }
+
+  function sampleReload(weapon, progress, shellsToLoad = 1, profile, isEmpty = false, catalogId) {
+    const prof = resolveReloadProfile(weapon, profile, null, catalogId);
+    const spec = WEAPON_RELOAD_SPECS[prof] || WEAPON_RELOAD_SPECS.ar;
+    const t = clamp01(progress);
+    const empty = !!isEmpty;
+    const commitNorm = getMagCommitNorm(prof, empty, catalogId);
+    const ms = resolveSplitSpec(catalogId) || SPLIT_MODEL_SPECS[CATALOG_TO_MODEL[weapon] || "assault_rifle_2"] || SPLIT_MODEL_SPECS.assault_rifle_2;
+
+    if (t <= 0 || t >= 1) {
+      const r = makeIdleReload(prof, empty, commitNorm);
+      r.progress = t;
+      return r;
+    }
+
+    if (prof === "shotgun_break" || catalogId === "sg_sawed") {
+      return sampleReloadSawedOff(t, empty, commitNorm, ms);
+    }
+    if (prof === "shotgun") {
+      return sampleReloadShotgun(t, shellsToLoad, empty, commitNorm, ms);
+    }
+    if (prof === "revolver") {
+      return sampleReloadRevolver(t, empty, commitNorm, ms);
+    }
+    if (prof === "pistol") {
+      return sampleReloadPistol(t, empty, commitNorm, ms);
+    }
+    if (prof === "ar" && (!catalogId || catalogId === "ar_2" || catalogId === "ar_4")) {
+      return sampleReloadAr2(t, empty, catalogId || "ar_2");
+    }
+    return sampleReloadBoxMag(prof, t, empty, commitNorm, ms);
+  }
+
+  // Unified class-aware FPP inspect sampler across all firearms (clear camera margin, short holds, action showcase, staggered fingers)
+  function sampleInspect(profile, catalogId, progress) {
+    const prof = resolveReloadProfile(null, profile, null, catalogId);
+    const t = clamp01(progress);
+    const spec = WEAPON_RELOAD_SPECS[prof] || WEAPON_RELOAD_SPECS.ar;
+    if (t <= 0 || t >= 1) {
+      const r = makeIdleReload(prof, false, 0.72);
+      r.isInspect = true;
+      r.progress = t;
+      return r;
+    }
+
+    let px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0;
+    let chargePull = 0, boltLiftNorm = 0, cylSwingNorm = 0, cylSpinRad = 0;
+    let barrelBreakNorm = 0, leverTurnNorm = 0, pumpPullNorm = 0, hammerCockNorm = 0;
+    let lhMode = "rest", lhBlend = 0, rhMode = "rest", rhBlend = 0;
+    let lfMode = "rest", lfBlend = 0, lfCloseT = 1, stage = "presentLeft";
+
+    const isRevolver = prof === "revolver";
+    const isBreak = prof === "shotgun_break" || catalogId === "sg_sawed";
+    const isSniper = prof === "sniper";
+    const isShotgunPump = prof === "shotgun" && !isBreak;
+    const isPistol = prof === "pistol";
+
+    if (t < 0.12) {
+      const u = easeInOutCubic(seg(t, 0, 0.12));
+      stage = "presentLeft";
+      px = -0.014 * u; py = -0.012 * u; pz = 0.010 * u;
+      rx = 0.10 * u; ry = 0.24 * u; rz = 0.30 * u;
+    } else if (t < 0.20) {
+      stage = "holdLeft";
+      px = -0.014; py = -0.012; pz = 0.010;
+      rx = 0.10; ry = 0.24; rz = 0.30;
+    } else if (t < 0.33) {
+      const u = easeInOutCubic(seg(t, 0.20, 0.33));
+      stage = "rollPort";
+      const tgtRz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
+      const tgtRy = isRevolver ? -0.14 : -0.18;
+      px = -0.014 + 0.036 * u; py = -0.012 - 0.022 * u; pz = 0.010 + 0.010 * u;
+      rx = 0.10 + 0.05 * u; ry = 0.24 + (tgtRy - 0.24) * u; rz = 0.30 + (tgtRz - 0.30) * u;
+    } else if (t < 0.41) {
+      stage = "holdPort";
+      px = 0.022; py = -0.034; pz = 0.020;
+      rx = 0.15; ry = isRevolver ? -0.14 : -0.18; rz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
+    } else if (t < 0.56) {
+      const uReach = easeInOutCubic(seg(t, 0.41, 0.465));
+      const uPull = easeInOutCubic(seg(t, 0.48, 0.56));
+      stage = "boltPull";
+      px = 0.022 + 0.004 * uPull; py = -0.034 - 0.004 * uPull; pz = 0.020 + 0.006 * uPull;
+      rx = 0.15 - 0.02 * uPull; ry = isRevolver ? -0.14 : -0.18; rz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
+      if (isRevolver) {
+        lhMode = "chargeHandle"; lhBlend = uReach; cylSwingNorm = uPull; cylSpinRad = uPull * 1.4;
+      } else if (isBreak) {
+        lhMode = "chargeHandle"; lhBlend = uReach; leverTurnNorm = Math.sin(uReach * Math.PI) * 0.6; barrelBreakNorm = uPull * 0.85;
+      } else if (isShotgunPump) {
+        lhMode = "chargeHandle"; lhBlend = uReach; pumpPullNorm = 0.85 * uPull; chargePull = 0.85 * uPull;
+      } else if (isSniper) {
+        rhMode = "boltHandle"; rhBlend = uReach;
+        boltLiftNorm = easeInOutCubic(seg(t, 0.45, 0.50));
+        chargePull = 0.85 * easeInOutCubic(seg(t, 0.495, 0.56));
+      } else {
+        lhMode = isPistol ? "slideRack" : "chargeHandle"; lhBlend = uReach; chargePull = 0.88 * uPull;
+      }
+      if (!isSniper) {
+        if (t < 0.46) { lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.41, 0.45)); lfCloseT = 0; }
+        else { lfMode = "bolt"; lfBlend = 1; lfCloseT = seg(t, 0.46, 0.49); }
+      }
+    } else if (t < 0.66) {
+      stage = "holdBoltOpen";
+      px = 0.026; py = -0.038; pz = 0.026;
+      rx = 0.13; ry = isRevolver ? -0.14 : -0.18; rz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
+      if (isRevolver) {
+        lhMode = "chargeHandle"; lhBlend = 1; cylSwingNorm = 1;
+        cylSpinRad = 1.4 + Math.sin(seg(t, 0.56, 0.66) * Math.PI * 2) * 1.1;
+      } else if (isBreak) {
+        lhMode = "chargeHandle"; lhBlend = 1; barrelBreakNorm = 0.85;
+      } else if (isShotgunPump) {
+        lhMode = "chargeHandle"; lhBlend = 1; pumpPullNorm = 0.85; chargePull = 0.85;
+      } else if (isSniper) {
+        rhMode = "boltHandle"; rhBlend = 1; boltLiftNorm = 1; chargePull = 0.85;
+      } else {
+        lhMode = isPistol ? "slideRack" : "chargeHandle"; lhBlend = 1; chargePull = 0.88;
+      }
+      if (!isSniper) { lfMode = "bolt"; lfBlend = 1; lfCloseT = 1; }
+    } else if (t < 0.76) {
+      const uSnap = easeInQuad(seg(t, 0.66, 0.70));
+      const bump = Math.sin(seg(t, 0.695, 0.745) * Math.PI) * 0.013;
+      const uRel = easeInOutCubic(seg(t, 0.705, 0.76));
+      const baseRz = isRevolver ? -0.34 : isBreak ? 0.26 : -0.36;
+      const baseRy = isRevolver ? -0.14 : -0.18;
+      stage = "boltRelease";
+      px = 0.026 - 0.012 * uRel; py = -0.038 + bump + 0.016 * uRel; pz = 0.026 - 0.012 * uSnap;
+      rx = 0.13 + bump * 1.4; ry = baseRy + (0.16 - baseRy) * uRel; rz = baseRz + (0.24 - baseRz) * uRel;
+      if (isRevolver) {
+        lhMode = "chargeHandle"; lhBlend = 1 - uRel; cylSwingNorm = 1 - uSnap;
+      } else if (isBreak) {
+        lhMode = "chargeHandle"; lhBlend = 1 - uRel; barrelBreakNorm = 0.85 * (1 - uSnap);
+      } else if (isShotgunPump) {
+        lhMode = "chargeHandle"; lhBlend = 1 - uRel; pumpPullNorm = 0.85 * (1 - uSnap); chargePull = pumpPullNorm;
+      } else if (isSniper) {
+        rhMode = "boltHandle"; rhBlend = 1 - uRel;
+        chargePull = 0.85 * (1 - easeInQuad(seg(t, 0.66, 0.695)));
+        boltLiftNorm = 1 - easeInOutCubic(seg(t, 0.69, 0.725));
+      } else {
+        lhMode = isPistol ? "slideRack" : "chargeHandle"; lhBlend = 1 - uRel; chargePull = 0.88 * (1 - uSnap);
+      }
+      if (!isSniper) {
+        if (t < 0.73) { lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.66, 0.70)); lfCloseT = 0; }
+        else { const uCl = seg(t, 0.73, 0.76); lfMode = "open"; lfBlend = 1 - easeInOutCubic(uCl); lfCloseT = uCl; }
+      }
+    } else if (t < 0.85) {
+      const u = easeInOutCubic(seg(t, 0.76, 0.85));
+      stage = "checkMagwell";
+      px = 0.014 - 0.008 * u; py = -0.022 + 0.014 * u; pz = 0.014 - 0.004 * u;
+      rx = 0.13 - 0.04 * u; ry = 0.16 + 0.08 * u; rz = 0.24 + 0.08 * u;
+      if (isRevolver) hammerCockNorm = Math.sin(u * Math.PI) * 0.45;
+    } else {
+      const u = easeOutBack(seg(t, 0.85, 1.0), 1.35);
+      const k = 1 - u;
+      stage = "returnHip";
+      px = 0.006 * k; py = -0.008 * k; pz = 0.010 * k;
+      rx = 0.09 * k; ry = 0.24 * k; rz = 0.32 * k;
+    }
+
+    pz = Math.min(pz, 0.032);
+    return {
+      active: true,
+      progress: t,
+      profile: prof,
+      isAk: catalogId === "ar_2" || catalogId === "ar_4",
+      isInspect: true,
+      stage,
+      weaponPosOffset: { x: px, y: py, z: pz },
+      weaponRotOffsetRad: { x: rx, y: ry, z: rz },
+      magAttach: "weapon",
+      magPull: 0,
+      magOffsetM: { x: 0, y: 0, z: 0 },
+      magRotRad: { x: 0, y: 0, z: 0 },
+      magVisible: true,
+      slideOffsetM: chargePull * spec.chargeTravelM,
+      chargePull,
+      boltLiftNorm,
+      cylSwingNorm,
+      cylSpinRad,
+      barrelBreakNorm,
+      leverTurnNorm,
+      pumpPullNorm,
+      hammerCockNorm,
+      leftHandMode: lhMode,
+      leftHandBlend: lhBlend,
+      leftFingerMode: lfMode,
+      leftFingerBlend: lfBlend,
+      leftFingerCloseT: lfCloseT,
+      rightHandMode: rhMode,
+      rightHandBlend: rhBlend
+    };
+  }
+  function sampleInspectAr2(progress) {
+    return sampleInspect("ar", "ar_2", progress);
+  }
+
   function collectReloadSoundCues(prevProgress, nextProgress, profile, isEmpty, shellsToLoad = 1, prevShellsInserted = 0, nextShellsInserted = 0) {
     const cues = [];
     const p0 = clamp01(prevProgress);
@@ -600,12 +1568,18 @@
     if (p1 <= p0) return cues;
     const prof = resolveReloadProfile(void 0, profile, profile);
     const crossed = (threshold) => p0 < threshold && p1 >= threshold;
+    if (prof === "shotgun_break") {
+      if (crossed(0.06)) cues.push("pump_open");
+      if (crossed(0.55) || nextShellsInserted > prevShellsInserted) cues.push("shell_insert");
+      if (crossed(0.83)) cues.push("pump_close");
+      return cues;
+    }
     if (prof === "shotgun") {
       const shells = Math.max(1, Math.round(shellsToLoad || 1));
       const spec2 = WEAPON_RELOAD_SPECS.shotgun;
-      const enter = spec2.shotgunEnterSec ?? 0.22;
-      const perShell = spec2.shotgunShellSec ?? 0.36;
-      const exit = isEmpty ? spec2.shotgunEmptyExitSec ?? 0.34 : spec2.shotgunTacticalExitSec ?? 0.16;
+      const enter = spec2.shotgunEnterSec ?? 0.24;
+      const perShell = spec2.shotgunShellSec ?? 0.38;
+      const exit = isEmpty ? spec2.shotgunEmptyExitSec ?? 0.36 : spec2.shotgunTacticalExitSec ?? 0.18;
       const total = Math.max(0.1, enter + shells * perShell + exit);
       const enterShare = enter / total;
       const exitShare = exit / total;
@@ -623,29 +1597,30 @@
     }
     if (prof === "revolver") {
       if (crossed(0.06)) cues.push("charge_pull");
-      if (crossed(0.2)) cues.push("mag_out");
-      if (crossed(0.71)) cues.push("mag_in");
-      if (crossed(0.84)) cues.push("charge_release");
+      if (crossed(0.22)) cues.push("mag_out");
+      if (crossed(0.68)) cues.push("mag_in");
+      if (crossed(0.82)) cues.push("charge_release");
       return cues;
     }
     const commitThreshold = getMagCommitNorm(prof, isEmpty);
     if (!isEmpty) {
-      if (crossed(0.15)) cues.push("mag_out");
+      if (crossed(0.14)) cues.push("mag_out");
       if (crossed(commitThreshold)) cues.push("mag_in");
       return cues;
     }
-    const spec = WEAPON_RELOAD_SPECS[prof];
-    if (crossed(0.12)) cues.push("mag_out");
+    const spec = WEAPON_RELOAD_SPECS[prof] || WEAPON_RELOAD_SPECS.ar;
+    if (crossed(0.11)) cues.push("mag_out");
     if (crossed(commitThreshold)) cues.push("mag_in");
     if (spec.isSlideLockPistol) {
       if (crossed(0.74)) cues.push("slide_back");
-      if (crossed(0.83)) cues.push("slide_forward");
+      if (crossed(0.85)) cues.push("slide_forward");
     } else {
-      if (crossed(0.72)) cues.push("charge_pull");
-      if (crossed(0.84)) cues.push("charge_release");
+      if (crossed(0.74)) cues.push("charge_pull");
+      if (crossed(0.88)) cues.push("charge_release");
     }
     return cues;
   }
+
   function beginSwapState(fromWeapon, toWeapon, wasReloading, opts) {
     const o = opts || {};
     const dOut = typeof o.holsterSec === "number" ? Math.max(0.01, o.holsterSec) : SWAP_HOLSTER_SEC;
@@ -768,8 +1743,8 @@
     }
     const rEl = next - st.dropOutSec;
     const u2 = st.riseInSec > 0 ? clamp01(rEl / st.riseInSec) : 1;
-    const isArDraw = st.toWeapon === "ar" || st.toSlot === "primary";
-    const effOvershoot = isArDraw ? Math.max(overshoot, 1.92) : overshoot;
+    const isHeavy = st.toWeapon === "ar" || st.toWeapon === "shotgun" || st.toWeapon === "sniper" || st.toSlot === "primary";
+    const effOvershoot = isHeavy ? Math.max(overshoot, 1.92) : Math.max(overshoot, 1.72);
     const eased = easeOutBack(u2, effOvershoot);
     const done = next >= st.durationSec;
     st.active = !done;
@@ -783,125 +1758,17 @@
       st.rollOffsetRad = 0;
     } else {
       st.yOffsetM = -depth * (1 - eased);
-      st.pitchOffsetRad = (isArDraw ? -0.44 : -0.4) * (1 - eased);
-      st.rollOffsetRad = (isArDraw ? 0.17 : 0.14) * (1 - eased);
+      st.pitchOffsetRad = (isHeavy ? -0.44 : -0.36) * (1 - eased);
+      st.rollOffsetRad = (isHeavy ? 0.17 : 0.14) * (1 - eased);
     }
     return st;
   }
-  // Procedural FPP inspect animation for Vanguard AR-2 (ar_2):
-  // 8+ distinct moves with 5-10 frame hold beats, synchronized charging-handle pull,
-  // clean start/end at straight hip pose, never closer than 4cm to the camera eye.
-  function sampleInspectAr2(progress) {
-    const t = clamp01(progress);
-    if (t <= 0 || t >= 1) {
-      return {
-        active: false,
-        progress: t,
-        profile: "ar",
-        isInspect: true,
-        stage: "idle",
-        weaponPosOffset: { x: 0, y: 0, z: 0 },
-        weaponRotOffsetRad: { x: 0, y: 0, z: 0 },
-        magAttach: "weapon",
-        magPull: 0,
-        magOffsetM: { x: 0, y: 0, z: 0 },
-        magRotRad: { x: 0, y: 0, z: 0 },
-        slideOffsetM: 0,
-        chargePull: 0,
-        leftHandMode: "rest",
-        leftHandBlend: 0,
-        rightHandMode: "rest",
-        rightHandBlend: 0
-      };
-    }
-    const spec = WEAPON_RELOAD_SPECS.ar;
-    let px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0;
-    let chargePull = 0, lhMode = "rest", lhBlend = 0, stage = "presentLeft";
-    if (t < 0.12) {
-      const u = easeInOutCubic(seg(t, 0, 0.12));
-      stage = "presentLeft";
-      px = -0.022 * u; py = -0.008 * u; pz = 0.018 * u;
-      rx = 0.09 * u; ry = 0.22 * u; rz = 0.30 * u;
-    } else if (t < 0.20) {
-      stage = "holdLeft";
-      px = -0.022; py = -0.008; pz = 0.018;
-      rx = 0.09; ry = 0.22; rz = 0.30;
-    } else if (t < 0.33) {
-      const u = easeInOutCubic(seg(t, 0.20, 0.33));
-      stage = "rollPort";
-      px = -0.022 + 0.016 * u; py = -0.008 - 0.016 * u; pz = 0.018 + 0.014 * u;
-      rx = 0.09 + 0.05 * u; ry = 0.22 - 0.36 * u; rz = 0.30 - 0.52 * u;
-    } else if (t < 0.41) {
-      stage = "holdPort";
-      px = -0.006; py = -0.024; pz = 0.032;
-      rx = 0.14; ry = -0.14; rz = -0.22;
-    } else if (t < 0.56) {
-      const uReach = easeInOutCubic(seg(t, 0.41, 0.46));
-      const uPull = easeInOutCubic(seg(t, 0.46, 0.56));
-      stage = "boltPull";
-      px = -0.006 - 0.014 * uPull; py = -0.024 + 0.012 * uPull; pz = 0.032 + 0.010 * uPull;
-      rx = 0.14 - 0.03 * uPull; ry = -0.14 + 0.34 * uPull; rz = -0.22 + 0.46 * uPull;
-      lhMode = "chargeHandle"; lhBlend = uReach; chargePull = 0.88 * uPull;
-    } else if (t < 0.65) {
-      stage = "holdBoltOpen";
-      px = -0.020; py = -0.012; pz = 0.042;
-      rx = 0.11; ry = 0.20; rz = 0.24;
-      lhMode = "chargeHandle"; lhBlend = 1; chargePull = 0.88;
-    } else if (t < 0.75) {
-      const uSnap = easeInQuad(seg(t, 0.65, 0.70));
-      const bump = Math.sin(seg(t, 0.69, 0.74) * Math.PI) * 0.013;
-      const uRel = easeInOutCubic(seg(t, 0.70, 0.75));
-      stage = "boltRelease";
-      px = -0.020; py = -0.012 + bump; pz = 0.042 - 0.018 * uSnap;
-      rx = 0.11 + bump * 1.4; ry = 0.20; rz = 0.24;
-      lhMode = "chargeHandle"; lhBlend = 1 - uRel; chargePull = 0.88 * (1 - uSnap);
-    } else if (t < 0.84) {
-      const u = easeInOutCubic(seg(t, 0.75, 0.84));
-      stage = "checkMagwell";
-      px = -0.020 + 0.008 * u; py = -0.012 + 0.006 * u; pz = 0.024 - 0.012 * u;
-      rx = 0.11 - 0.04 * u; ry = 0.20 + 0.06 * u; rz = 0.24 + 0.08 * u;
-    } else {
-      const u = easeOutBack(seg(t, 0.84, 1.0), 1.35);
-      const k = 1 - u;
-      stage = "returnHip";
-      px = -0.012 * k; py = -0.006 * k; pz = 0.012 * k;
-      rx = 0.07 * k; ry = 0.26 * k; rz = 0.32 * k;
-    }
-    return {
-      active: true,
-      progress: t,
-      profile: "ar",
-      isInspect: true,
-      stage,
-      weaponPosOffset: { x: px, y: py, z: pz },
-      weaponRotOffsetRad: { x: rx, y: ry, z: rz },
-      magAttach: "weapon",
-      magPull: 0,
-      magOffsetM: { x: 0, y: 0, z: 0 },
-      magRotRad: { x: 0, y: 0, z: 0 },
-      slideOffsetM: chargePull * spec.chargeTravelM,
-      chargePull,
-      leftHandMode: lhMode,
-      leftHandBlend: lhBlend,
-      rightHandMode: "rest",
-      rightHandBlend: 0
-    };
-  }
+
   function sampleKnifeSwing(variant, progress) {
     const t = clamp01(progress);
     const v = variant === "slash_rl" ? "slash_rl" : variant === "stab" ? "stab" : "slash_lr";
     if (t <= 0 || t >= 1) {
-      return {
-        active: false,
-        variant: v,
-        progress: t,
-        posX: 0,
-        posY: 0,
-        posZ: 0,
-        rotX: 0,
-        rotY: 0,
-        rotZ: 0
-      };
+      return { active: false, variant: v, progress: t, posX: 0, posY: 0, posZ: 0, rotX: 0, rotY: 0, rotZ: 0 };
     }
     if (v === "stab") {
       const wind2 = easeInOutCubic(seg(t, 0, 0.24));
@@ -910,15 +1777,9 @@
       const lunge = thrust * (1 - recover2);
       const pull = wind2 * (1 - thrust);
       return {
-        active: true,
-        variant: "stab",
-        progress: t,
-        posX: -0.05 * lunge,
-        posY: -0.02 * pull + 0.045 * lunge,
-        posZ: 0.06 * pull - 0.26 * lunge,
-        rotX: -0.25 * pull + 0.32 * lunge,
-        rotY: 0.16 * lunge,
-        rotZ: 0.22 * pull - 0.48 * lunge
+        active: true, variant: "stab", progress: t,
+        posX: -0.05 * lunge, posY: -0.02 * pull + 0.045 * lunge, posZ: 0.06 * pull - 0.26 * lunge,
+        rotX: -0.25 * pull + 0.32 * lunge, rotY: 0.16 * lunge, rotZ: 0.22 * pull - 0.48 * lunge
       };
     }
     const dir = v === "slash_rl" ? -1 : 1;
@@ -928,9 +1789,7 @@
     const env = (wind * 0.35 + slash * 0.65) * (1 - recover);
     const sweep = (-0.35 + 1.35 * slash) * (1 - recover);
     return {
-      active: true,
-      variant: v,
-      progress: t,
+      active: true, variant: v, progress: t,
       posX: dir * (0.09 * wind * (1 - slash) - 0.28 * sweep),
       posY: 0.08 * wind * (1 - slash) - 0.04 * sweep,
       posZ: -0.18 * env,
@@ -940,16 +1799,14 @@
     };
   }
 
-  // src/game/weaponAnimationsRuntime.ts
+  // src/game/weaponAnimationsRuntime.ts (Audio synthesis for mechanical cues)
   var _noiseBuf = null;
   function ensureNoiseBuffer(ctx) {
     if (_noiseBuf && _noiseBuf.sampleRate === ctx.sampleRate) return _noiseBuf;
     const len = Math.floor(ctx.sampleRate * 0.35);
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
     _noiseBuf = buf;
     return buf;
   }
@@ -962,10 +1819,8 @@
     g.gain.setValueAtTime(1e-4, t0);
     g.gain.linearRampToValueAtTime(gainVal, t0 + 4e-3);
     g.gain.exponentialRampToValueAtTime(1e-4, t0 + dur);
-    o.connect(g);
-    g.connect(out);
-    o.start(t0);
-    o.stop(t0 + dur + 0.01);
+    o.connect(g); g.connect(out);
+    o.start(t0); o.stop(t0 + dur + 0.01);
   }
   function playNoise(ctx, out, filterType, freq, q, t0, dur, gainVal) {
     const src = ctx.createBufferSource();
@@ -978,28 +1833,18 @@
     g.gain.setValueAtTime(1e-4, t0);
     g.gain.linearRampToValueAtTime(gainVal, t0 + 5e-3);
     g.gain.exponentialRampToValueAtTime(1e-4, t0 + dur);
-    src.connect(flt);
-    flt.connect(g);
-    g.connect(out);
-    src.start(t0);
-    src.stop(t0 + dur + 0.02);
+    src.connect(flt); flt.connect(g); g.connect(out);
+    src.start(t0); src.stop(t0 + dur + 0.02);
   }
   function recordCueLog(kind, cue, weaponClass, catalogId) {
     const g = globalThis;
     const rec = {
-      kind,
-      cue,
-      weaponClass: weaponClass || "ar",
-      catalogId: catalogId || "",
+      kind, cue, weaponClass: weaponClass || "ar", catalogId: catalogId || "",
       atMs: Math.round(typeof performance !== "undefined" ? performance.now() : Date.now())
     };
-    if (!Array.isArray(g.__WEAPON_ANIM_SOUND_LOG__)) {
-      g.__WEAPON_ANIM_SOUND_LOG__ = [];
-    }
+    if (!Array.isArray(g.__WEAPON_ANIM_SOUND_LOG__)) g.__WEAPON_ANIM_SOUND_LOG__ = [];
     g.__WEAPON_ANIM_SOUND_LOG__.push(rec);
-    if (g.__WEAPON_ANIM_SOUND_LOG__.length > 80) {
-      g.__WEAPON_ANIM_SOUND_LOG__.shift();
-    }
+    if (g.__WEAPON_ANIM_SOUND_LOG__.length > 80) g.__WEAPON_ANIM_SOUND_LOG__.shift();
   }
   function playReloadMoment(audioHost, cue, weaponClass, catalogId) {
     recordCueLog("reload", cue, weaponClass || "ar", catalogId || "");
@@ -1064,29 +1909,15 @@
     playTone(ctx, out, "sine", baseFreq * 0.7, 210, t + 0.01, 0.11, 0.09);
     return true;
   }
-  var _v0 = null;
-  var _v1 = null;
-  var _v2 = null;
-  var _v3 = null;
-  var _v4 = null;
-  var _v5 = null;
-  var _q0 = null;
-  var _q1 = null;
-  var _q2 = null;
-  var _q3 = null;
+
+  var _v0 = null, _v1 = null, _v2 = null, _v3 = null, _v4 = null, _v5 = null;
+  var _q0 = null, _q1 = null, _q2 = null, _q3 = null;
   function initMath(T) {
     if (_v0) return true;
     if (!T || !T.Vector3 || !T.Quaternion) return false;
-    _v0 = new T.Vector3();
-    _v1 = new T.Vector3();
-    _v2 = new T.Vector3();
-    _v3 = new T.Vector3();
-    _v4 = new T.Vector3();
-    _v5 = new T.Vector3();
-    _q0 = new T.Quaternion();
-    _q1 = new T.Quaternion();
-    _q2 = new T.Quaternion();
-    _q3 = new T.Quaternion();
+    _v0 = new T.Vector3(); _v1 = new T.Vector3(); _v2 = new T.Vector3();
+    _v3 = new T.Vector3(); _v4 = new T.Vector3(); _v5 = new T.Vector3();
+    _q0 = new T.Quaternion(); _q1 = new T.Quaternion(); _q2 = new T.Quaternion(); _q3 = new T.Quaternion();
     return true;
   }
   function toRawSocket(pos, cs) {
@@ -1095,39 +1926,17 @@
     return [-Number(pos[2] || 0) / s, Number(pos[1] || 0) / s, Number(pos[0] || 0) / s];
   }
   function buildPartsForEntry(vm, entry, T) {
-    if (!vm || !vm.fppWeaponWrapper || !entry || !T || !T.Group || !T.Mesh || !T.BoxGeometry) {
-      return null;
-    }
-    const cache = vm._weaponAnimPartsCache || (vm._weaponAnimPartsCache = /* @__PURE__ */ new Map());
+    if (!vm || !vm.fppWeaponWrapper || !entry || !T || !T.Group || !T.Mesh || !T.BoxGeometry) return null;
+    const cache = vm._weaponAnimPartsCache || (vm._weaponAnimPartsCache = new Map());
     const key = String(entry.id || entry.file || "gun");
     if (cache.has(key)) return cache.get(key);
     const cs = Number(entry.scale) || 0.16;
     const root = new T.Group();
     root.name = `vmAnimParts_${key}`;
-    const magBodyMat = new T.MeshStandardMaterial({
-      color: entry.magColor || "#1e242d",
-      roughness: 0.54,
-      metalness: 0.28,
-      flatShading: true
-    });
-    const brassMat = new T.MeshStandardMaterial({
-      color: 14198862,
-      roughness: 0.28,
-      metalness: 0.86,
-      flatShading: true
-    });
-    const steelMat = new T.MeshStandardMaterial({
-      color: 10400457,
-      roughness: 0.26,
-      metalness: 0.88,
-      flatShading: true
-    });
-    const shellRedMat = new T.MeshStandardMaterial({
-      color: 13183530,
-      roughness: 0.42,
-      metalness: 0.15,
-      flatShading: true
-    });
+    const magBodyMat = new T.MeshStandardMaterial({ color: entry.magColor || "#1e242d", roughness: 0.54, metalness: 0.28, flatShading: true });
+    const brassMat = new T.MeshStandardMaterial({ color: 14198862, roughness: 0.28, metalness: 0.86, flatShading: true });
+    const steelMat = new T.MeshStandardMaterial({ color: 10400457, roughness: 0.26, metalness: 0.88, flatShading: true });
+    const shellRedMat = new T.MeshStandardMaterial({ color: 13183530, roughness: 0.42, metalness: 0.15, flatShading: true });
     const magAnchor = new T.Group();
     const mRaw = entry.sockets && entry.sockets.mag && entry.sockets.mag.pos ? toRawSocket(entry.sockets.mag.pos, cs) : [0.85, -0.25, 0];
     magAnchor.position.set(mRaw[0], mRaw[1], mRaw[2]);
@@ -1137,13 +1946,10 @@
     const rd = Math.max(0.08, (dims[0] || 0.025) / cs);
     const magGroup = new T.Group();
     const magMesh = new T.Mesh(new T.BoxGeometry(rw, rh, rd), magBodyMat);
-    magMesh.castShadow = false;
-    magMesh.receiveShadow = false;
-    magMesh.frustumCulled = false;
+    magMesh.castShadow = false; magMesh.receiveShadow = false; magMesh.frustumCulled = false;
     magGroup.add(magMesh);
     const magTip = new T.Mesh(new T.BoxGeometry(rw * 0.86, rh * 0.14, rd * 0.82), brassMat);
-    magTip.position.y = rh * 0.48;
-    magTip.frustumCulled = false;
+    magTip.position.y = rh * 0.48; magTip.frustumCulled = false;
     magGroup.add(magTip);
     const magHandGrip = new T.Object3D();
     magHandGrip.position.set(0, -rh * 0.18, -rd * 0.42);
@@ -1152,19 +1958,14 @@
     magAnchor.add(magGroup);
     root.add(magAnchor);
     const chgAnchor = new T.Group();
-    const chg = entry.sockets && entry.sockets.charge || {
-      pos: [0, 0.09, -0.12],
-      travel: [0, 0, 0.05]
-    };
+    const chg = entry.sockets && entry.sockets.charge || { pos: [0, 0.09, -0.12], travel: [0, 0, 0.05] };
     const cRaw = toRawSocket(chg.pos, cs);
     const tRaw = toRawSocket(chg.travel, cs);
     chgAnchor.position.set(cRaw[0], cRaw[1], cRaw[2]);
     const isPistolSlide = entry.reloadProfile === "pistol" || entry.class === "pistol";
     const isShotgun = entry.reloadProfile === "shotgun" || entry.class === "shotgun";
     const chgMesh = isPistolSlide ? new T.Mesh(new T.BoxGeometry(0.95, 0.14, 0.18), steelMat) : new T.Mesh(new T.BoxGeometry(0.18, 0.11, 0.22), steelMat);
-    chgMesh.castShadow = false;
-    chgMesh.receiveShadow = false;
-    chgMesh.frustumCulled = false;
+    chgMesh.castShadow = false; chgMesh.receiveShadow = false; chgMesh.frustumCulled = false;
     if (isShotgun) chgMesh.visible = false;
     const chgHandGrip = new T.Object3D();
     chgHandGrip.position.set(isPistolSlide ? -0.1 : -0.05, isPistolSlide ? -0.18 : -0.22, isPistolSlide ? -0.16 : -0.18);
@@ -1173,34 +1974,135 @@
     root.add(chgAnchor);
     const shellGroup = new T.Group();
     const hull = new T.Mesh(new T.CylinderGeometry(0.068, 0.068, 0.42, 8), shellRedMat);
-    hull.rotation.z = Math.PI * 0.5;
-    hull.frustumCulled = false;
+    hull.rotation.z = Math.PI * 0.5; hull.frustumCulled = false;
     const rim = new T.Mesh(new T.CylinderGeometry(0.073, 0.073, 0.12, 8), brassMat);
-    rim.rotation.z = Math.PI * 0.5;
-    rim.position.x = -0.16;
-    rim.frustumCulled = false;
-    shellGroup.add(hull);
-    shellGroup.add(rim);
-    shellGroup.visible = false;
+    rim.rotation.z = Math.PI * 0.5; rim.position.x = -0.16; rim.frustumCulled = false;
+    shellGroup.add(hull); shellGroup.add(rim); shellGroup.visible = false;
     magAnchor.add(shellGroup);
     const bundle = {
-      key,
-      cs,
-      root,
-      magAnchor,
-      magGroup,
-      magHandGrip,
-      chgAnchor,
-      chgMesh,
-      chgHandGrip,
-      chgTravelRaw: tRaw,
-      shellGroup,
-      isPistolSlide,
-      isShotgun: entry.reloadProfile === "shotgun" || entry.class === "shotgun"
+      key, cs, root, magAnchor, magGroup, magHandGrip, chgAnchor, chgMesh, chgHandGrip,
+      chgTravelRaw: tRaw, shellGroup, isPistolSlide, isShotgun
     };
     cache.set(key, bundle);
     return bundle;
   }
+
+  var LEFT_FINGER_CHAINS = [
+    ["DEF-f_pinky01L", "DEF-f_pinky02L", "DEF-f_pinky03L"],
+    ["DEF-f_ring01L", "DEF-f_ring02L", "DEF-f_ring03L"],
+    ["DEF-f_middle01L", "DEF-f_middle02L", "DEF-f_middle03L"],
+    ["DEF-f_index01L", "DEF-f_index02L", "DEF-f_index03L"],
+    ["DEF-thumb01L", "DEF-thumb02L", "DEF-thumb03L"]
+  ];
+  var RIGHT_INDEX_CHAIN = ["DEF-f_index01R", "DEF-f_index02R", "DEF-f_index03R"];
+  var _fAxisX = null, _fAxisY = null, _fAxisZ = null, _fqTmp = null, _fqRest = null;
+  function initFingerMath(T) {
+    if (_fAxisX) return true;
+    if (!T || !T.Vector3 || !T.Quaternion) return false;
+    _fAxisX = new T.Vector3(1, 0, 0);
+    _fAxisY = new T.Vector3(0, 1, 0);
+    _fAxisZ = new T.Vector3(0, 0, 1);
+    _fqTmp = new T.Quaternion();
+    _fqRest = new T.Quaternion();
+    return true;
+  }
+
+  function snapshotPose(node) {
+    if (!node) return null;
+    return {
+      node,
+      pos: [node.position.x, node.position.y, node.position.z],
+      quat: [node.quaternion.x, node.quaternion.y, node.quaternion.z, node.quaternion.w]
+    };
+  }
+  function restorePose(snap) {
+    if (!snap || !snap.node) return;
+    snap.node.visible = true;
+    snap.node.position.set(snap.pos[0], snap.pos[1], snap.pos[2]);
+    snap.node.quaternion.set(snap.quat[0], snap.quat[1], snap.quat[2], snap.quat[3]);
+  }
+
+  function bindSplitGunParts(vm, bundle, entry, T) {
+    if (!vm || !bundle || !vm.activeWeaponMesh || !T || !T.Object3D) return null;
+    if (bundle.splitParts && bundle.splitParts.meshRef === vm.activeWeaponMesh) {
+      return bundle.splitParts;
+    }
+    const magNode = vm.activeWeaponMesh.getObjectByName("magazine");
+    const boltNode = vm.activeWeaponMesh.getObjectByName("bolt");
+    const slideNode = vm.activeWeaponMesh.getObjectByName("slide");
+    const cylNode = vm.activeWeaponMesh.getObjectByName("cylinder");
+    const hammerNode = vm.activeWeaponMesh.getObjectByName("hammer");
+    const pumpNode = vm.activeWeaponMesh.getObjectByName("pump");
+    const barrelsNode = vm.activeWeaponMesh.getObjectByName("barrels");
+    const leverNode = vm.activeWeaponMesh.getObjectByName("lever");
+    const trigNode = vm.activeWeaponMesh.getObjectByName("trigger");
+    if (!trigNode || (!boltNode && !slideNode && !cylNode && !pumpNode && !barrelsNode)) {
+      bundle.splitParts = null;
+      return null;
+    }
+    const ms = resolveSplitSpec(entry) || SPLIT_MODEL_SPECS.assault_rifle_2;
+
+    // Attach lightweight IK grip sockets onto REAL articulated child nodes
+    const magParent = magNode || cylNode || vm.activeWeaponMesh;
+    let magGrip = magParent.getObjectByName("__realMagGripSocket");
+    if (!magGrip) {
+      magGrip = new T.Object3D();
+      magGrip.name = "__realMagGripSocket";
+      magGrip.position.set(ms.magGripRaw[0], ms.magGripRaw[1], ms.magGripRaw[2]);
+      magParent.add(magGrip);
+    }
+
+    const chgParent = slideNode || boltNode || cylNode || pumpNode || barrelsNode || vm.activeWeaponMesh;
+    let boltGrip = chgParent.getObjectByName("__realBoltGripSocket");
+    if (!boltGrip) {
+      boltGrip = new T.Object3D();
+      boltGrip.name = "__realBoltGripSocket";
+      boltGrip.position.set(ms.boltGripRaw[0], ms.boltGripRaw[1], ms.boltGripRaw[2]);
+      chgParent.add(boltGrip);
+    }
+
+    const portParent = barrelsNode || magNode || pumpNode || vm.activeWeaponMesh;
+    let portGrip = portParent.getObjectByName("__realPortGripSocket");
+    if (!portGrip) {
+      portGrip = new T.Object3D();
+      portGrip.name = "__realPortGripSocket";
+      portGrip.position.set(ms.magGripRaw[0], ms.magGripRaw[1], ms.magGripRaw[2]);
+      portParent.add(portGrip);
+    }
+
+    const sp = {
+      meshRef: vm.activeWeaponMesh,
+      spec: ms,
+      mag: snapshotPose(magNode),
+      bolt: snapshotPose(boltNode),
+      slide: snapshotPose(slideNode),
+      cylinder: snapshotPose(cylNode),
+      hammer: snapshotPose(hammerNode),
+      pump: snapshotPose(pumpNode),
+      barrels: snapshotPose(barrelsNode),
+      lever: snapshotPose(leverNode),
+      trigger: snapshotPose(trigNode),
+      magGrip,
+      boltGrip,
+      portGrip
+    };
+    bundle.splitParts = sp;
+    return sp;
+  }
+
+  function resetSplitGunParts(sp) {
+    if (!sp) return;
+    restorePose(sp.mag);
+    restorePose(sp.bolt);
+    restorePose(sp.slide);
+    restorePose(sp.cylinder);
+    restorePose(sp.hammer);
+    restorePose(sp.pump);
+    restorePose(sp.barrels);
+    restorePose(sp.lever);
+    restorePose(sp.trigger);
+  }
+
   function cacheRestLeftArm(vm, cfg) {
     if (!vm || !vm.fppArmsLoaded || !vm.fppBoneMap) return;
     const bq = cfg && cfg.bonePoseQuaternions || {};
@@ -1214,17 +2116,127 @@
       }
     }
     vm._restLeftArmQuats = rest;
+    const rNames = ["DEF-shoulderR", "DEF-upper_armR", "DEF-forearmR", "DEF-handR"];
+    const rRest = {};
+    for (let i = 0; i < rNames.length; i++) {
+      const bn = rNames[i];
+      const b = vm.fppBoneMap.get(bn) || vm.fppBoneNormMap.get(vm._normalizeBoneName(bn));
+      if (b && bq[bn] && bq[bn].length === 4) {
+        rRest[bn] = [b, bq[bn][0], bq[bn][1], bq[bn][2], bq[bn][3]];
+      }
+    }
+    vm._restRightArmQuats = rRest;
+
+    const fRest = {};
+    const allFingers = [];
+    for (let c = 0; c < LEFT_FINGER_CHAINS.length; c++) {
+      for (let j = 0; j < LEFT_FINGER_CHAINS[c].length; j++) allFingers.push(LEFT_FINGER_CHAINS[c][j]);
+    }
+    for (let j = 0; j < RIGHT_INDEX_CHAIN.length; j++) allFingers.push(RIGHT_INDEX_CHAIN[j]);
+    for (let i = 0; i < allFingers.length; i++) {
+      const bn = allFingers[i];
+      const b = vm.fppBoneMap.get(bn) || vm.fppBoneNormMap.get(vm._normalizeBoneName(bn));
+      if (!b) continue;
+      if (bq[bn] && bq[bn].length === 4) {
+        fRest[bn] = [b, bq[bn][0], bq[bn][1], bq[bn][2], bq[bn][3]];
+      } else {
+        fRest[bn] = [b, b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w];
+      }
+    }
+    vm._restFingerQuats = fRest;
   }
   function restoreRestLeftArm(vm) {
     const rest = vm && vm._restLeftArmQuats;
-    if (!rest) return;
-    for (const k of Object.keys(rest)) {
-      const item = rest[k];
-      if (item && item[0]) {
-        item[0].quaternion.set(item[1], item[2], item[3], item[4]);
+    if (rest) {
+      for (const k of Object.keys(rest)) {
+        const item = rest[k];
+        if (item && item[0]) item[0].quaternion.set(item[1], item[2], item[3], item[4]);
       }
     }
   }
+  function restoreRestRightArm(vm) {
+    const rest = vm && vm._restRightArmQuats;
+    if (rest) {
+      for (const k of Object.keys(rest)) {
+        const item = rest[k];
+        if (item && item[0]) item[0].quaternion.set(item[1], item[2], item[3], item[4]);
+      }
+    }
+  }
+  function restoreRestFingers(vm) {
+    const fRest = vm && vm._restFingerQuats;
+    if (!fRest) return;
+    for (const k of Object.keys(fRest)) {
+      const item = fRest[k];
+      if (item && item[0]) item[0].quaternion.set(item[1], item[2], item[3], item[4]);
+    }
+  }
+  function staggeredFingerFactor(t, idx) {
+    return easeInOutCubic(seg(t, idx * 0.11, idx * 0.11 + 0.48));
+  }
+  function applyFingerArticulation(vm, rs, fireAnim, T) {
+    const fRest = vm && vm._restFingerQuats;
+    if (!fRest || !initFingerMath(T) || !_fAxisX || !_fAxisZ || !_fqTmp || !_fqRest) return;
+    restoreRestFingers(vm);
+    const fa = fireAnim || null;
+    const drawOpen = fa && typeof fa.drawFingerOpen === "number" ? clamp01(fa.drawFingerOpen) : 0;
+    const trigPull = fa && typeof fa.triggerPull === "number" ? clamp01(fa.triggerPull) : 0;
+
+    const jointW = [0.46, 0.90, 0.65];
+    for (let c = 0; c < LEFT_FINGER_CHAINS.length; c++) {
+      const chain = LEFT_FINGER_CHAINS[c];
+      const isThumb = c === 4;
+      let deltaX = 0;
+      let thumbZ = 0;
+      if (rs && rs.leftFingerMode && rs.leftFingerMode !== "rest") {
+        const mode = rs.leftFingerMode;
+        const bl = clamp01(rs.leftFingerBlend);
+        const closeT = typeof rs.leftFingerCloseT === "number" ? clamp01(rs.leftFingerCloseT) : 1;
+        if (mode === "open") {
+          const openAmt = -0.36 * bl;
+          const reClose = bl < 1 && closeT > 0 ? staggeredFingerFactor(closeT, c) : 0;
+          deltaX = isThumb ? 0 : openAmt * (1 - reClose);
+          thumbZ = isThumb ? (0.28 * bl * (1 - reClose)) : 0;
+        } else if (mode === "mag") {
+          const st = staggeredFingerFactor(closeT, c);
+          const target = isThumb ? 0.14 : (c === 0 ? 0.30 : 0.26);
+          deltaX = (-0.28 * (1 - st) + target * st) * bl;
+          thumbZ = isThumb ? (0.18 * (1 - st) - 0.16 * st) * bl : 0;
+        } else if (mode === "bolt") {
+          const st = staggeredFingerFactor(closeT, c);
+          const target = isThumb ? 0.12 : (c <= 1 ? 0.44 : 0.34);
+          deltaX = (-0.26 * (1 - st) + target * st) * bl;
+          thumbZ = isThumb ? (0.16 * (1 - st) - 0.12 * st) * bl : 0;
+        }
+      } else if (drawOpen > 0.005) {
+        const closeT = 1 - drawOpen;
+        const st = staggeredFingerFactor(closeT, c);
+        deltaX = isThumb ? 0 : -0.32 * (1 - st);
+        thumbZ = isThumb ? 0.22 * (1 - st) : 0;
+      }
+      if (Math.abs(deltaX) > 1e-4 || Math.abs(thumbZ) > 1e-4) {
+        for (let j = 0; j < chain.length; j++) {
+          const item = fRest[chain[j]];
+          if (!item || !item[0]) continue;
+          _fqRest.set(item[1], item[2], item[3], item[4]);
+          _fqTmp.setFromAxisAngle(isThumb ? _fAxisZ : _fAxisX, (isThumb ? thumbZ : deltaX) * jointW[j]);
+          item[0].quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+        }
+      }
+    }
+
+    if (trigPull > 0.005) {
+      const rW = [0.18, 0.32, 0.24];
+      for (let j = 0; j < RIGHT_INDEX_CHAIN.length; j++) {
+        const item = fRest[RIGHT_INDEX_CHAIN[j]];
+        if (!item || !item[0]) continue;
+        _fqRest.set(item[1], item[2], item[3], item[4]);
+        _fqTmp.setFromAxisAngle(_fAxisX, trigPull * rW[j]);
+        item[0].quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+      }
+    }
+  }
+
   function setBoneWorldQuat(bone, qWorld) {
     if (!bone || !bone.parent || !_q3) return;
     bone.parent.getWorldQuaternion(_q3).invert();
@@ -1238,25 +2250,19 @@
     const fPair = vm._restLeftArmQuats["DEF-forearmL"];
     const hPair = vm._restLeftArmQuats["DEF-handL"];
     if (!uPair || !fPair || !hPair) return false;
-    const uL = uPair[0];
-    const fL = fPair[0];
-    const hL = hPair[0];
+    const uL = uPair[0], fL = fPair[0], hL = hPair[0];
     const bl = clamp01(blend);
     if (bl <= 2e-3) return false;
     restoreRestLeftArm(vm);
     vm.fppRigGroup.updateMatrixWorld(true);
-    uL.getWorldPosition(_v0);
-    fL.getWorldPosition(_v1);
-    hL.getWorldPosition(_v2);
+    uL.getWorldPosition(_v0); fL.getWorldPosition(_v1); hL.getWorldPosition(_v2);
     const L1 = Math.max(0.05, _v0.distanceTo(_v1));
     const L2 = Math.max(0.05, _v1.distanceTo(_v2));
     _v3.copy(_v2).lerp(targetWorld, bl);
     _v4.subVectors(_v3, _v0);
     const rawDist = _v4.length();
     if (rawDist < 1e-5) return false;
-    const maxReach = (L1 + L2) * 0.992;
-    const minReach = Math.abs(L1 - L2) + 0.02;
-    const d = Math.max(minReach, Math.min(maxReach, rawDist));
+    const d = Math.max(Math.abs(L1 - L2) + 0.02, Math.min((L1 + L2) * 0.992, rawDist));
     _v4.divideScalar(rawDist);
     _v5.set(-0.38, -0.88, 0.22).normalize();
     if (vm.fppMotionGroup && _q3) {
@@ -1276,21 +2282,87 @@
     uL.getWorldQuaternion(_q1);
     setBoneWorldQuat(uL, _q2.multiplyQuaternions(_q0, _q1));
     uL.updateMatrixWorld(true);
-    fL.getWorldPosition(_v0);
-    hL.getWorldPosition(_v1);
-    _v1.sub(_v0).normalize();
-    _v5.subVectors(_v3, _v0).normalize();
+    fL.getWorldPosition(_v0); hL.getWorldPosition(_v1);
+    _v1.sub(_v0).normalize(); _v5.subVectors(_v3, _v0).normalize();
     _q0.setFromUnitVectors(_v1, _v5);
     fL.getWorldQuaternion(_q1);
     setBoneWorldQuat(fL, _q2.multiplyQuaternions(_q0, _q1));
     fL.updateMatrixWorld(true);
+    if (initFingerMath(T) && _fAxisX && _fAxisY && _fAxisZ && _fqTmp && _fqRest) {
+      const m = vm._leftHandIkMode || "rest";
+      if (m === "chargeHandle" || m === "slideRack") {
+        _fqTmp.setFromAxisAngle(_fAxisZ, -0.32 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisX, -0.18 * bl);
+        hL.quaternion.multiply(_fqTmp).normalize();
+      } else if (m === "magwell" || m === "pouch" || m === "shellPort") {
+        _fqTmp.setFromAxisAngle(_fAxisZ, -0.50 * bl);
+        hL.quaternion.multiply(_fqTmp).normalize();
+      }
+      hL.updateMatrixWorld(true);
+    }
     return true;
   }
-  function syncViewmodelReload(vm, entry, reloadSample, boltSample, slideKick, isWeaponEmpty, T) {
+  function applyRightArmIk(vm, targetWorld, blend, T) {
+    if (!vm || !vm.fppArmsLoaded || !vm.fppRigGroup || !vm._restRightArmQuats || !initMath(T) || !_v0 || !_v1 || !_v2 || !_v3 || !_v4 || !_v5 || !_q0 || !_q1 || !_q2) {
+      return false;
+    }
+    const uPair = vm._restRightArmQuats["DEF-upper_armR"];
+    const fPair = vm._restRightArmQuats["DEF-forearmR"];
+    const hPair = vm._restRightArmQuats["DEF-handR"];
+    if (!uPair || !fPair || !hPair) return false;
+    const uR = uPair[0], fR = fPair[0], hR = hPair[0];
+    const bl = clamp01(blend);
+    if (bl <= 2e-3) return false;
+    restoreRestRightArm(vm);
+    vm.fppRigGroup.updateMatrixWorld(true);
+    uR.getWorldPosition(_v0); fR.getWorldPosition(_v1); hR.getWorldPosition(_v2);
+    const L1 = Math.max(0.05, _v0.distanceTo(_v1));
+    const L2 = Math.max(0.05, _v1.distanceTo(_v2));
+    _v3.copy(_v2).lerp(targetWorld, bl);
+    _v4.subVectors(_v3, _v0);
+    const rawDist = _v4.length();
+    if (rawDist < 1e-5) return false;
+    const d = Math.max(Math.abs(L1 - L2) + 0.02, Math.min((L1 + L2) * 0.992, rawDist));
+    _v4.divideScalar(rawDist);
+    _v5.set(0.38, -0.88, 0.22).normalize();
+    if (vm.fppMotionGroup && _q3) {
+      vm.fppMotionGroup.getWorldQuaternion(_q3);
+      _v5.applyQuaternion(_q3);
+    }
+    const dotP = _v5.dot(_v4);
+    _v5.addScaledVector(_v4, -dotP);
+    if (_v5.lengthSq() < 1e-5) _v5.set(0, -1, 0);
+    _v5.normalize();
+    const d1 = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, L1 * L1 - d1 * d1));
+    _v2.copy(_v0).addScaledVector(_v4, d1).addScaledVector(_v5, h);
+    _v1.sub(_v0).normalize(); _v5.subVectors(_v2, _v0).normalize();
+    _q0.setFromUnitVectors(_v1, _v5);
+    uR.getWorldQuaternion(_q1);
+    setBoneWorldQuat(uR, _q2.multiplyQuaternions(_q0, _q1));
+    uR.updateMatrixWorld(true);
+    fR.getWorldPosition(_v0); hR.getWorldPosition(_v1);
+    _v1.sub(_v0).normalize(); _v5.subVectors(_v3, _v0).normalize();
+    _q0.setFromUnitVectors(_v1, _v5);
+    fR.getWorldQuaternion(_q1);
+    setBoneWorldQuat(fR, _q2.multiplyQuaternions(_q0, _q1));
+    fR.updateMatrixWorld(true);
+    if (initFingerMath(T) && _fAxisZ && _fqTmp) {
+      _fqTmp.setFromAxisAngle(_fAxisZ, -0.22 * bl);
+      hR.quaternion.multiply(_fqTmp).normalize();
+      hR.updateMatrixWorld(true);
+    }
+    return true;
+  }
+
+  function syncViewmodelReload(vm, entry, reloadSample, boltSample, slideKick, isWeaponEmpty, T, fireAnim) {
     if (!vm || !vm.fppWeaponWrapper) return false;
     const activeGun = vm.activeWeapon && vm.activeWeapon !== "knife" && vm.activeWeapon !== "grenade";
     if (!activeGun || !entry) {
       restoreRestLeftArm(vm);
+      restoreRestRightArm(vm);
+      restoreRestFingers(vm);
       return false;
     }
     const bundle = buildPartsForEntry(vm, entry, T);
@@ -1298,85 +2370,232 @@
     if (bundle.root.parent !== vm.fppWeaponWrapper) {
       vm.fppWeaponWrapper.add(bundle.root);
     }
+    const sp = bindSplitGunParts(vm, bundle, entry, T);
+    const hasSplit = !!sp;
     const wrapScale = Math.max(0.02, Number(vm.activeGripCfg && vm.activeGripCfg.scale) || bundle.cs || 0.16);
     const rs = reloadSample && reloadSample.active ? reloadSample : null;
     const bs = boltSample && boltSample.active ? boltSample : null;
+    const fa = fireAnim || null;
+    const fireBoltKick = fa && typeof fa.boltKick === "number" ? clamp01(fa.boltKick) : 0;
+    const fireTrigPull = fa && typeof fa.triggerPull === "number" ? clamp01(fa.triggerPull) : 0;
+    const fireHammerKick = fa && typeof fa.hammerKick === "number" ? clamp01(fa.hammerKick) : 0;
+    const firePumpPull = fa && typeof fa.pumpPull === "number" ? clamp01(fa.pumpPull) : 0;
+    const fireCylSpinRad = fa && typeof fa.cylSpinRad === "number" ? fa.cylSpinRad : 0;
+
     let pullNorm = 0;
+    let boltLiftNorm = 0;
+    let cylSwingNorm = 0;
+    let cylSpinRad = fireCylSpinRad;
+    let barrelBreakNorm = 0;
+    let leverTurnNorm = 0;
+    let pumpPullNorm = firePumpPull;
+    let hammerCockNorm = fireHammerKick;
+
     if (rs) {
       pullNorm = rs.chargePull || 0;
+      boltLiftNorm = rs.boltLiftNorm || 0;
+      cylSwingNorm = rs.cylSwingNorm || 0;
+      cylSpinRad += rs.cylSpinRad || 0;
+      barrelBreakNorm = rs.barrelBreakNorm || 0;
+      leverTurnNorm = rs.leverTurnNorm || 0;
+      pumpPullNorm = Math.max(pumpPullNorm, rs.pumpPullNorm || 0);
+      hammerCockNorm = Math.max(hammerCockNorm, rs.hammerCockNorm || 0);
     } else if (bs) {
       pullNorm = bs.boltPull || 0;
+      if (typeof bs.boltLiftRad === "number" && bs.boltLiftRad > 0) {
+        boltLiftNorm = clamp01(bs.boltLiftRad / (62 * DEG_TO_RAD));
+      } else if (bs.progress > 0 && bs.progress < 1) {
+        // Fallback lift profile
+        boltLiftNorm = bs.progress < 0.25 ? seg(bs.progress, 0, 0.25) : bs.progress < 0.78 ? 1 : 1 - seg(bs.progress, 0.78, 1);
+      }
+      if (typeof bs.boltPullZ === "number" && bs.boltPullZ > 0) {
+        pullNorm = clamp01(bs.boltPullZ / 0.055);
+      }
     } else if (bundle.isPistolSlide && isWeaponEmpty) {
       pullNorm = 1;
-    } else if (bundle.isPistolSlide && slideKick > 0) {
-      pullNorm = Math.min(1, slideKick);
+    } else if (bundle.isPistolSlide && (slideKick > 0 || fireBoltKick > 0)) {
+      pullNorm = Math.max(Math.min(1, slideKick || 0), fireBoltKick);
+    } else if (hasSplit && fireBoltKick > 0 && sp.spec.kind !== "sniper" && sp.spec.kind !== "shotgun_pump" && sp.spec.kind !== "shotgun_break") {
+      pullNorm = fireBoltKick * 0.72;
     }
-    bundle.chgMesh.position.set(
-      bundle.chgTravelRaw[0] * pullNorm,
-      bundle.chgTravelRaw[1] * pullNorm,
-      bundle.chgTravelRaw[2] * pullNorm
-    );
-    if (bundle.isShotgun) {
+    if (sp && sp.spec.kind === "shotgun_pump" && firePumpPull > 0.01 && !rs) {
+      pullNorm = Math.max(pullNorm, firePumpPull);
+    }
+
+    if (hasSplit) {
+      bundle.chgMesh.visible = false;
       bundle.magGroup.visible = false;
-      if (rs && rs.magAttach === "leftHand") {
-        bundle.shellGroup.visible = true;
-        const sOff = rs.magOffsetM || { x: 0, y: 0, z: 0 };
-        bundle.shellGroup.position.set(sOff.z / wrapScale, sOff.y / wrapScale, sOff.x / wrapScale);
-        bundle.shellGroup.rotation.set(0, 0, 0);
-      } else {
-        bundle.shellGroup.visible = false;
+      bundle.shellGroup.visible = false;
+      resetSplitGunParts(sp);
+      const ms = sp.spec;
+
+      // 1. Reciprocating bolt (rifles / SMGs / bullpups / pump ejection port / snipers with bore-lift)
+      if (sp.bolt) {
+        const travel = (ms.boltTravelRaw || -0.0056) * pullNorm;
+        sp.bolt.node.position.set(sp.bolt.pos[0] + travel, sp.bolt.pos[1], sp.bolt.pos[2]);
+        if (boltLiftNorm > 0.002 && initFingerMath(T) && _fAxisX && _fqTmp && _fqRest) {
+          _fqRest.set(sp.bolt.quat[0], sp.bolt.quat[1], sp.bolt.quat[2], sp.bolt.quat[3]);
+          _fqTmp.setFromAxisAngle(_fAxisX, -boltLiftNorm * 1.05);
+          sp.bolt.node.quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+        }
+      }
+
+      // 2. Pistol slide blowback & slide-lock
+      if (sp.slide) {
+        const sTravel = (ms.boltTravelRaw || -0.0042) * pullNorm;
+        sp.slide.node.position.set(sp.slide.pos[0] + sTravel, sp.slide.pos[1], sp.slide.pos[2]);
+      }
+
+      // 3. Revolver & pistol hammer cocking (+Y backward pivot = negative angle around +Y swings top rearward)
+      if (sp.hammer) {
+        const hamAmt = ms.kind === "pistol" ? Math.max(hammerCockNorm, pullNorm * 0.75) : hammerCockNorm;
+        if (hamAmt > 0.002 && initFingerMath(T) && _fAxisY && _fqTmp && _fqRest) {
+          _fqRest.set(sp.hammer.quat[0], sp.hammer.quat[1], sp.hammer.quat[2], sp.hammer.quat[3]);
+          _fqTmp.setFromAxisAngle(_fAxisY, -hamAmt * 0.54);
+          sp.hammer.node.quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+        }
+      }
+
+      // 4. Revolver cylinder crane swing-out (rotX < 0 swings LEFT) around lower-left crane hinge
+      if (sp.cylinder && initFingerMath(T) && _fAxisX && _fqTmp && _fqRest) {
+        _fqRest.set(sp.cylinder.quat[0], sp.cylinder.quat[1], sp.cylinder.quat[2], sp.cylinder.quat[3]);
+        const swingAng = -cylSwingNorm * 1.32;
+        const openFlutter = cylSwingNorm > 0.35 ? Math.sin(cylSpinRad * 2) * 0.045 : 0;
+        if (Math.abs(swingAng + openFlutter) > 1e-4) {
+          _fqTmp.setFromAxisAngle(_fAxisX, swingAng + openFlutter);
+          sp.cylinder.node.quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+        }
+      }
+
+      // 5. Pump shotgun forend slide
+      if (sp.pump) {
+        const pTravel = (ms.boltTravelRaw || -0.0050) * pumpPullNorm;
+        sp.pump.node.position.set(sp.pump.pos[0] + pTravel, sp.pump.pos[1], sp.pump.pos[2]);
+      }
+
+      // 6. Break-action double-barrel hinge & top lever
+      if (sp.barrels && barrelBreakNorm > 0.002 && initFingerMath(T) && _fAxisY && _fqTmp && _fqRest) {
+        _fqRest.set(sp.barrels.quat[0], sp.barrels.quat[1], sp.barrels.quat[2], sp.barrels.quat[3]);
+        _fqTmp.setFromAxisAngle(_fAxisY, barrelBreakNorm * 0.52);
+        sp.barrels.node.quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+      }
+      if (sp.lever && leverTurnNorm > 0.002 && initFingerMath(T) && _fAxisZ && _fqTmp && _fqRest) {
+        _fqRest.set(sp.lever.quat[0], sp.lever.quat[1], sp.lever.quat[2], sp.lever.quat[3]);
+        _fqTmp.setFromAxisAngle(_fAxisZ, -leverTurnNorm * 0.45);
+        sp.lever.node.quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+      }
+
+      // 7. Trigger pull on fire
+      if (sp.trigger && fireTrigPull > 0.002 && initFingerMath(T) && _fAxisY && _fqTmp && _fqRest) {
+        _fqRest.set(sp.trigger.quat[0], sp.trigger.quat[1], sp.trigger.quat[2], sp.trigger.quat[3]);
+        _fqTmp.setFromAxisAngle(_fAxisY, fireTrigPull * 0.38);
+        sp.trigger.node.quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
+      }
+
+      // 8. Magazine / speedloader / 12ga shell articulation
+      if (sp.mag) {
+        const hideSpeedOrShell = ms.kind === "revolver" || ms.kind === "shotgun_pump" || ms.kind === "shotgun_break";
+        if (hideSpeedOrShell) {
+          sp.mag.node.visible = !!(rs && rs.magVisible);
+          if (sp.mag.node.visible) {
+            const ml = rs.magLocalOffset || { x: 0, y: 0, z: 0 };
+            sp.mag.node.position.set(sp.mag.pos[0] + ml.x, sp.mag.pos[1] + ml.y, sp.mag.pos[2] + ml.z);
+            sp.mag.node.rotation.set(rs.magLocalRotX || 0, rs.magLocalRotY || 0, rs.magLocalRotZ || 0, "YXZ");
+          }
+        } else if (rs && rs.magAttach === "leftHand") {
+          sp.mag.node.visible = rs.magVisible !== false;
+          const ml = rs.magLocalOffset || { x: 0, y: 0, z: 0 };
+          sp.mag.node.position.set(sp.mag.pos[0] + ml.x, sp.mag.pos[1] + ml.y, sp.mag.pos[2] + ml.z);
+          sp.mag.node.rotation.set(rs.magLocalRotX || 0, rs.magLocalRotY || 0, rs.magLocalRotZ || 0, "YXZ");
+        }
       }
     } else {
-      bundle.shellGroup.visible = false;
-      if (rs && rs.magAttach === "leftHand") {
-        bundle.magGroup.visible = true;
-        const mOff = rs.magOffsetM || { x: 0, y: 0, z: 0 };
-        const mRot = rs.magRotRad || { x: 0, y: 0, z: 0 };
-        bundle.magGroup.position.set(-mOff.z / wrapScale, mOff.y / wrapScale, mOff.x / wrapScale);
-        bundle.magGroup.rotation.set(mRot.z, mRot.y, mRot.x);
-      } else {
+      bundle.chgMesh.visible = !bundle.isShotgun;
+      bundle.chgMesh.position.set(bundle.chgTravelRaw[0] * pullNorm, bundle.chgTravelRaw[1] * pullNorm, bundle.chgTravelRaw[2] * pullNorm);
+      if (bundle.isShotgun) {
         bundle.magGroup.visible = false;
-        bundle.magGroup.position.set(0, 0, 0);
-        bundle.magGroup.rotation.set(0, 0, 0);
+        if (rs && rs.magAttach === "leftHand") {
+          bundle.shellGroup.visible = true;
+          const sOff = rs.magOffsetM || { x: 0, y: 0, z: 0 };
+          bundle.shellGroup.position.set(sOff.z / wrapScale, sOff.y / wrapScale, sOff.x / wrapScale);
+          bundle.shellGroup.rotation.set(0, 0, 0);
+        } else {
+          bundle.shellGroup.visible = false;
+        }
+      } else {
+        bundle.shellGroup.visible = false;
+        if (rs && rs.magAttach === "leftHand") {
+          bundle.magGroup.visible = true;
+          const mOff = rs.magOffsetM || { x: 0, y: 0, z: 0 };
+          const mRot = rs.magRotRad || { x: 0, y: 0, z: 0 };
+          bundle.magGroup.position.set(-mOff.z / wrapScale, mOff.y / wrapScale, mOff.x / wrapScale);
+          bundle.magGroup.rotation.set(mRot.z, mRot.y, mRot.x);
+        } else {
+          bundle.magGroup.visible = false;
+          bundle.magGroup.position.set(0, 0, 0);
+          bundle.magGroup.rotation.set(0, 0, 0);
+        }
       }
     }
+
     vm.fppMotionGroup.updateMatrixWorld(true);
     if (rs && rs.leftHandBlend > 0.01 && initMath(T) && _v5) {
       const mode = rs.leftHandMode || "rest";
+      vm._leftHandIkMode = mode;
       let handled = false;
       if (mode === "magwell" || mode === "pouch") {
-        if (bundle.magGroup.visible) {
-          bundle.magHandGrip.getWorldPosition(_v5);
-        } else {
-          bundle.magAnchor.getWorldPosition(_v5);
-        }
+        if (hasSplit) sp.magGrip.getWorldPosition(_v5);
+        else if (bundle.magGroup.visible) bundle.magHandGrip.getWorldPosition(_v5);
+        else bundle.magAnchor.getWorldPosition(_v5);
         handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
       } else if (mode === "shellPort") {
-        bundle.magAnchor.getWorldPosition(_v5);
-        if (bundle.shellGroup.visible) {
-          bundle.shellGroup.getWorldPosition(_v5);
+        if (hasSplit) sp.portGrip.getWorldPosition(_v5);
+        else {
+          bundle.magAnchor.getWorldPosition(_v5);
+          if (bundle.shellGroup.visible) bundle.shellGroup.getWorldPosition(_v5);
         }
         handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
       } else if (mode === "chargeHandle" || mode === "slideRack") {
-        bundle.chgHandGrip.getWorldPosition(_v5);
+        if (hasSplit) sp.boltGrip.getWorldPosition(_v5);
+        else bundle.chgHandGrip.getWorldPosition(_v5);
         handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
       }
       if (!handled) restoreRestLeftArm(vm);
     } else {
+      vm._leftHandIkMode = "rest";
       restoreRestLeftArm(vm);
     }
+
+    // Right arm IK for sniper bolt-action cycles (during post-shot bolt cycle, empty reload charge, or inspect!)
+    const rhSrc = (bs && bs.rightHandBlend > 0.01) ? bs : (rs && rs.rightHandMode === "boltHandle" && rs.rightHandBlend > 0.01) ? rs : null;
+    if (rhSrc && hasSplit && initMath(T) && _v5) {
+      sp.boltGrip.getWorldPosition(_v5);
+      if (!applyRightArmIk(vm, _v5, rhSrc.rightHandBlend, T)) restoreRestRightArm(vm);
+    } else {
+      restoreRestRightArm(vm);
+    }
+
+    if (hasSplit) {
+      applyFingerArticulation(vm, rs, fa, T);
+    } else {
+      restoreRestFingers(vm);
+    }
+
     const animSummary = {
       reloadActive: !!rs,
       reloadStage: rs ? rs.stage : "idle",
       leftHandMode: rs ? rs.leftHandMode : "rest",
       magDetached: !!(rs && rs.magAttach === "leftHand"),
-      slidePull: Number(pullNorm.toFixed(3))
+      slidePull: Number(pullNorm.toFixed(3)),
+      triggerPull: Number(fireTrigPull.toFixed(3)),
+      hasSplitParts: hasSplit
     };
     vm.weaponAnimState = animSummary;
     vm.lastMetrics = vm.lastMetrics || {};
     Object.assign(vm.lastMetrics, animSummary);
     return true;
   }
+
   var runtimeApi = {
     SWAP_HOLSTER_SEC,
     SWAP_EQUIP_SEC,
@@ -1384,10 +2603,13 @@
     SWAP_DROP_DEPTH_M,
     SWAP_OVERSHOOT,
     WEAPON_RELOAD_SPECS,
+    SPLIT_MODEL_SPECS,
     resolveReloadProfile,
+    resolveSplitSpec,
     getReloadDurationSec,
     getMagCommitNorm,
     sampleReload,
+    sampleReloadAr2,
     collectReloadSoundCues,
     sampleKnifeSwing,
     beginSwapState,
@@ -1397,7 +2619,9 @@
     playKnifeSwingSound,
     cacheRestLeftArm,
     restoreRestLeftArm,
+    restoreRestRightArm,
     syncViewmodelReload,
+    sampleInspect,
     sampleInspectAr2
   };
   if (typeof window !== "undefined") {

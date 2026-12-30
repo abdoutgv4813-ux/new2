@@ -204,12 +204,12 @@
   var _liveDraftOverride = null;
   var _tunerStateChangedCb = null;
   var _buildInfo = {
-    version: 'v1.6.5',
-    label: 'AR-2 Feel + FPP Inspect',
-    buildTime: '2026-12-30T02:03:00Z',
-    buildDisplay: '2026-12-30 02:03 UTC',
-    buildStamp: '20261230-0203Z',
-    zipFilename: 'polygun-tactical-ops-v1.6.5-20261230-0203Z.zip',
+    version: 'v1.6.6',
+    label: 'All 21 Weapons FPP Animations',
+    buildTime: '2026-12-30T16:15:00Z',
+    buildDisplay: '2026-12-30 16:15 UTC',
+    buildStamp: '20261230-1615Z',
+    zipFilename: 'polygun-tactical-ops-v1.6.6-20261230-1615Z.zip',
   };
 
   function httpNoCacheSuffix() {
