@@ -156,7 +156,7 @@ const staticMediaOpts = {
       res.setHeader('Cache-Control', 'no-cache');
     } else if (/\.glb$/i.test(filePath)) {
       res.setHeader('Content-Type', 'model/gltf-binary');
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       res.setHeader('Access-Control-Allow-Origin', '*');
     } else if (/\.(mp3|jpg|jpeg|png|webp|wasm)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=86400');

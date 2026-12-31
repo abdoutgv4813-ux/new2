@@ -103,10 +103,10 @@
     },
     shotgun_break: {
       profile: "shotgun",
-      tacticalReloadSec: 1.32,
-      emptyReloadSec: 1.68,
-      tacticalMagCommitNorm: 0.76,
-      emptyMagCommitNorm: 0.76,
+      tacticalReloadSec: 2.95,
+      emptyReloadSec: 2.95,
+      tacticalMagCommitNorm: 0.68,
+      emptyMagCommitNorm: 0.68,
       cantRollDeg: -16,
       cantPitchDeg: 10,
       cantYawRad: 0.12,
@@ -176,13 +176,13 @@
       magGripRaw: [-0.0002, 0.0022, -0.0050], boltGripRaw: [0.0002, 0.0016, -0.0018]
     },
     submachine_gun_2: {
-      kind: "smg", scaleFac: 1.0, boltTravelRaw: -0.0044,
-      magDropRaw: [0.0004, 0.0018, -0.0090],
+      kind: "smg", scaleFac: 1.0, boltTravelRaw: -0.0052,
+      magDropRaw: [0.0004, 0.0018, -0.0095],
       magGripRaw: [0.0, 0.0020, -0.0075], boltGripRaw: [0.0022, 0.0016, -0.0018]
     },
     submachine_gun_3: {
-      kind: "smg", scaleFac: 1.0, boltTravelRaw: -0.0044,
-      magDropRaw: [0.0004, 0.0018, -0.0085],
+      kind: "smg", scaleFac: 1.0, boltTravelRaw: -0.0052,
+      magDropRaw: [0.0004, 0.0018, -0.0090],
       magGripRaw: [0.0, 0.0020, -0.0070], boltGripRaw: [0.0022, 0.0016, -0.0018]
     },
     pistol_1: {
@@ -249,28 +249,34 @@
       magGripRaw: [0.0020, 0.0036, -0.0066], boltGripRaw: [0.0068, 0.0030, -0.0052]
     },
     sniper_rifle_1: {
-      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
-      magDropRaw: [0.0, 0.0020, -0.0062],
-      magGripRaw: [0.0, 0.0020, -0.0032], boltGripRaw: [0.0004, -0.0034, -0.0018],
-      muzzleFromMagRaw: [0.0475, 0.0, 0.0063]
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0058,
+      magDropRaw: [0.0, 0.0032, -0.0068],
+      magGripRaw: [0.0, 0.0018, -0.0028], boltGripRaw: [0.0002, -0.0028, -0.0004],
+      muzzleFromMagRaw: [0.04831, 0.00001, 0.00696],
+      magMinZ: -0.00232, magTopZ: 0.00075
     },
     sniper_rifle_3: {
-      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
-      magDropRaw: [0.0, 0.0020, -0.0060],
-      magGripRaw: [0.0, 0.0020, -0.0030], boltGripRaw: [0.0004, -0.0034, -0.0018],
-      muzzleFromMagRaw: [0.0460, 0.0, 0.0043]
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0058,
+      magDropRaw: [0.0, 0.0030, -0.0062],
+      magGripRaw: [0.0, 0.0018, -0.0026], boltGripRaw: [0.0002, -0.0028, -0.0004],
+      muzzleFromMagRaw: [0.04661, -0.00001, 0.00428],
+      magMinZ: -0.00100, magTopZ: 0.00125
     },
     sniper_rifle_4: {
-      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
-      magDropRaw: [0.0, 0.0020, -0.0062],
-      magGripRaw: [0.0, 0.0020, -0.0032], boltGripRaw: [0.0004, -0.0034, -0.0018],
-      muzzleFromMagRaw: [0.0432, 0.0, 0.0059]
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0058,
+      magDropRaw: [0.0, 0.0032, -0.0068],
+      magGripRaw: [0.0, 0.0018, -0.0028], boltGripRaw: [0.0002, -0.0028, -0.0004],
+      muzzleFromMagRaw: [0.04378, 0.0, 0.00596],
+      magMinZ: -0.00243, magTopZ: 0.00075
     },
     sniper_rifle_5: {
-      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0056,
-      magDropRaw: [0.0, 0.0020, -0.0062],
-      magGripRaw: [0.0, 0.0020, -0.0032], boltGripRaw: [0.0004, -0.0034, -0.0018],
-      muzzleFromMagRaw: [0.0432, 0.0, 0.0059]
+      kind: "sniper", scaleFac: 1.0, boltTravelRaw: -0.0058,
+      magDropRaw: [0.0, 0.0032, -0.0068],
+      magGripRaw: [0.0, 0.0018, -0.0028], boltGripRaw: [0.0002, -0.0028, -0.0004],
+      muzzleFromMagRaw: [0.04378, -0.00002, 0.00596],
+      magMinZ: -0.00231, magTopZ: 0.00075,
+      magPalmRaw: [0.0080, 0.0056, -0.0084],
+      magBulletShowRaw: [0.0078, 0.0074, -0.0032]
     }
   };
   var DRAW_TIMINGS = {
@@ -287,7 +293,7 @@
   var INSPECT_DURATIONS = {
     ar: 4.0,
     bullpup: 4.0,
-    smg: 3.6,
+    smg: 5.2,
     pistol: 3.5,
     revolver: 4.0,
     sniper: 7.0,
@@ -1454,95 +1460,250 @@
     };
   }
 
-  // Break-action double-barrel sawed-off shotgun reload: lever twist, barrels swing down, twin shells insert, crisp flick shut
-  function sampleReloadSawedOff(t, empty, commitNorm, ms) {
-    const md = ms.magDropRaw;
-    const cIn = easeInOutCubic(seg(t, 0, 0.15));
-    const cOut = easeInOutCubic(seg(t, 0.86, 0.99));
-    const cf = cIn * (1 - cOut);
-    const snapFlick = Math.sin(seg(t, 0.78, 0.88) * Math.PI);
-    const dumpBump = Math.sin(seg(t, 0.18, 0.30) * Math.PI);
+  // Shared frame-accurate choreography for Break-Action Sawed-Off Shotgun (sg_sawed), matched to user video:
+  //   0.00-0.22 openBreech:     lever twist, barrels hinge wide open (~64°), spent red shell pops spinning up-right + smoke
+  //   0.22-0.44 holdBreechOpen: breech angled cleanly to camera showing brass rim in right chamber + rising smoke; left hand drops below-left
+  //   0.44-0.56 showFreshShell: left hand rises holding fresh horizontal red/brass 12ga shell (brass right, red hull left)
+  //   0.56-0.74 insertShell:    left hand tilts shell & slides it smoothly into open left chamber (ammo commits @ 0.68)
+  //   0.74-0.80 holdSeat:       left hand pulls back left with open spread fingers; seated brass rim visible in breech
+  //   0.80-0.90 charge:         crisp upward-left flick snaps barrels completely shut
+  //   0.90-1.00 recover:        smooth return to idle aim pose & forend grip
+  function sampleSawedOffChoreography(t, empty, commitNorm, isInspect, prof, catalogId) {
+    // Keyframes: [t, px, py, pz, rxDeg, ryDeg, rzDeg]
+    // Solved for exact screen match to TARGET video (844x390, fov=62):
+    //   hinge/breech cleanly RIGHT of crosshair, open twin barrels down-left, grip bottom-right.
+    const keys = [
+      [0.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0],
+      [0.080,  0.165, -0.052,  0.010,  10.0,  16.0,   4.0],
+      [0.180,  0.382, -0.132,  0.022,  24.0,  38.0,  10.0],
+      [0.440,  0.394, -0.136,  0.022,  25.0,  40.0,  10.0],
+      [0.560,  0.394, -0.136,  0.022,  25.0,  40.0,  10.0],
+      [0.720,  0.382, -0.132,  0.022,  24.0,  38.0,  10.0],
+      [0.800,  0.292, -0.098,  0.018,  20.0,  29.0,   8.0],
+      [0.860,  0.158, -0.036,  0.010,  18.0,  16.0,   4.0],
+      [0.920,  0.056, -0.014,  0.004,   6.0,   5.0,   2.0],
+      [1.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0]
+    ];
+    const p = sampleTrack(keys, t);
+    const px = p[0];
+    const py = p[1];
+    const pz = Math.min(p[2], 0.032);
+    const rx = p[3] * DEG_TO_RAD;
+    const ry = p[4] * DEG_TO_RAD;
+    const rz = p[5] * DEG_TO_RAD;
 
-    let px = 0.056 * cf;
-    let py = -0.006 * cf - dumpBump * 0.010 + snapFlick * 0.016;
-    let pz = -0.045 * cf;
-    let rx = 0.14 * cf - dumpBump * 0.10 + snapFlick * 0.14;
-    let ry = 0.28 * cf;
-    let rz = 0.22 * cf;
-
-    let barrelBreakNorm = 0, leverTurnNorm = 0;
-    let magX = 0, magY = 0, magZ = 0, magVisible = false, magAttach = "hidden", magPull = 0;
+    let barrelBreakNorm = 0;
+    let leverTurnNorm = 0;
+    let breakEjectVisible = false;
+    let breakEjectPos = { x: 0, y: 0, z: 0 };
+    let breakEjectRot = { x: 0, y: 0, z: 0 };
+    let breakLoadVisible = false;
+    let breakLoadPos = { x: 0, y: 0, z: 0 };
+    let breakLoadRot = { x: 0, y: 0, z: 0 };
+    let breakLoadPinchBlend = 0; // 1 = glued to live left index/thumb pinch, 0 = gun-local chamber pose
+    let breakChamberRimVisible = false;
+    let breakSmokeAlpha = 0;
+    let breakSmokeProg = 0;
     let lhMode = "rest", lhBlend = 0, lfMode = "rest", lfBlend = 0, lfCloseT = 1;
-    let stage = "openBreech";
+    let stage = isInspect ? "breakOpen" : "openBreech";
+
+    // Shotgun_SawedOff local axes (relative to barrels hinge node [0.00831, 0, 0.0018]):
+    //   +X = forward (-Z cam), +Y = left (-X cam), +Z = up (+Y cam)
+    //   barrels hinge rotates +1.12 rad around +Y (tip swings DOWN toward -Z).
+    const ejectStart = { x: -0.0008, y: 0.0005, z: 0.0028 };
+    const ejectEnd   = { x: -0.0022, y: -0.0086, z: 0.0132 };
+    // Fresh shell (make12gaShell: brass rim at -X, red hull at +X):
+    //   Diagonal TARGET orientation: brass rim UP-LEFT, red hull DOWN-RIGHT
+    const showPos  = { x:  0.0030, y: 0.0168, z: -0.0006 };
+    const showRot  = { x: 0.68, y: 0.28, z: -1.32 };
+    //   aligned up-left of open chamber pointing cleanly into breech
+    const alignPos = { x:  0.0006, y: 0.0084, z:  0.0030 };
+    const alignRot = { x: 0.36, y: 0.92, z: -0.45 };
+    //   helper to seat shell flush in left barrel bore (local [0.00015, 0.00090, 0.00215]) rotated by barrel angle
+    const seatLocalX = 0.00015, seatLocalY = 0.00090, seatLocalZ = 0.00215;
+    const calcSeat = (bNorm) => {
+      const ang = bNorm * 1.12;
+      const cs = Math.cos(ang), sn = Math.sin(ang);
+      return {
+        pos: { x: seatLocalX * cs + seatLocalZ * sn, y: seatLocalY, z: -seatLocalX * sn + seatLocalZ * cs },
+        rot: { x: 0.0, y: ang, z: 0.0 }
+      };
+    };
+    const openSeat = calcSeat(1);
+    const seatPos  = openSeat.pos;
+    const seatRot  = openSeat.rot;
 
     if (t < 0.22) {
-      stage = "openBreech";
-      leverTurnNorm = Math.sin(seg(t, 0.02, 0.20) * Math.PI);
-      barrelBreakNorm = easeInOutCubic(seg(t, 0.08, 0.22));
-      lhMode = "chargeHandle"; lhBlend = easeInOutCubic(seg(t, 0.01, 0.14));
-      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.0, 0.12));
-    } else if (t < 0.30) {
+      stage = isInspect ? "breakOpen" : "openBreech";
+      leverTurnNorm = Math.sin(seg(t, 0.01, 0.14) * Math.PI);
+      barrelBreakNorm = easeInOutCubic(seg(t, 0.03, 0.18));
+      breakChamberRimVisible = t > 0.07;
+      // Spent red shell pops spinning high up-right immediately as breech snaps open
+      if (t >= 0.06) {
+        breakEjectVisible = true;
+        const u = clamp01(seg(t, 0.06, 0.28));
+        const arc = Math.sin(u * Math.PI);
+        breakEjectPos = {
+          x: ejectStart.x + (ejectEnd.x - ejectStart.x) * u,
+          y: ejectStart.y + (ejectEnd.y - ejectStart.y) * u,
+          z: ejectStart.z + (ejectEnd.z - ejectStart.z) * u + 0.0036 * arc
+        };
+        breakEjectRot = { x: 0.5 + u * Math.PI * 1.8, y: 0.35 + u * Math.PI * 2.6, z: -0.9 + u * Math.PI * 1.5 };
+      }
+      if (t >= 0.09) {
+        breakSmokeProg = seg(t, 0.09, 0.66);
+        breakSmokeAlpha = Math.sin(seg(t, 0.09, 0.66) * Math.PI) * 0.42;
+      }
+      lhMode = "dropAway";
+      lhBlend = easeInOutCubic(seg(t, 0.05, 0.18)) * 0.92;
+      lfMode = "breakOpen"; lfBlend = lhBlend; lfCloseT = 0;
+    } else if (t < 0.44) {
       stage = "holdBreechOpen";
       barrelBreakNorm = 1;
-      lhMode = "chargeHandle"; lhBlend = 1;
-      lfMode = "open"; lfBlend = 1; lfCloseT = 0;
-    } else if (t < 0.50) {
-      stage = "pouch";
+      breakChamberRimVisible = true;
+      if (t < 0.29) {
+        breakEjectVisible = true;
+        const u = clamp01(seg(t, 0.06, 0.28));
+        const arc = Math.sin(u * Math.PI);
+        breakEjectPos = {
+          x: ejectStart.x + (ejectEnd.x - ejectStart.x) * u,
+          y: ejectStart.y + (ejectEnd.y - ejectStart.y) * u,
+          z: ejectStart.z + (ejectEnd.z - ejectStart.z) * u + 0.0036 * arc
+        };
+        breakEjectRot = { x: 0.5 + u * Math.PI * 1.8, y: 0.35 + u * Math.PI * 2.6, z: -0.9 + u * Math.PI * 1.5 };
+      }
+      breakSmokeProg = seg(t, 0.09, 0.66);
+      breakSmokeAlpha = Math.sin(seg(t, 0.09, 0.66) * Math.PI) * 0.42;
+      lhMode = "dropAway";
+      lhBlend = 1.0 - easeInOutCubic(seg(t, 0.38, 0.44)) * 0.35;
+      lfMode = "breakOpen"; lfBlend = 1; lfCloseT = 0.25;
+    } else if (t < 0.56) {
+      stage = isInspect ? "shellTossCheck" : "showFreshShell";
       barrelBreakNorm = 1;
-      const u = easeInOutCubic(seg(t, 0.30, 0.50));
-      magAttach = "leftHand"; magVisible = u > 0.32;
-      const uIn = seg(u, 0.32, 1.0);
-      magPull = 1 - uIn * 0.25;
-      magX = md[0] * (1 - uIn * 0.5); magY = md[1] * (1 - uIn * 0.5); magZ = md[2] * (1 - uIn * 0.5);
-      lhMode = "pouch"; lhBlend = 1; lfMode = "mag"; lfBlend = 1; lfCloseT = seg(u, 0.32, 0.62);
-    } else if (t < 0.72) {
+      breakChamberRimVisible = true;
+      breakSmokeProg = seg(t, 0.09, 0.66);
+      breakSmokeAlpha = Math.sin(seg(t, 0.09, 0.66) * Math.PI) * 0.34;
+      const u = easeInOutCubic(seg(t, 0.44, 0.53));
+      breakLoadVisible = t >= 0.455;
+      breakLoadPinchBlend = 1;
+      breakLoadPos = {
+        x: showPos.x,
+        y: showPos.y + 0.0012 * (1 - u),
+        z: showPos.z - 0.0032 * (1 - u)
+      };
+      breakLoadRot = { x: showRot.x, y: showRot.y, z: showRot.z };
+      lhMode = "breakShellLoad";
+      lhBlend = Math.min(1, 0.62 + u * 0.38);
+      lfMode = "breakPinch"; lfBlend = Math.min(1, 0.65 + u * 0.35); lfCloseT = 0.60;
+    } else if (t < 0.74) {
       stage = "insertShell";
       barrelBreakNorm = 1;
-      const u = easeInOutCubic(seg(t, 0.50, 0.70));
-      magAttach = t < commitNorm ? "leftHand" : "weapon";
-      magVisible = true;
-      magPull = 1 - u;
-      magX = (md[0] * 0.5) * (1 - u); magY = (md[1] * 0.5) * (1 - u); magZ = (md[2] * 0.5) * (1 - u);
-      lhMode = "shellPort"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
-    } else if (t < 0.78) {
+      breakChamberRimVisible = true;
+      if (t < 0.66) {
+        breakSmokeProg = seg(t, 0.09, 0.66);
+        breakSmokeAlpha = Math.sin(seg(t, 0.09, 0.66) * Math.PI) * 0.34;
+      }
+      breakLoadVisible = true;
+      if (t < 0.64) {
+        const u = easeInOutCubic(seg(t, 0.56, 0.64));
+        breakLoadPinchBlend = 1 - u * 0.65;
+        breakLoadPos = {
+          x: showPos.x + (alignPos.x - showPos.x) * u,
+          y: showPos.y + (alignPos.y - showPos.y) * u,
+          z: showPos.z + (alignPos.z - showPos.z) * u
+        };
+        breakLoadRot = {
+          x: showRot.x + (alignRot.x - showRot.x) * u,
+          y: showRot.y + (alignRot.y - showRot.y) * u,
+          z: showRot.z + (alignRot.z - showRot.z) * u
+        };
+      } else {
+        const u = easeInOutCubic(seg(t, 0.64, 0.73));
+        breakLoadPinchBlend = Math.max(0, 0.35 * (1 - u));
+        breakLoadPos = {
+          x: alignPos.x + (seatPos.x - alignPos.x) * u,
+          y: alignPos.y + (seatPos.y - alignPos.y) * u,
+          z: alignPos.z + (seatPos.z - alignPos.z) * u
+        };
+        breakLoadRot = {
+          x: alignRot.x + (seatRot.x - alignRot.x) * u,
+          y: alignRot.y + (seatRot.y - alignRot.y) * u,
+          z: alignRot.z + (seatRot.z - alignRot.z) * u
+        };
+      }
+      lhMode = "breakShellLoad";
+      lhBlend = 1;
+      lfMode = "breakPinch"; lfBlend = 1; lfCloseT = 0.72;
+    } else if (t < 0.80) {
       stage = "holdSeat";
-      barrelBreakNorm = 1; magVisible = true; magAttach = "weapon";
-      lhMode = "chargeHandle"; lhBlend = 1; lfMode = "mag"; lfBlend = 1;
-    } else if (t < 0.87) {
-      stage = "charge";
-      const uShut = easeInQuad(seg(t, 0.78, 0.85));
+      barrelBreakNorm = 1;
+      breakChamberRimVisible = true;
+      breakLoadVisible = true;
+      breakLoadPinchBlend = 0;
+      breakLoadPos = seatPos;
+      breakLoadRot = seatRot;
+      lhMode = "breakPalmOpen";
+      lhBlend = 1;
+      lfMode = "breakOpen"; lfBlend = 1; lfCloseT = 0;
+    } else if (t < 0.90) {
+      stage = isInspect ? "snapClose" : "charge";
+      const uShut = easeInQuad(seg(t, 0.80, 0.87));
       barrelBreakNorm = 1 - uShut;
-      leverTurnNorm = Math.sin(seg(t, 0.82, 0.87) * Math.PI) * 0.45;
-      magVisible = barrelBreakNorm > 0.08;
-      lhMode = "chargeHandle"; lhBlend = 1;
-      lfMode = "open"; lfBlend = easeInOutCubic(seg(t, 0.81, 0.87)); lfCloseT = 0;
+      leverTurnNorm = Math.sin(seg(t, 0.84, 0.90) * Math.PI) * 0.55;
+      breakChamberRimVisible = barrelBreakNorm > 0.14;
+      breakLoadVisible = barrelBreakNorm > 0.18;
+      breakLoadPinchBlend = 0;
+      const curSeat = calcSeat(barrelBreakNorm);
+      breakLoadPos = curSeat.pos;
+      breakLoadRot = curSeat.rot;
+      lhMode = "breakPalmOpen";
+      lhBlend = 1 - easeInOutCubic(seg(t, 0.85, 0.90)) * 0.40;
+      lfMode = "breakOpen"; lfBlend = 1; lfCloseT = 0;
     } else {
-      stage = "recover";
-      barrelBreakNorm = 0; magVisible = false;
-      const uRet = easeInOutCubic(seg(t, 0.87, 0.96));
-      const uClose = seg(t, 0.92, 1.0);
-      lhMode = "chargeHandle"; lhBlend = 1 - uRet;
-      lfMode = "open"; lfBlend = 1 - easeInOutCubic(uClose); lfCloseT = uClose;
+      stage = isInspect ? "returnIdle" : "recover";
+      barrelBreakNorm = 0;
+      const uRet = easeInOutCubic(seg(t, 0.90, 0.98));
+      lhMode = "breakPalmOpen";
+      lhBlend = 1 - uRet;
+      lfMode = "breakOpen"; lfBlend = 1 - uRet; lfCloseT = uRet;
     }
 
     return {
       active: true,
+      isInspect: !!isInspect,
+      inspectVariant: isInspect ? "standing" : undefined,
       progress: t,
       profile: "shotgun",
-      isEmpty: empty,
+      catalogId: catalogId || "sg_sawed",
+      isEmpty: !!empty,
       stage,
       magCommitNorm: commitNorm,
       weaponPosOffset: { x: px, y: py, z: pz },
       weaponRotOffsetRad: { x: rx, y: ry, z: rz },
-      magAttach, magPull,
-      magOffsetM: { x: -magY * 16.5, y: magZ * 16.5, z: -magX * 16.5 },
+      magAttach: "hidden", magPull: 0,
+      magOffsetM: { x: 0, y: 0, z: 0 },
       magRotRad: { x: 0, y: 0, z: 0 },
-      magLocalOffset: { x: magX, y: magY, z: magZ },
+      magLocalOffset: { x: 0, y: 0, z: 0 },
       magLocalRotX: 0, magLocalRotY: 0, magLocalRotZ: 0,
-      magVisible,
+      magVisible: false,
       slideOffsetM: 0, chargePull: 0,
       boltLiftNorm: 0, cylSwingNorm: 0, cylSpinRad: 0,
       barrelBreakNorm, leverTurnNorm, pumpPullNorm: 0, hammerCockNorm: 0,
+      breakUseSplitShells: true,
+      breakEjectVisible,
+      breakEjectPos,
+      breakEjectRot,
+      breakLoadVisible,
+      breakLoadPos,
+      breakLoadRot,
+      breakLoadPinchBlend,
+      breakChamberRimVisible,
+      breakSmokeAlpha,
+      breakSmokeProg,
+      showPortShells: isInspect ? (t > 0.08 && t < 0.86) : false,
+      tossShellVisible: isInspect ? breakEjectVisible : false,
+      tossShellOffset: { x: 0, y: 0, z: 0 },
+      tossShellRot: { x: 0, y: 0, z: 0 },
       leftHandMode: lhMode, leftHandBlend: lhBlend,
       leftFingerMode: lfMode, leftFingerBlend: lfBlend, leftFingerCloseT: lfCloseT,
       rightHandMode: "rest", rightHandBlend: 0,
@@ -1550,11 +1711,15 @@
       rightFingerShift: Math.max(-0.5, Math.min(0.85,
         (stage === "holdSeat" ? 0.52 : 0) +
         (stage === "holdBreechOpen" ? -0.22 : 0) +
-        (stage === "charge" ? 0.36 : 0) +
+        (stage === "charge" || stage === "snapClose" ? 0.36 : 0) +
         Math.sin(t * Math.PI * 2) * 0.14
       )),
-      shellIndex: t > 0.65 ? 1 : 0, shellPhase: t
+      shellIndex: t > 0.68 ? 1 : 0, shellPhase: t
     };
+  }
+
+  function sampleReloadSawedOff(t, empty, commitNorm, ms) {
+    return sampleSawedOffChoreography(t, empty, commitNorm, false, "shotgun", "sg_sawed");
   }
 
   function sampleReload(weapon, progress, shellsToLoad = 1, profile, isEmpty = false, catalogId) {
@@ -1746,66 +1911,184 @@
     return out;
   }
 
-  // SMG (~3.6s): fast cant, drop/flip mag check, crisp reinsert, quick charging handle rack
+  // SMG (~5.2s): tilt -> remove mag -> pull charging handle/bolt back -> brass round flies spinning out of bolt -> catch round in left hand -> reinsert mag -> release/return bolt -> idle
   function sampleInspectSmg(prof, catalogId, t) {
     const ms = resolveSplitSpec(catalogId) || SPLIT_MODEL_SPECS.submachine_gun_2;
     const md = ms.magDropRaw;
     const spec = WEAPON_RELOAD_SPECS[prof] || WEAPON_RELOAD_SPECS.smg;
     const out = makeInspectResult(prof, catalogId, t, "tiltSide");
+    // In fppMotionGroup YXZ order: +ry swings muzzle LEFT (shows clean receiver/bolt/magwell), +rx lifts muzzle UP, +rz cants gun nicely (matching smg_animation_reference!)
     const keys = [
       [0.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0],
-      [0.140,  0.022,  0.012,  0.010,  18.0,  18.0,  32.0],
-      [0.360,  0.026,  0.010,  0.014,  20.0,  14.0,  30.0],
-      [0.540,  0.020,  0.008,  0.012,  14.0,  10.0,  22.0],
-      [0.700,  0.024, -0.020,  0.018,  -8.0, -16.0, -28.0],
-      [0.820,  0.024, -0.022,  0.018, -10.0, -18.0, -28.0],
-      [0.920,  0.008, -0.006,  0.006,   4.0,  -4.0,  -6.0],
+      [0.100,  0.042,  0.048,  0.016,  14.0,  22.0,  24.0],
+      [0.240,  0.048,  0.056,  0.018,  16.0,  24.0,  26.0],
+      [0.360,  0.046,  0.054,  0.018,  16.0,  22.0,  28.0],
+      [0.450,  0.050,  0.056,  0.020,  16.0,  22.0,  28.0],
+      [0.580,  0.058,  0.058,  0.020,  16.0,  24.0,  26.0],
+      [0.680,  0.052,  0.054,  0.018,  15.0,  24.0,  24.0],
+      [0.800,  0.046,  0.056,  0.018,  16.0,  24.0,  26.0],
+      [0.900,  0.042,  0.050,  0.016,  14.0,  20.0,  26.0],
+      [0.960,  0.014,  0.016,  0.006,   4.0,   6.0,   8.0],
       [1.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0]
     ];
     const p = sampleTrack(keys, t);
     out.weaponPosOffset = { x: p[0], y: p[1], z: Math.min(p[2], 0.032) };
     out.weaponRotOffsetRad = { x: p[3] * DEG_TO_RAD, y: p[4] * DEG_TO_RAD, z: p[5] * DEG_TO_RAD };
-    out.rightFingerShift = Math.sin(t * Math.PI * 2) * 0.45;
-    if (t < 0.16) {
+    out.rightFingerShift = Math.sin(t * Math.PI * 2.5) * 0.4;
+
+    out.ejectBulletVisible = false;
+    out.ejectBulletRaw = { x: 0, y: 0, z: 0 };
+    out.ejectBulletRot = { x: 0, y: 0, z: 0 };
+
+    const showMagRaw = { x: md[0] - 0.0012, y: md[1] + 0.0072, z: md[2] + 0.0015 };
+    const stowRaw = { x: md[0] - 0.0020, y: md[1] + 0.0090, z: md[2] - 0.0150 };
+    const startRound = { x: -0.0008, y: 0.0018, z: 0.0008 };
+    const catchRound = { x: -0.0004, y: 0.0108, z: 0.0032 };
+    const stowRound = { x: -0.0012, y: 0.0125, z: -0.0115 };
+
+    if (t < 0.12) {
+      // 0.00s - 0.62s: Tilt SMG cleanly to show magwell & left charging handle (no zoom)
       out.stage = "tiltSide";
-      out.leftHandMode = "magwell"; out.leftHandBlend = easeInOutCubic(seg(t, 0.04, 0.16));
-      out.leftFingerMode = "open"; out.leftFingerBlend = easeInOutCubic(seg(t, 0.02, 0.14)); out.leftFingerCloseT = 0;
-    } else if (t < 0.34) {
+      out.leftHandMode = "magwell"; out.leftHandBlend = easeInOutCubic(seg(t, 0.02, 0.12));
+      out.leftFingerMode = "open"; out.leftFingerBlend = easeInOutCubic(seg(t, 0.02, 0.10)); out.leftFingerCloseT = 0;
+    } else if (t < 0.28) {
+      // 0.62s - 1.46s: Remove magazine cleanly out & show in left hand, then tuck below-left
       out.stage = "magOut";
-      const u = easeInOutCubic(seg(t, 0.16, 0.32));
-      out.magAttach = "leftHand"; out.magPull = u;
-      out.magLocalOffset = { x: md[0] * u, y: md[1] * u, z: md[2] * u };
-      out.magLocalRotY = -0.25 * u;
-      out.leftHandMode = "magwell"; out.leftHandBlend = 1;
-      out.leftFingerMode = "mag"; out.leftFingerBlend = 1; out.leftFingerCloseT = seg(t, 0.16, 0.22);
+      const pullU = easeInOutCubic(seg(t, 0.12, 0.21));
+      const stowU = easeInOutCubic(seg(t, 0.22, 0.28));
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.magVisible = t < 0.275;
+      out.magLocalOffset = {
+        x: showMagRaw.x * pullU + (stowRaw.x - showMagRaw.x) * stowU,
+        y: showMagRaw.y * pullU + (stowRaw.y - showMagRaw.y) * stowU,
+        z: showMagRaw.z * pullU + (stowRaw.z - showMagRaw.z) * stowU
+      };
+      out.magLocalRotY = -0.25 * pullU - 0.30 * stowU;
+      out.leftHandMode = "magwell";
+      out.leftHandBlend = 1 - stowU * 0.35;
+      out.leftFingerMode = "mag";
+      out.leftFingerBlend = 1 - stowU * 0.35;
+      out.leftFingerCloseT = seg(t, 0.12, 0.17);
     } else if (t < 0.44) {
-      out.stage = "magCheck";
-      const u = seg(t, 0.34, 0.44);
-      const bob = Math.sin(u * Math.PI);
-      out.magAttach = "leftHand"; out.magPull = 1;
-      out.magLocalOffset = { x: md[0], y: md[1] + 0.002 * bob, z: md[2] + 0.003 * bob };
-      out.magLocalRotX = 0.65 * bob; out.magLocalRotY = -0.25 + 0.85 * bob;
-      out.leftHandMode = "magwell"; out.leftHandBlend = 1;
-      out.leftFingerMode = "mag"; out.leftFingerBlend = 1;
-    } else if (t < 0.58) {
-      out.stage = "magInsert";
-      const u = easeInOutCubic(seg(t, 0.44, 0.56));
-      out.magAttach = u < 0.95 ? "leftHand" : "weapon";
-      out.magPull = 1 - u;
-      out.magLocalOffset = { x: md[0] * (1 - u), y: md[1] * (1 - u), z: md[2] * (1 - u) };
-      out.magLocalRotY = -0.25 * (1 - u);
-      out.leftHandMode = "magwell"; out.leftHandBlend = 1;
-      out.leftFingerMode = "mag"; out.leftFingerBlend = 1;
-    } else if (t < 0.88) {
-      out.stage = t < 0.72 ? "chargePull" : "chargeRelease";
-      const pull = easeInOutCubic(seg(t, 0.66, 0.74)) * (1 - easeInQuad(seg(t, 0.78, 0.85)));
-      out.chargePull = 0.92 * pull;
+      // 1.46s - 2.29s: Reach up to charging handle & pull bolt fully back (locks open)
+      out.stage = "chargePull";
+      const reachU = easeInOutCubic(seg(t, 0.28, 0.34));
+      const pullU = easeInOutCubic(seg(t, 0.34, 0.43));
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.magVisible = false;
+      out.magLocalOffset = stowRaw;
+      out.chargePull = pullU;
       out.slideOffsetM = out.chargePull * spec.chargeTravelM;
-      out.leftHandMode = "chargeHandle"; out.leftHandBlend = easeInOutCubic(seg(t, 0.58, 0.66)) * (1 - easeInOutCubic(seg(t, 0.82, 0.88)));
-      out.leftFingerMode = "bolt"; out.leftFingerBlend = out.leftHandBlend; out.leftFingerCloseT = seg(t, 0.62, 0.70);
+      out.leftHandMode = "chargeHandle";
+      out.leftHandBlend = reachU;
+      out.leftFingerMode = "bolt";
+      out.leftFingerBlend = reachU;
+      out.leftFingerCloseT = seg(t, 0.30, 0.35);
+    } else if (t < 0.58) {
+      // 2.29s - 3.02s: Brass bullet pops spinning HIGH out of open bolt/chamber; left hand opens to catch it!
+      out.stage = "ejectBullet";
+      const u = clamp01(seg(t, 0.44, 0.58));
+      const eu = easeInOutCubic(u);
+      const arc = Math.sin(u * Math.PI);
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.magVisible = false;
+      out.magLocalOffset = stowRaw;
+      out.chargePull = 1.0;
+      out.slideOffsetM = spec.chargeTravelM;
+      out.ejectBulletVisible = true;
+      out.ejectBulletRaw = {
+        x: startRound.x + (catchRound.x - startRound.x) * eu,
+        y: startRound.y + (catchRound.y - startRound.y) * eu + 0.0022 * arc,
+        z: startRound.z + (catchRound.z - startRound.z) * eu + 0.0068 * arc
+      };
+      out.ejectBulletRot = {
+        x: u * Math.PI * 3.0,
+        y: u * Math.PI * 2.0,
+        z: -0.35 + u * Math.PI * 1.5
+      };
+      out.leftHandMode = "bulletCatch";
+      out.leftHandBlend = easeInOutCubic(seg(t, 0.46, 0.56));
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = 1;
+      out.leftFingerCloseT = 0;
+    } else if (t < 0.70) {
+      // 3.02s - 3.64s: Catch & hold gleaming brass bullet clearly in left palm, then tuck away
+      out.stage = "catchBullet";
+      const showU = seg(t, 0.58, 0.65);
+      const tuckU = easeInOutCubic(seg(t, 0.65, 0.70));
+      const bob = Math.sin(showU * Math.PI) * 0.0008;
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.magVisible = false;
+      out.magLocalOffset = stowRaw;
+      out.chargePull = 1.0;
+      out.slideOffsetM = spec.chargeTravelM;
+      out.ejectBulletVisible = t < 0.695;
+      out.ejectBulletRaw = {
+        x: catchRound.x + (stowRound.x - catchRound.x) * tuckU,
+        y: catchRound.y + (stowRound.y - catchRound.y) * tuckU,
+        z: catchRound.z + (stowRound.z - catchRound.z) * tuckU + bob
+      };
+      out.ejectBulletRot = { x: 0.35, y: 0.20 + 0.30 * Math.sin(showU * Math.PI), z: -0.25 };
+      out.leftHandMode = "bulletCatch";
+      out.leftHandBlend = 1 - tuckU * 0.4;
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = 1 - tuckU * 0.4;
+      out.leftFingerCloseT = seg(t, 0.65, 0.70) * 0.25;
+    } else if (t < 0.84) {
+      // 3.64s - 4.37s: Bring magazine back up from below and reinsert into magwell (bolt still locked back!)
+      out.stage = "magInsert";
+      const riseU = easeInOutCubic(seg(t, 0.70, 0.81));
+      out.magAttach = riseU < 0.96 ? "leftHand" : "weapon";
+      out.magPull = 1 - riseU;
+      out.magVisible = true;
+      out.magLocalOffset = {
+        x: stowRaw.x * (1 - riseU),
+        y: stowRaw.y * (1 - riseU),
+        z: stowRaw.z * (1 - riseU)
+      };
+      out.magLocalRotY = -0.30 * (1 - riseU);
+      out.chargePull = 1.0;
+      out.slideOffsetM = spec.chargeTravelM;
+      if (t >= 0.80 && t <= 0.84) {
+        const bump = Math.sin(seg(t, 0.80, 0.84) * Math.PI) * 0.014;
+        out.weaponPosOffset.y += bump;
+        out.weaponRotOffsetRad.x += bump * 1.1;
+      }
+      out.leftHandMode = "magwell";
+      out.leftHandBlend = 1;
+      out.leftFingerMode = "mag";
+      out.leftFingerBlend = 1;
+      out.leftFingerCloseT = 1;
+    } else if (t < 0.94) {
+      // 4.37s - 4.89s: Reach up & return/slap charging handle forward to lock bolt closed!
+      out.stage = "chargeRelease";
+      const reachU = easeInOutCubic(seg(t, 0.84, 0.88));
+      const snapU = easeInQuad(seg(t, 0.88, 0.92));
+      out.chargePull = 1.0 - snapU;
+      out.slideOffsetM = out.chargePull * spec.chargeTravelM;
+      if (t >= 0.89 && t <= 0.93) {
+        const slap = Math.sin(seg(t, 0.89, 0.93) * Math.PI) * 0.012;
+        out.weaponPosOffset.y -= slap * 0.7;
+        out.weaponRotOffsetRad.z += slap * 2.2;
+      }
+      out.leftHandMode = "chargeHandle";
+      out.leftHandBlend = reachU;
+      out.leftFingerMode = "bolt";
+      out.leftFingerBlend = reachU;
+      out.leftFingerCloseT = seg(t, 0.84, 0.88);
     } else {
+      // 4.89s - 5.20s: Return smoothly to idle grip
       out.stage = "returnIdle";
-      out.leftHandMode = "chargeHandle"; out.leftHandBlend = 0;
+      const retU = easeInOutCubic(seg(t, 0.94, 0.99));
+      out.leftHandMode = "chargeHandle";
+      out.leftHandBlend = 1 - retU;
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = 1 - retU;
+      out.leftFingerCloseT = retU;
     }
     out.magOffsetM = { x: -out.magLocalOffset.y * 16.5, y: out.magLocalOffset.z * 16.5, z: -out.magLocalOffset.x * 16.5 };
     out.magRotRad = { x: out.magLocalRotX, y: out.magLocalRotY, z: out.magLocalRotZ };
@@ -2132,22 +2415,27 @@
     return out;
   }
 
-  // Sniper (~7.0s): tilt side -> mag out -> flip in palm -> toss high -> balance on muzzle tip ~1.5s -> flick/catch & show bullets -> reinsert -> return
+  // Sniper (~7.0s): bold side tilt -> remove mag -> flip in open palm -> toss high -> balance upright on muzzle tip (~1.54s) -> flick & catch showing brass bullets -> reinsert -> return
   function sampleInspectSniper(prof, catalogId, t) {
     const ms = resolveSplitSpec(catalogId) || SPLIT_MODEL_SPECS.sniper_rifle_4;
     const md = ms.magDropRaw;
-    const muz = ms.muzzleFromMagRaw || [0.044, 0.0, 0.0059];
+    const muz = ms.muzzleFromMagRaw || [0.04378, 0.0, 0.00596];
     const out = makeInspectResult(prof, catalogId, t, "tiltSide");
+    // Weapon-space keyframe track [t, px, py, pz, rxDeg, ryDeg, rzDeg]
+    // In fppMotionGroup YXZ order: +ry swings muzzle LEFT (shows right/bolt side), +rx lifts muzzle UP, +rz cants rifle nicely.
     const keys = [
       [0.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0],
-      [0.095,  0.020,  0.010,  0.012,  14.0,  16.0,  24.0],
-      [0.240,  0.022,  0.008,  0.014,  12.0,  14.0,  22.0],
-      [0.360,  0.014, -0.002,  0.016,   8.0,  10.0,  12.0],
-      [0.440,  0.006,  0.002,  0.020,   6.0,  12.0,  14.0],
-      [0.660,  0.006,  0.002,  0.020,   6.5,  12.0,  14.0],
-      [0.750,  0.016,  0.004,  0.014,  10.0,  12.0,  18.0],
-      [0.840,  0.018,  0.006,  0.012,  12.0,  12.0,  18.0],
-      [0.930,  0.010,  0.002,  0.006,   6.0,   4.0,   8.0],
+      [0.040,  0.012, -0.018,  0.006,  -4.0,   6.0,   8.0],
+      [0.105,  0.056,  0.088,  0.024,  22.0,  34.0,  30.0],
+      [0.215,  0.062,  0.094,  0.026,  24.0,  36.0,  32.0],
+      [0.315,  0.042,  0.072,  0.028,  18.0,  26.0,  22.0],
+      [0.420,  0.032,  0.088,  0.032,  16.0,  16.0,  14.0],
+      [0.460,  0.034,  0.094,  0.032,  18.0,  12.0,  14.0],
+      [0.660,  0.036,  0.096,  0.032,  18.5,  12.5,  14.5],
+      [0.720,  0.040,  0.082,  0.028,  17.0,  20.0,  20.0],
+      [0.790,  0.048,  0.084,  0.028,  19.0,  28.0,  26.0],
+      [0.860,  0.056,  0.090,  0.026,  21.0,  32.0,  28.0],
+      [0.935,  0.026,  0.040,  0.012,   9.0,  12.0,  12.0],
       [1.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0]
     ];
     const p = sampleTrack(keys, t);
@@ -2155,99 +2443,182 @@
     out.weaponRotOffsetRad = { x: p[3] * DEG_TO_RAD, y: p[4] * DEG_TO_RAD, z: p[5] * DEG_TO_RAD };
     out.rightFingerShift = Math.sin(t * Math.PI * 3) * 0.35;
 
+    // Raw GLB space: +X = forward barrel, +Y = left, +Z = up
+    // Mag palm showcase pose (right-side-up / angled cleanly toward camera in front-left of scope)
+    const pr = ms.magPalmRaw;
+    const br = ms.magBulletShowRaw;
+    const palmPose = pr ? { x: pr[0], y: pr[1], z: pr[2] } : { x: -0.0018, y: 0.0052, z: -0.0058 };
+    const bulletShowPose = br ? { x: br[0], y: br[1], z: br[2] } : { x: -0.0022, y: 0.0068, z: -0.0010 };
+    out.magScaleMult = 1.0;
+
     if (t < 0.11) {
+      // 0.00s - 0.77s: Boldly tilt rifle upward & across center to show side profile, scope & bolt
       out.stage = "tiltSide";
-      out.leftHandMode = "magwell"; out.leftHandBlend = easeInOutCubic(seg(t, 0.03, 0.11));
-      out.leftFingerMode = "open"; out.leftFingerBlend = easeInOutCubic(seg(t, 0.02, 0.10)); out.leftFingerCloseT = 0;
+      out.leftHandMode = "magwell";
+      out.leftHandBlend = easeInOutCubic(seg(t, 0.03, 0.11));
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = easeInOutCubic(seg(t, 0.02, 0.10));
+      out.leftFingerCloseT = 0;
     } else if (t < 0.22) {
+      // 0.77s - 1.54s: Left hand grips and pulls magazine cleanly downward out of receiver
       out.stage = "magOut";
       const u = easeInOutCubic(seg(t, 0.11, 0.22));
-      out.magAttach = "leftHand"; out.magPull = u;
+      out.magAttach = "leftHand";
+      out.magPull = u;
       out.magLocalOffset = { x: md[0] * u, y: md[1] * u, z: md[2] * u };
-      out.showBullets = u > 0.35;
-      out.leftHandMode = "magwell"; out.leftHandBlend = 1;
-      out.leftFingerMode = "mag"; out.leftFingerBlend = 1; out.leftFingerCloseT = seg(t, 0.11, 0.16);
+      out.magLocalRotX = 0.08 * u;
+      out.magLocalRotY = -0.14 * u;
+      out.showBullets = u > 0.25;
+      out.leftHandMode = "magPalm";
+      out.leftHandBlend = 1;
+      out.leftFingerMode = "mag";
+      out.leftFingerBlend = 1;
+      out.leftFingerCloseT = seg(t, 0.11, 0.16);
     } else if (t < 0.31) {
+      // 1.54s - 2.17s: Lift magazine into open palm & spin/flip it right above palm (showing brass rounds)
       out.stage = "flipInPalm";
       const u = seg(t, 0.22, 0.31);
-      const lift = Math.sin(u * Math.PI);
-      out.magAttach = "leftHand"; out.magPull = 1; out.showBullets = true;
-      out.magLocalOffset = { x: md[0] + 0.002 * u, y: md[1] + 0.004 * lift, z: md[2] + 0.006 * lift };
+      const easeU = easeInOutCubic(seg(u, 0.0, 0.35));
+      const hoverLift = Math.sin(u * Math.PI) * 0.0052;
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.showBullets = true;
+      out.magScaleMult = 1.25;
+      out.magLocalOffset = {
+        x: md[0] + (palmPose.x - md[0]) * easeU,
+        y: md[1] + (palmPose.y - md[1]) * easeU,
+        z: md[2] + (palmPose.z - md[2]) * easeU + hoverLift
+      };
       out.magLocalRotX = u * Math.PI * 2;
-      out.magLocalRotY = u * Math.PI;
-      out.leftHandMode = "palmShow"; out.leftHandBlend = 1;
-      out.leftFingerMode = "open"; out.leftFingerBlend = 1; out.leftFingerCloseT = 0;
+      out.magLocalRotY = -0.14 + u * Math.PI * 1.0 + Math.sin(u * Math.PI) * 0.35;
+      out.magLocalRotZ = -0.22 * easeU;
+      out.leftHandMode = "magPalm";
+      out.leftHandBlend = 1;
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = 1;
+      out.leftFingerCloseT = 0;
     } else if (t < 0.44) {
+      // 2.17s - 3.08s: Toss magazine high into air with splayed open palm, arc down onto barrel tip
       out.stage = "tossToMuzzle";
       const u = clamp01(seg(t, 0.31, 0.44));
+      const easePos = easeInOutCubic(u);
       const arc = Math.sin(u * Math.PI);
-      out.magAttach = "leftHand"; out.magPull = 1; out.showBullets = true;
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.showBullets = true;
+      out.magScaleMult = 1.25 + 0.40 * easePos;
       out.magLocalOffset = {
-        x: md[0] + (muz[0] - md[0]) * u,
-        y: md[1] + (muz[1] - md[1]) * u,
-        z: md[2] + (muz[2] - md[2]) * u + 0.018 * arc
+        x: palmPose.x + (muz[0] - palmPose.x) * easePos,
+        y: palmPose.y + (muz[1] - palmPose.y) * easePos,
+        z: palmPose.z + (muz[2] - palmPose.z) * easePos + 0.022 * arc
       };
-      out.magLocalRotY = Math.PI + (u * Math.PI * 2);
-      out.magLocalRotZ = (1 - u) * 0.45;
-      out.leftHandMode = "palmShow"; out.leftHandBlend = 1 - easeInOutCubic(seg(t, 0.36, 0.44));
-      out.leftFingerMode = "open"; out.leftFingerBlend = out.leftHandBlend; out.leftFingerCloseT = 0;
+      out.magLocalRotX = Math.PI * 2 * (1 - u);
+      out.magLocalRotY = Math.PI * (1 - u) + Math.sin(u * Math.PI * 2) * 0.45;
+      out.magLocalRotZ = -0.22 * (1 - u);
+      out.leftHandMode = "palmShow";
+      out.leftHandBlend = 1 - easeInOutCubic(seg(t, 0.37, 0.44));
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = out.leftHandBlend;
+      out.leftFingerCloseT = 0;
     } else if (t < 0.66) {
-      // Hold balanced on exact GLB muzzle tip for ~1.54s (0.22 * 7.0s)
+      // 3.08s - 4.62s (~1.54s): Hold magazine balanced upright right on exact GLB barrel muzzle tip!
       out.stage = "balanceMuzzle";
       const u = seg(t, 0.44, 0.66);
-      const sway = Math.sin(u * Math.PI * 3) * 0.065;
-      out.magAttach = "leftHand"; out.magPull = 1; out.showBullets = true;
-      out.magLocalOffset = { x: muz[0], y: muz[1], z: muz[2] + Math.abs(Math.sin(u * Math.PI * 2)) * 0.0005 };
-      out.magLocalRotX = sway * 0.8;
-      out.magLocalRotY = sway;
-      out.magLocalRotZ = sway * 0.5;
-    } else if (t < 0.81) {
-      out.stage = t < 0.74 ? "flickCatch" : "showBullets";
+      const sway = Math.sin(u * Math.PI * 3.0) * 0.075;
+      const microBob = Math.abs(Math.sin(u * Math.PI * 2.0)) * 0.0005;
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.showBullets = true;
+      out.magScaleMult = 1.65;
+      out.magLocalOffset = {
+        x: muz[0],
+        y: muz[1],
+        z: muz[2] + microBob
+      };
+      out.magLocalRotX = sway * 0.85;
+      out.magLocalRotY = sway * 0.7;
+      out.magLocalRotZ = sway * 0.55;
+      out.leftHandMode = "rest";
+      out.leftHandBlend = 0;
+    } else if (t < 0.74) {
+      // 4.62s - 5.18s: Flick magazine upward off muzzle, tumbling spinning back toward camera/hand
+      out.stage = "flickCatch";
       const uBack = easeInOutCubic(seg(t, 0.66, 0.74));
       const arc = Math.sin(uBack * Math.PI);
-      const uShow = seg(t, 0.74, 0.81);
-      out.magAttach = "leftHand"; out.magPull = 1; out.showBullets = true;
-      // Show bullets upright & slightly rotated toward the camera
-      const showOff = { x: -0.001, y: 0.0042, z: -0.0012 };
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.showBullets = true;
+      out.magScaleMult = 1.65 - 0.33 * uBack;
       out.magLocalOffset = {
-        x: muz[0] + (showOff.x - muz[0]) * uBack,
-        y: muz[1] + (showOff.y - muz[1]) * uBack,
-        z: muz[2] + (showOff.z - muz[2]) * uBack + 0.015 * arc
+        x: muz[0] + (bulletShowPose.x - muz[0]) * uBack,
+        y: muz[1] + (bulletShowPose.y - muz[1]) * uBack,
+        z: muz[2] + (bulletShowPose.z - muz[2]) * uBack + 0.017 * arc
       };
-      if (t < 0.74) {
-        out.magLocalRotX = uBack * Math.PI * 2;
-        out.magLocalRotY = uBack * Math.PI * 1.5;
-      } else {
-        out.magLocalRotX = 0.25 * Math.sin(uShow * Math.PI);
-        out.magLocalRotY = -0.35 + 0.2 * Math.sin(uShow * Math.PI);
-        out.magLocalRotZ = -0.30;
-      }
-      out.leftHandMode = "palmShow"; out.leftHandBlend = easeInOutCubic(seg(t, 0.69, 0.75));
-      out.leftFingerMode = "mag"; out.leftFingerBlend = out.leftHandBlend; out.leftFingerCloseT = 0.8;
+      out.magLocalRotX = uBack * Math.PI * 2.0;
+      out.magLocalRotY = uBack * Math.PI * 1.0;
+      out.magLocalRotZ = -0.35 * uBack;
+      out.leftHandMode = "magPalm";
+      out.leftHandBlend = easeInOutCubic(seg(t, 0.68, 0.74));
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = out.leftHandBlend;
+      out.leftFingerCloseT = 0;
+    } else if (t < 0.82) {
+      // 5.18s - 5.74s: Catch & angle top feed lips directly toward camera to show gleaming brass bullets
+      out.stage = "showBullets";
+      const uShow = seg(t, 0.74, 0.82);
+      const present = Math.sin(uShow * Math.PI);
+      out.magAttach = "leftHand";
+      out.magPull = 1;
+      out.showBullets = true;
+      out.magScaleMult = 1.32;
+      out.magLocalOffset = {
+        x: bulletShowPose.x,
+        y: bulletShowPose.y + 0.0008 * present,
+        z: bulletShowPose.z + 0.0010 * present
+      };
+      // Tilt top (+Z) of mag straight toward camera (+Y raw = -X screen/left, roll toward shooter)
+      out.magLocalRotX = 0.62 + 0.14 * present;
+      out.magLocalRotY = -0.45 + 0.16 * present;
+      out.magLocalRotZ = -0.58;
+      out.leftHandMode = "magPalm";
+      out.leftHandBlend = 1;
+      out.leftFingerMode = "mag";
+      out.leftFingerBlend = 1;
+      out.leftFingerCloseT = 0.82;
     } else if (t < 0.92) {
+      // 5.74s - 6.44s: Smoothly bring magazine under rifle and reinsert with seat bump
       out.stage = "magInsert";
-      const u = easeInOutCubic(seg(t, 0.81, 0.90));
+      const u = easeInOutCubic(seg(t, 0.82, 0.90));
       out.magAttach = u < 0.95 ? "leftHand" : "weapon";
       out.magPull = 1 - u;
-      out.showBullets = u < 0.7;
+      out.showBullets = u < 0.65;
+      out.magScaleMult = 1.32 - 0.32 * u;
       out.magLocalOffset = {
-        x: -0.001 * (1 - u),
-        y: 0.0042 * (1 - u),
-        z: -0.0012 * (1 - u) - 0.004 * Math.sin(u * Math.PI)
+        x: bulletShowPose.x * (1 - u),
+        y: bulletShowPose.y * (1 - u),
+        z: bulletShowPose.z * (1 - u) - 0.0045 * Math.sin(u * Math.PI)
       };
-      out.magLocalRotY = -0.35 * (1 - u);
-      out.magLocalRotZ = -0.30 * (1 - u);
+      out.magLocalRotX = 0.62 * (1 - u);
+      out.magLocalRotY = -0.45 * (1 - u);
+      out.magLocalRotZ = -0.58 * (1 - u);
       if (t >= 0.88 && t <= 0.93) {
-        const bump = Math.sin(seg(t, 0.88, 0.93) * Math.PI) * 0.014;
+        const bump = Math.sin(seg(t, 0.88, 0.93) * Math.PI) * 0.016;
         out.weaponPosOffset.y += bump;
+        out.weaponRotOffsetRad.x += bump * 1.1;
       }
-      out.leftHandMode = "magwell"; out.leftHandBlend = 1;
-      out.leftFingerMode = "mag"; out.leftFingerBlend = 1; out.leftFingerCloseT = 1;
+      out.leftHandMode = "magwell";
+      out.leftHandBlend = 1;
+      out.leftFingerMode = "mag";
+      out.leftFingerBlend = 1;
+      out.leftFingerCloseT = 1;
     } else {
       out.stage = "returnIdle";
       const uRet = easeInOutCubic(seg(t, 0.92, 0.99));
-      out.leftHandMode = "magwell"; out.leftHandBlend = 1 - uRet;
-      out.leftFingerMode = "open"; out.leftFingerBlend = 1 - uRet; out.leftFingerCloseT = uRet;
+      out.leftHandMode = "magwell";
+      out.leftHandBlend = 1 - uRet;
+      out.leftFingerMode = "open";
+      out.leftFingerBlend = 1 - uRet;
+      out.leftFingerCloseT = uRet;
     }
     out.magOffsetM = { x: -out.magLocalOffset.y * 16.5, y: out.magLocalOffset.z * 16.5, z: -out.magLocalOffset.x * 16.5 };
     out.magRotRad = { x: out.magLocalRotX, y: out.magLocalRotY, z: out.magLocalRotZ };
@@ -2319,52 +2690,9 @@
     return out;
   }
 
-  // Sawed-off Break-Action (~4.6s): break barrels open -> admire shells -> quick toss/catch -> snap shut
+  // Sawed-off Break-Action inspect uses the exact same video-matched sequence
   function sampleInspectSawedOff(prof, catalogId, t) {
-    const out = makeInspectResult(prof, catalogId, t, "breakOpen");
-    const keys = [
-      [0.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0],
-      [0.180,  0.022,  0.016,  0.016,  14.0,  16.0,  22.0],
-      [0.520,  0.026,  0.018,  0.018,  18.0,  20.0,  28.0],
-      [0.740,  0.018,  0.010,  0.014,  10.0,  12.0,  16.0],
-      [0.860,  0.012,  0.018,  0.008,  16.0,   6.0,  10.0],
-      [1.000,  0.000,  0.000,  0.000,   0.0,   0.0,   0.0]
-    ];
-    const p = sampleTrack(keys, t);
-    out.weaponPosOffset = { x: p[0], y: p[1], z: Math.min(p[2], 0.032) };
-    out.weaponRotOffsetRad = { x: p[3] * DEG_TO_RAD, y: p[4] * DEG_TO_RAD, z: p[5] * DEG_TO_RAD };
-    out.showPortShells = t > 0.14 && t < 0.84;
-
-    if (t < 0.22) {
-      out.stage = "breakOpen";
-      out.leverTurnNorm = Math.sin(seg(t, 0.04, 0.14) * Math.PI) * 0.85;
-      out.barrelBreakNorm = easeInOutCubic(seg(t, 0.08, 0.22)) * 0.92;
-      out.leftHandMode = "chargeHandle"; out.leftHandBlend = easeInOutCubic(seg(t, 0.04, 0.18));
-    } else if (t < 0.62) {
-      out.stage = "shellTossCheck";
-      out.barrelBreakNorm = 0.92;
-      const u = seg(t, 0.28, 0.60);
-      out.tossShellVisible = t >= 0.26 && t <= 0.66;
-      const arc = Math.sin(u * Math.PI);
-      out.tossShellOffset = { x: 0.08 + 0.18 * u, y: 0.34 + 0.72 * arc, z: 0.10 };
-      out.tossShellRot = { x: u * Math.PI * 5, y: u * Math.PI * 3, z: u * Math.PI * 2 };
-      out.leftHandMode = "palmShow"; out.leftHandBlend = easeInOutCubic(seg(t, 0.22, 0.34)) * (1 - easeInOutCubic(seg(t, 0.54, 0.62)));
-      out.leftFingerMode = "open"; out.leftFingerBlend = out.leftHandBlend; out.leftFingerCloseT = 0;
-    } else if (t < 0.76) {
-      out.stage = "shellInsert";
-      out.barrelBreakNorm = 0.92;
-      const u = easeInOutCubic(seg(t, 0.62, 0.74));
-      out.tossShellVisible = u < 0.8;
-      out.tossShellOffset = { x: 0.26 * (1 - u), y: 0.34 * (1 - u) + 0.02 * u, z: 0.10 * (1 - u) };
-      out.leftHandMode = "shellPort"; out.leftHandBlend = easeInOutCubic(seg(t, 0.62, 0.68));
-    } else if (t < 0.88) {
-      out.stage = "snapClose";
-      out.barrelBreakNorm = 0.92 * (1 - easeInQuad(seg(t, 0.76, 0.84)));
-      out.weaponPosOffset.y += Math.sin(seg(t, 0.81, 0.86) * Math.PI) * 0.014;
-    } else {
-      out.stage = "returnIdle";
-    }
-    return out;
+    return sampleSawedOffChoreography(t, true, 0.68, true, prof, catalogId);
   }
 
   function sampleInspect(profile, catalogId, progress, variant) {
@@ -2438,10 +2766,11 @@
       return cues;
     }
     if (prof === "smg") {
-      if (crossed(0.18)) cues.push("mag_out");
-      if (crossed(0.55)) cues.push("mag_in");
-      if (crossed(0.68)) cues.push("charge_pull");
-      if (crossed(0.80)) cues.push("charge_release");
+      if (crossed(0.16)) cues.push("mag_out");
+      if (crossed(0.36)) cues.push("charge_pull");
+      if (crossed(0.58)) cues.push("catch");
+      if (crossed(0.80)) cues.push("mag_in");
+      if (crossed(0.89)) cues.push("charge_release");
       return cues;
     }
     // AR / bullpup / lmg: mag out -> toss (silent) -> palm flex (silent) -> mag in
@@ -2561,15 +2890,22 @@
       else if (u < 0.82) { lfMode = "bolt"; lfBlend = 1; lfCloseT = seg(u, 0.54, 0.64); }
       else { const c = seg(u, 0.82, 1.0); lfMode = "open"; lfBlend = 1 - easeInOutCubic(c); lfCloseT = c; }
     } else if (isSniper) {
-      // Right hand works bolt: lift -> pull back -> push forward -> lock down
-      const inEnv = easeInOutCubic(seg(u, 0.14, 0.32));
+      // Boldly present rifle slightly left/high while rising so right hand lifts, pulls back, pushes forward & locks bolt cleanly in frame
+      const inEnv = easeInOutCubic(seg(u, 0.12, 0.28));
       const outEnv = easeInOutCubic(seg(u, 0.78, 0.98));
       rhMode = "boltHandle"; rhBlend = inEnv * (1 - outEnv);
-      boltLiftNorm = easeInOutCubic(seg(u, 0.24, 0.36)) * (1 - easeInOutCubic(seg(u, 0.68, 0.80)));
+      boltLiftNorm = easeInOutCubic(seg(u, 0.20, 0.34)) * (1 - easeInOutCubic(seg(u, 0.68, 0.82)));
       chargePull = easeInOutCubic(seg(u, 0.34, 0.50)) * (1 - easeInQuad(seg(u, 0.56, 0.70)));
       const cant = Math.sin(u * Math.PI);
-      px = 0.014 * cant; py = 0.006 * chargePull; rx = 0.06 * cant; ry = -0.10 * cant; rz = 0.18 * cant;
-      stage = u < 0.30 ? "drawRise" : (u < 0.74 ? "drawWorkBolt" : "drawSettle");
+      const lift = Math.sin(Math.pow(u, 0.82) * Math.PI);
+      const isBullpupSniper = catalogId === "sn_5";
+      px = (isBullpupSniper ? 0.018 : 0.036) * cant;
+      py = (isBullpupSniper ? 0.048 : 0.088) * lift + (isBullpupSniper ? 0.006 : 0.012) * chargePull;
+      pz = (isBullpupSniper ? -0.014 : 0.018) * cant;
+      rx = (isBullpupSniper ? 0.12 : 0.18) * cant + 0.04 * chargePull;
+      ry = (isBullpupSniper ? 0.22 : 0.24) * cant;
+      rz = (isBullpupSniper ? 0.20 : 0.28) * cant;
+      stage = u < 0.28 ? "drawRise" : (u < 0.74 ? "drawWorkBolt" : "drawSettle");
     } else if (isShotgunPump) {
       // Rise from bottom, left hand racks forend back and snaps forward
       const inEnv = easeInOutCubic(seg(u, 0.10, 0.34));
@@ -2673,9 +3009,9 @@
     const prof = resolveReloadProfile(void 0, profile, profile);
     const crossed = (threshold) => p0 < threshold && p1 >= threshold;
     if (prof === "shotgun_break") {
-      if (crossed(0.06)) cues.push("pump_open");
-      if (crossed(0.55) || nextShellsInserted > prevShellsInserted) cues.push("shell_insert");
-      if (crossed(0.83)) cues.push("pump_close");
+      if (crossed(0.05)) cues.push("pump_open");
+      if (crossed(0.68) || nextShellsInserted > prevShellsInserted) cues.push("shell_insert");
+      if (crossed(0.84)) cues.push("pump_close");
       return cues;
     }
     if (prof === "shotgun") {
@@ -3147,7 +3483,7 @@
     const isShotgun = entry.reloadProfile === "shotgun" || entry.class === "shotgun";
     const chgMesh = isPistolSlide ? new T.Mesh(new T.BoxGeometry(0.95, 0.14, 0.18), steelMat) : new T.Mesh(new T.BoxGeometry(0.18, 0.11, 0.22), steelMat);
     chgMesh.castShadow = false; chgMesh.receiveShadow = false; chgMesh.frustumCulled = false;
-    if (isShotgun) chgMesh.visible = false;
+    chgMesh.visible = false;
     const chgHandGrip = new T.Object3D();
     chgHandGrip.position.set(isPistolSlide ? -0.1 : -0.05, isPistolSlide ? -0.18 : -0.22, isPistolSlide ? -0.16 : -0.18);
     chgMesh.add(chgHandGrip);
@@ -3251,8 +3587,11 @@
     const barrelsNode = vm.activeWeaponMesh.getObjectByName("barrels");
     const leverNode = vm.activeWeaponMesh.getObjectByName("lever");
     const trigNode = vm.activeWeaponMesh.getObjectByName("trigger");
-    if (!trigNode || (!boltNode && !slideNode && !cylNode && !pumpNode && !barrelsNode)) {
+    if ((!trigNode && !barrelsNode) || (!boltNode && !slideNode && !cylNode && !pumpNode && !barrelsNode)) {
       bundle.splitParts = null;
+      return null;
+    }
+    if (entry && entry.file && vm.activeWeaponMesh.name && vm.activeWeaponMesh.name.indexOf("fppRawWeapon_") === 0 && vm.activeWeaponMesh.name !== "fppRawWeapon_" + entry.file) {
       return null;
     }
     const ms = resolveSplitSpec(entry) || SPLIT_MODEL_SPECS.assault_rifle_2;
@@ -3285,20 +3624,32 @@
       portParent.add(portGrip);
     }
 
-    // Procedural sniper brass bullets strip attached to top of real magazine node
+    // Procedural sniper brass bullets strip attached to top feed lips of real magazine node
     let bulletsStrip = null;
     if (magNode && ms.kind === "sniper" && T.Group && T.Mesh && T.CylinderGeometry) {
       bulletsStrip = magNode.getObjectByName("__sniperBulletsStrip");
       if (!bulletsStrip) {
         bulletsStrip = new T.Group();
         bulletsStrip.name = "__sniperBulletsStrip";
-        const bMat = bundle.brassMat || new T.MeshStandardMaterial({ color: 14198862, roughness: 0.25, metalness: 0.88, flatShading: true });
+        const bMat = new T.MeshStandardMaterial({ color: 16041008, roughness: 0.22, metalness: 0.86, emissive: 3351040, emissiveIntensity: 0.35, flatShading: false });
+        const tipMat = new T.MeshStandardMaterial({ color: 13269558, roughness: 0.26, metalness: 0.82, emissive: 2627072, emissiveIntensity: 0.25, flatShading: false });
+        const topZ = typeof ms.magTopZ === "number" ? ms.magTopZ : 0.00075;
         for (let bi = 0; bi < 3; bi++) {
-          const rnd = new T.Mesh(new T.CylinderGeometry(0.00024, 0.00028, 0.0036, 8), bMat);
-          rnd.rotation.z = Math.PI * 0.5;
-          rnd.position.set(0.0001, (bi - 1) * 0.00018, 0.00035 + bi * 0.00008);
-          rnd.frustumCulled = false;
-          bulletsStrip.add(rnd);
+          const rGrp = new T.Group();
+          const casing = new T.Mesh(new T.CylinderGeometry(0.00032, 0.00036, 0.0031, 10), bMat);
+          casing.rotation.z = Math.PI * 0.5;
+          casing.position.x = -0.0005;
+          casing.frustumCulled = false;
+          rGrp.add(casing);
+          if (T.ConeGeometry) {
+            const tip = new T.Mesh(new T.ConeGeometry(0.00032, 0.0014, 10), tipMat);
+            tip.rotation.z = -Math.PI * 0.5;
+            tip.position.x = 0.0017;
+            tip.frustumCulled = false;
+            rGrp.add(tip);
+          }
+          rGrp.position.set(0.00005, (bi - 1) * 0.00024, topZ + (bi === 1 ? 0.00024 : 0.00006));
+          bulletsStrip.add(rGrp);
         }
         bulletsStrip.visible = false;
         magNode.add(bulletsStrip);
@@ -3324,6 +3675,124 @@
       }
     }
 
+    // Procedural gleaming brass 9mm cartridge ejected out of SMG open bolt during inspect
+    // IMPORTANT: Attach to boltNode.parent (SubmachineGun_2/3 node) so it inherits the GLB 100x scale & -90°X rotation!
+    let ejectBullet = null;
+    let ejectBulletTarget = null;
+    if (ms.kind === "smg" && boltNode && T.Group && T.Mesh && T.CylinderGeometry) {
+      const ejectParent = boltNode.parent || vm.activeWeaponMesh;
+      ejectBullet = ejectParent.getObjectByName("__smgEjectRound");
+      ejectBulletTarget = ejectParent.getObjectByName("__smgEjectRoundTarget");
+      if (!ejectBullet) {
+        ejectBullet = new T.Group();
+        ejectBullet.name = "__smgEjectRound";
+        const bMat = new T.MeshStandardMaterial({ color: 16436272, roughness: 0.18, metalness: 0.88, emissive: 4729600, emissiveIntensity: 0.55, flatShading: false });
+        const tipMat = new T.MeshStandardMaterial({ color: 14915644, roughness: 0.22, metalness: 0.85, emissive: 3611904, emissiveIntensity: 0.35, flatShading: false });
+        const casing = new T.Mesh(new T.CylinderGeometry(0.00058, 0.00062, 0.0034, 12), bMat);
+        casing.rotation.z = Math.PI * 0.5;
+        casing.position.x = -0.0006;
+        casing.frustumCulled = false;
+        ejectBullet.add(casing);
+        if (T.ConeGeometry) {
+          const tip = new T.Mesh(new T.ConeGeometry(0.00058, 0.0018, 12), tipMat);
+          tip.rotation.z = -Math.PI * 0.5;
+          tip.position.x = 0.00195;
+          tip.frustumCulled = false;
+          ejectBullet.add(tip);
+        }
+        ejectBullet.visible = false;
+        ejectParent.add(ejectBullet);
+      }
+      if (!ejectBulletTarget) {
+        ejectBulletTarget = new T.Object3D();
+        ejectBulletTarget.name = "__smgEjectRoundTarget";
+        ejectParent.add(ejectBulletTarget);
+      }
+    }
+
+    // Procedural break-action 12ga shotgun props attached to Shotgun_SawedOff (inherits 100x scale & -90°X rotation)
+    let breakEjectShell = null;
+    let breakLoadShell = null;
+    let breakLoadShellTarget = null;
+    let breakChamberRim = null;
+    let breakSmokeGroup = null;
+    if (ms.kind === "shotgun_break" && barrelsNode && T.Group && T.Mesh && T.CylinderGeometry) {
+      const sgParent = barrelsNode.parent || vm.activeWeaponMesh;
+      const make12gaShell = (name, isSpent) => {
+        const g = new T.Group();
+        g.name = name;
+        const hullMat = new T.MeshStandardMaterial({ color: isSpent ? 13771550 : 15082270, roughness: 0.28, metalness: 0.08, emissive: isSpent ? 3145728 : 4194304, emissiveIntensity: 0.34, flatShading: false });
+        const brassMat = new T.MeshStandardMaterial({ color: 16040504, roughness: 0.18, metalness: 0.90, emissive: 5255680, emissiveIntensity: 0.48, flatShading: false });
+        const hull = new T.Mesh(new T.CylinderGeometry(0.00122, 0.00122, 0.0046, 16), hullMat);
+        hull.rotation.z = Math.PI * 0.5;
+        hull.position.x = 0.0019;
+        hull.frustumCulled = false;
+        g.add(hull);
+        const rim = new T.Mesh(new T.CylinderGeometry(0.00134, 0.00134, 0.00155, 16), brassMat);
+        rim.rotation.z = Math.PI * 0.5;
+        rim.position.x = -0.00058;
+        rim.frustumCulled = false;
+        g.add(rim);
+        const lip = new T.Mesh(new T.CylinderGeometry(0.00148, 0.00148, 0.00028, 16), brassMat);
+        lip.rotation.z = Math.PI * 0.5;
+        lip.position.x = -0.00128;
+        lip.frustumCulled = false;
+        g.add(lip);
+        g.visible = false;
+        return g;
+      };
+      breakEjectShell = sgParent.getObjectByName("__sgBreakEjectShell");
+      if (!breakEjectShell) {
+        breakEjectShell = make12gaShell("__sgBreakEjectShell", true);
+        sgParent.add(breakEjectShell);
+      }
+      breakLoadShell = sgParent.getObjectByName("__sgBreakLoadShell");
+      if (!breakLoadShell) {
+        breakLoadShell = make12gaShell("__sgBreakLoadShell", false);
+        sgParent.add(breakLoadShell);
+      }
+      breakLoadShellTarget = sgParent.getObjectByName("__sgBreakLoadShellTarget");
+      if (!breakLoadShellTarget) {
+        breakLoadShellTarget = new T.Object3D();
+        breakLoadShellTarget.name = "__sgBreakLoadShellTarget";
+        sgParent.add(breakLoadShellTarget);
+      }
+      breakChamberRim = barrelsNode.getObjectByName("__sgBreakChamberRim");
+      if (!breakChamberRim) {
+        breakChamberRim = new T.Group();
+        breakChamberRim.name = "__sgBreakChamberRim";
+        const brassMat = new T.MeshStandardMaterial({ color: 15712842, roughness: 0.20, metalness: 0.86, emissive: 8018960, emissiveIntensity: 0.58, flatShading: false });
+        const primerMat = new T.MeshStandardMaterial({ color: 7237230, roughness: 0.35, metalness: 0.65, flatShading: false });
+        const disc = new T.Mesh(new T.CylinderGeometry(0.00096, 0.00096, 0.00032, 16), brassMat);
+        disc.rotation.z = Math.PI * 0.5;
+        disc.frustumCulled = false;
+        breakChamberRim.add(disc);
+        const pr = new T.Mesh(new T.CylinderGeometry(0.00028, 0.00028, 0.00038, 12), primerMat);
+        pr.rotation.z = Math.PI * 0.5;
+        pr.position.x = -0.00018;
+        pr.frustumCulled = false;
+        breakChamberRim.add(pr);
+        // Sit proud on the camera-facing rear breech face (x=0.0, +Y near side)
+        breakChamberRim.position.set(-0.00034, 0.00090, 0.00215);
+        breakChamberRim.visible = false;
+        barrelsNode.add(breakChamberRim);
+      }
+      breakSmokeGroup = sgParent.getObjectByName("__sgBreakSmoke");
+      if (!breakSmokeGroup && T.SphereGeometry) {
+        breakSmokeGroup = new T.Group();
+        breakSmokeGroup.name = "__sgBreakSmoke";
+        for (let si = 0; si < 3; si++) {
+          const sMat = new T.MeshBasicMaterial({ color: 15659768, transparent: true, opacity: 0.0, depthWrite: false });
+          const puff = new T.Mesh(new T.SphereGeometry(0.0015 + si * 0.00060, 10, 8), sMat);
+          puff.frustumCulled = false;
+          puff.userData = { idx: si };
+          breakSmokeGroup.add(puff);
+        }
+        breakSmokeGroup.visible = false;
+        sgParent.add(breakSmokeGroup);
+      }
+    }
+
     const sp = {
       meshRef: vm.activeWeaponMesh,
       spec: ms,
@@ -3340,6 +3809,13 @@
       trigger: snapshotPose(trigNode),
       bulletsStrip,
       pistolBarrel,
+      ejectBullet,
+      ejectBulletTarget,
+      breakEjectShell,
+      breakLoadShell,
+      breakLoadShellTarget,
+      breakChamberRim,
+      breakSmokeGroup,
       magGrip,
       boltGrip,
       portGrip
@@ -3359,6 +3835,14 @@
     restorePose(sp.barrels);
     restorePose(sp.lever);
     restorePose(sp.trigger);
+    if (sp.mag && sp.mag.node && sp.mag.node.scale) {
+      sp.mag.node.scale.set(1, 1, 1);
+    }
+    if (sp.ejectBullet) sp.ejectBullet.visible = false;
+    if (sp.breakEjectShell) sp.breakEjectShell.visible = false;
+    if (sp.breakLoadShell) sp.breakLoadShell.visible = false;
+    if (sp.breakChamberRim) sp.breakChamberRim.visible = false;
+    if (sp.breakSmokeGroup) sp.breakSmokeGroup.visible = false;
   }
 
   function cacheRestLeftArm(vm, cfg) {
@@ -3468,6 +3952,18 @@
           const target = isThumb ? 0.12 : (c <= 1 ? 0.44 : 0.34);
           deltaX = (-0.26 * (1 - st) + target * st) * bl;
           thumbZ = isThumb ? (0.16 * (1 - st) - 0.12 * st) * bl : 0;
+        } else if (mode === "breakOpen") {
+          // Wide open spread palm for sg_sawed pullback & barrel close (matching TARGET f08)
+          const openAmt = -0.62 * bl;
+          const reClose = bl < 1 && closeT > 0 ? staggeredFingerFactor(closeT, c) : 0;
+          deltaX = isThumb ? 0 : openAmt * (1 - reClose);
+          thumbZ = isThumb ? (0.42 * bl * (1 - reClose)) : 0;
+        } else if (mode === "breakPinch") {
+          // Gentle side-pinch for sg_sawed fresh 12ga shell (keeps bright red hull & brass rim unobstructed)
+          const st = staggeredFingerFactor(closeT, c);
+          const target = isThumb ? 0.06 : (c === 3 ? 0.04 : (c === 2 ? -0.10 : -0.22));
+          deltaX = (-0.34 * (1 - st) + target * st) * bl;
+          thumbZ = isThumb ? (0.24 * (1 - st) - 0.06 * st) * bl : 0;
         } else if (mode === "flex") {
           const ph = typeof rs.leftFingerFlexPhase === "number" ? rs.leftFingerFlexPhase : 0;
           const wave = Math.sin(ph - c * 0.78);
@@ -3633,11 +4129,43 @@
       } else if (m === "magwell" || m === "pouch" || m === "shellPort") {
         _fqTmp.setFromAxisAngle(_fAxisZ, -0.50 * bl);
         hL.quaternion.multiply(_fqTmp).normalize();
+      } else if (m === "magPalm") {
+        // Cradle detached magazine upward facing player so flips stay cleanly in palm
+        _fqTmp.setFromAxisAngle(_fAxisZ, -0.45 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisY, 0.42 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisX, -0.28 * bl);
+        hL.quaternion.multiply(_fqTmp).normalize();
+      } else if (m === "bulletCatch") {
+        // Roll wrist outward so the inner open palm faces upward/camera to cradle and present the brass round clearly
+        _fqTmp.setFromAxisAngle(_fAxisZ, -0.35 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisY, -1.65 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisX, 0.32 * bl);
+        hL.quaternion.multiply(_fqTmp).normalize();
+      } else if (m === "breakPalmOpen") {
+        // Turn open palm cleanly toward the closing breech/right side (matching TARGET f08)
+        _fqTmp.setFromAxisAngle(_fAxisZ, -0.45 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisY, 0.85 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisX, -0.12 * bl);
+        hL.quaternion.multiply(_fqTmp).normalize();
       } else if (m === "palmShow") {
         // Turn palm open toward player so flexing fingers are clearly readable
         _fqTmp.setFromAxisAngle(_fAxisZ, -0.55 * bl);
         hL.quaternion.multiply(_fqTmp);
         _fqTmp.setFromAxisAngle(_fAxisY, 0.55 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisX, -0.22 * bl);
+        hL.quaternion.multiply(_fqTmp).normalize();
+      } else if (m === "breakShellLoad") {
+        // Side-pinch pose holding large horizontal/diagonal 12ga shell cleanly left of open breech
+        _fqTmp.setFromAxisAngle(_fAxisZ, -0.35 * bl);
+        hL.quaternion.multiply(_fqTmp);
+        _fqTmp.setFromAxisAngle(_fAxisY, 0.72 * bl);
         hL.quaternion.multiply(_fqTmp);
         _fqTmp.setFromAxisAngle(_fAxisX, -0.22 * bl);
         hL.quaternion.multiply(_fqTmp).normalize();
@@ -3849,10 +4377,10 @@
         sp.pump.node.position.set(sp.pump.pos[0] + pTravel, sp.pump.pos[1], sp.pump.pos[2]);
       }
 
-      // 6. Break-action double-barrel hinge & top lever
+      // 6. Break-action double-barrel hinge & top lever (wide ~64° break matching video!)
       if (sp.barrels && barrelBreakNorm > 0.002 && initFingerMath(T) && _fAxisY && _fqTmp && _fqRest) {
         _fqRest.set(sp.barrels.quat[0], sp.barrels.quat[1], sp.barrels.quat[2], sp.barrels.quat[3]);
-        _fqTmp.setFromAxisAngle(_fAxisY, barrelBreakNorm * 0.52);
+        _fqTmp.setFromAxisAngle(_fAxisY, barrelBreakNorm * 1.12);
         sp.barrels.node.quaternion.copy(_fqRest).multiply(_fqTmp).normalize();
       }
       if (sp.lever && leverTurnNorm > 0.002 && initFingerMath(T) && _fAxisZ && _fqTmp && _fqRest) {
@@ -3872,7 +4400,7 @@
       if (sp.mag) {
         const hideSpeedOrShell = ms.kind === "revolver" || ms.kind === "shotgun_pump" || ms.kind === "shotgun_break";
         if (hideSpeedOrShell) {
-          sp.mag.node.visible = !!(rs && rs.magVisible);
+          sp.mag.node.visible = !!(rs && rs.magVisible && !rs.breakUseSplitShells);
           if (sp.mag.node.visible) {
             const ml = rs.magLocalOffset || { x: 0, y: 0, z: 0 };
             sp.mag.node.position.set(sp.mag.pos[0] + ml.x, sp.mag.pos[1] + ml.y, sp.mag.pos[2] + ml.z);
@@ -3883,11 +4411,82 @@
           const ml = rs.magLocalOffset || { x: 0, y: 0, z: 0 };
           sp.mag.node.position.set(sp.mag.pos[0] + ml.x, sp.mag.pos[1] + ml.y, sp.mag.pos[2] + ml.z);
           sp.mag.node.rotation.set(rs.magLocalRotX || 0, rs.magLocalRotY || 0, rs.magLocalRotZ || 0, "YXZ");
+          if (sp.mag.node.scale && typeof rs.magScaleMult === "number" && rs.magScaleMult > 0) {
+            sp.mag.node.scale.setScalar(rs.magScaleMult);
+          }
         }
       }
       // 9. Procedural sniper brass bullets strip visibility
       if (sp.bulletsStrip) {
         sp.bulletsStrip.visible = !!(rs && rs.showBullets);
+      }
+      // 9b. Procedural SMG ejected brass round flying out of open bolt & caught in hand
+      if (sp.ejectBullet && sp.bolt) {
+        if (rs && rs.ejectBulletVisible && rs.ejectBulletRaw) {
+          const er = rs.ejectBulletRaw;
+          const rr = rs.ejectBulletRot || { x: 0, y: 0, z: 0 };
+          sp.ejectBullet.visible = true;
+          sp.ejectBullet.position.set(sp.bolt.pos[0] + er.x, sp.bolt.pos[1] + er.y, sp.bolt.pos[2] + er.z);
+          sp.ejectBullet.rotation.set(rr.x, rr.y, rr.z, "YXZ");
+          if (sp.ejectBulletTarget) {
+            sp.ejectBulletTarget.position.set(sp.bolt.pos[0] + er.x, sp.bolt.pos[1] + er.y, sp.bolt.pos[2] + er.z);
+          }
+        } else {
+          sp.ejectBullet.visible = false;
+        }
+      }
+      // 9c. Procedural break-action 12ga shotgun ejected spent shell, fresh load shell, brass chamber rim & soft breech smoke
+      if (sp.barrels && ms.kind === "shotgun_break") {
+        const bp = sp.barrels.pos;
+        if (sp.breakEjectShell) {
+          if (rs && rs.breakEjectVisible && rs.breakEjectPos) {
+            const ep = rs.breakEjectPos;
+            const er = rs.breakEjectRot || { x: 0, y: 0, z: 0 };
+            sp.breakEjectShell.visible = true;
+            sp.breakEjectShell.position.set(bp[0] + ep.x, bp[1] + ep.y, bp[2] + ep.z);
+            sp.breakEjectShell.rotation.set(er.x, er.y, er.z, "YXZ");
+          } else {
+            sp.breakEjectShell.visible = false;
+          }
+        }
+        if (sp.breakLoadShell) {
+          if (rs && rs.breakLoadVisible && rs.breakLoadPos) {
+            const lp = rs.breakLoadPos;
+            const lr = rs.breakLoadRot || { x: 0, y: 0, z: 0 };
+            sp.breakLoadShell.visible = true;
+            sp.breakLoadShell.position.set(bp[0] + lp.x, bp[1] + lp.y, bp[2] + lp.z);
+            sp.breakLoadShell.rotation.set(lr.x, lr.y, lr.z, "YXZ");
+            if (sp.breakLoadShellTarget) {
+              sp.breakLoadShellTarget.position.set(bp[0] + lp.x, bp[1] + lp.y, bp[2] + lp.z);
+            }
+          } else {
+            sp.breakLoadShell.visible = false;
+          }
+        }
+        if (sp.breakChamberRim) {
+          sp.breakChamberRim.visible = !!(rs && rs.breakChamberRimVisible);
+        }
+        if (sp.breakSmokeGroup) {
+          const sa = rs && typeof rs.breakSmokeAlpha === "number" ? rs.breakSmokeAlpha : 0;
+          if (sa > 0.01) {
+            const spg = rs.breakSmokeProg || 0;
+            sp.breakSmokeGroup.visible = true;
+            for (let si = 0; si < sp.breakSmokeGroup.children.length; si++) {
+              const puff = sp.breakSmokeGroup.children[si];
+              const phase = (spg + si * 0.22) % 1.0;
+              puff.position.set(
+                bp[0] - 0.0005 - phase * 0.0018,
+                bp[1] - 0.0006 - phase * 0.0042 + (si - 1) * 0.0008,
+                bp[2] + 0.0028 + phase * 0.0072
+              );
+              const sc = 0.60 + phase * 1.45;
+              puff.scale.setScalar(sc);
+              if (puff.material) puff.material.opacity = sa * (1 - phase * 0.90);
+            }
+          } else {
+            sp.breakSmokeGroup.visible = false;
+          }
+        }
       }
       // 10. Real THREE.Group trigger-guard pivot for pistol inspect spin & pistol draw flip (rotates strictly around +Z normal to pistol side face).
       //     Always restore mesh back to its normal parent (fppWeaponWrapper) when inactive or cancelled.
@@ -3927,7 +4526,7 @@
         }
       }
     } else {
-      bundle.chgMesh.visible = !bundle.isShotgun;
+      bundle.chgMesh.visible = false;
       bundle.chgMesh.position.set(bundle.chgTravelRaw[0] * pullNorm, bundle.chgTravelRaw[1] * pullNorm, bundle.chgTravelRaw[2] * pullNorm);
       if (bundle.isShotgun) {
         bundle.magGroup.visible = false;
@@ -3978,10 +4577,26 @@
       const mode = rs.leftHandMode || "rest";
       vm._leftHandIkMode = mode;
       let handled = false;
-      if (mode === "magwell" || mode === "pouch") {
+      if (mode === "magwell" || mode === "pouch" || mode === "magPalm") {
         if (hasSplit) sp.magGrip.getWorldPosition(_v5);
         else if (bundle.magGroup.visible) bundle.magHandGrip.getWorldPosition(_v5);
         else bundle.magAnchor.getWorldPosition(_v5);
+        if (mode === "magPalm" && vm.fppMotionGroup && _v4 && _q3) {
+          _v4.set(-0.014, -0.042, 0.018);
+          vm.fppMotionGroup.getWorldQuaternion(_q3);
+          _v4.applyQuaternion(_q3);
+          _v5.add(_v4);
+        }
+        handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
+      } else if (mode === "bulletCatch" && hasSplit && sp.ejectBulletTarget) {
+        sp.ejectBulletTarget.getWorldPosition(_v5);
+        if (vm.fppMotionGroup && _v4 && _q3) {
+          // Place wrist lower-left and slightly behind bullet so the golden round rests visibly in front of the open palm
+          _v4.set(-0.008, -0.072, -0.022);
+          vm.fppMotionGroup.getWorldQuaternion(_q3);
+          _v4.applyQuaternion(_q3);
+          _v5.add(_v4);
+        }
         handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
       } else if (mode === "shellPort") {
         if (hasSplit) sp.portGrip.getWorldPosition(_v5);
@@ -4000,6 +4615,21 @@
           _v4.applyQuaternion(_q3);
           _v5.add(_v4);
         }
+        handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
+      } else if (mode === "breakShellLoad" && hasSplit && sp.breakLoadShellTarget) {
+        sp.breakLoadShellTarget.getWorldPosition(_v5);
+        if (vm.fppMotionGroup && _v4 && _q3) {
+          // Place wrist lower-left and slightly away so the gloved hand presents the fresh shell cleanly at TARGET scale
+          _v4.set(-0.022, -0.068, -0.056);
+          vm.fppMotionGroup.getWorldQuaternion(_q3);
+          _v4.applyQuaternion(_q3);
+          _v5.add(_v4);
+        }
+        handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
+      } else if (mode === "breakPalmOpen") {
+        // Open spread hand cleanly lower-left separated from the gun (matching TARGET f08)
+        _v5.set(-0.20, -0.27, -0.44);
+        if (vm.fppMotionGroup) _v5.applyMatrix4(vm.fppMotionGroup.matrixWorld);
         handled = applyLeftArmIk(vm, _v5, rs.leftHandBlend, T);
       } else if (mode === "palmShow") {
         // Place open palm clearly in lower front-left of camera so it never crowds the lens
@@ -4043,10 +4673,26 @@
       restoreRestRightArm(vm);
     }
 
-    if (hasSplit) {
+    if (hasSplit || (rs && (rs.leftFingerMode === "breakOpen" || rs.leftFingerMode === "breakPinch"))) {
       applyFingerArticulation(vm, rs, fa, T);
     } else {
       restoreRestFingers(vm);
+    }
+
+    // Lock sg_sawed fresh 12ga shell straight onto the live index/thumb pinch midpoint while held/approaching
+    if (hasSplit && sp.breakLoadShell && rs && rs.breakLoadVisible && (rs.breakLoadPinchBlend || 0) > 0.01 && vm.fppRigGroup && sp.breakLoadShell.parent && initMath(T) && _v3 && _v4 && _v5) {
+      const idxB = vm.fppRigGroup.getObjectByName("DEF-f_index02L") || vm.fppRigGroup.getObjectByName("DEF-f_index01L");
+      const thmB = vm.fppRigGroup.getObjectByName("DEF-thumb02L") || vm.fppRigGroup.getObjectByName("DEF-thumb01L");
+      if (idxB && thmB) {
+        idxB.getWorldPosition(_v3);
+        thmB.getWorldPosition(_v4);
+        _v5.copy(_v3).add(_v4).multiplyScalar(0.5);
+        // Convert live pinch world midpoint into Shotgun_SawedOff parent local space
+        sp.breakLoadShell.parent.updateMatrixWorld(true);
+        sp.breakLoadShell.parent.worldToLocal(_v5);
+        const pb = clamp01(rs.breakLoadPinchBlend);
+        sp.breakLoadShell.position.lerp(_v5, pb);
+      }
     }
 
     const animSummary = {

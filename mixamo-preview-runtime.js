@@ -204,12 +204,12 @@
   var _liveDraftOverride = null;
   var _tunerStateChangedCb = null;
   var _buildInfo = {
-    version: 'v1.6.12',
-    label: 'Phase 1: Pistol Draw, Standing Spin & Sprint Slide-Check',
-    buildTime: '2026-12-30T21:40:00Z',
-    buildDisplay: '2026-12-30 21:40 UTC',
-    buildStamp: '20261230-2140Z',
-    zipFilename: 'polygun-tactical-ops-v1.6.12-20261230-2140Z.zip',
+    version: 'v1.6.20',
+    label: 'Sawed-Off Reload Target Match + GLB Cache Bump',
+    buildTime: '2026-12-31T12:20:00Z',
+    buildDisplay: '2026-12-31 12:20 UTC',
+    buildStamp: '20261231-1220Z',
+    zipFilename: 'polygun-tactical-ops-v1.6.20-20261231-1220Z.zip',
   };
 
   function httpNoCacheSuffix() {

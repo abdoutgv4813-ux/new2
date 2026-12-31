@@ -137,7 +137,7 @@ test('Inspect showcases prompt-faithful mechanics and exact durations across eve
     ['ar', 'ar_2', 4.0],
     ['pistol', 'pst_std', 3.5],
     ['revolver', 'rev_cannon', 4.0],
-    ['smg', 'smg_2', 3.6],
+    ['smg', 'smg_2', 5.2],
     ['bullpup', 'bullpup_1', 4.0],
     ['shotgun', 'sg_pump', 5.5],
     ['shotgun_break', 'sg_sawed', 4.6],
@@ -205,6 +205,13 @@ test('Inspect showcases prompt-faithful mechanics and exact durations across eve
       assert.ok(sawPalmShow && sawFingerFlex, `${cid} inspect must flex fingers and show open palm`);
     } else if (prof === 'smg') {
       assert.ok(maxMag > 0.1 && maxCharge > 0.8, `${cid} SMG inspect must drop mag and cycle bolt`);
+      let sawEject = false, sawCatch = false;
+      for (let i = 0; i <= N; i++) {
+        const ss = wa.sampleInspect('smg', cid, i / N);
+        if (ss.ejectBulletVisible) sawEject = true;
+        if (ss.stage === 'catchBullet') sawCatch = true;
+      }
+      assert.ok(sawEject && sawCatch, `${cid} SMG inspect must eject brass bullet from bolt and catch it`);
     } else    if (prof === 'pistol') {
       assert.ok(maxSpin >= Math.PI * 5.99, `${cid} pistol inspect must spin full 3 turns (1080 deg)`);
       let maxPivot = 0, maxOpen = 0, maxIdx = 0, sawZAxis = false;
@@ -340,7 +347,7 @@ test('Draw and inspect sound cues emit synthesized Web Audio mechanism cues', ()
   const cases = [
     ['ar', 'ar_2', ['bolt_back', 'bolt_forward'], ['mag_out', 'mag_in']],
     ['ar', 'ar_x', ['bolt_back', 'bolt_forward'], ['mag_out', 'mag_in']],
-    ['smg', 'smg_2', ['bolt_back', 'bolt_forward'], ['mag_out', 'mag_in', 'charge_pull', 'charge_release']],
+    ['smg', 'smg_2', ['bolt_back', 'bolt_forward'], ['mag_out', 'charge_pull', 'catch', 'mag_in', 'charge_release']],
     ['pistol', 'pst_std', ['spin', 'slide_back', 'slide_forward'], ['spin_1', 'spin_2', 'spin_3', 'catch']],
     ['revolver', 'rev_mk1', ['draw'], ['charge_pull', 'charge_release']],
     ['sniper', 'sn_1', ['bolt_back', 'bolt_forward'], ['mag_out', 'mag_in']],
