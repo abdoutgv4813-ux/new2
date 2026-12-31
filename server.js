@@ -42,7 +42,7 @@ function readBuildInfo() {
   try {
     const raw = fs.readFileSync(BUILD_INFO_PATH, 'utf8');
     const parsed = JSON.parse(raw);
-    const version = String(parsed.version || 'v1.6.12').replace(/[^a-zA-Z0-9._-]/g, '');
+    const version = String(parsed.version || 'v1.6.21').replace(/[^a-zA-Z0-9._-]/g, '');
     const buildTime = String(parsed.buildTime || new Date().toISOString());
     const buildDisplay = String(parsed.buildDisplay || buildTime.replace('T', ' ').slice(0, 16) + ' UTC');
     const buildStamp = String(parsed.buildStamp || buildTime.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z').slice(0, 14)).replace(/[^a-zA-Z0-9._-]/g, '');
@@ -53,12 +53,12 @@ function readBuildInfo() {
     const now = new Date().toISOString();
     const stamp = now.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z').slice(0, 14);
     return {
-      version: 'v1.6.12',
-      label: 'Phase 1: Pistol Draw, Standing Spin & Sprint Slide-Check',
+      version: 'v1.6.21',
+      label: 'Sawed-Off Reload Round 2 Fixes',
       buildTime: now,
       buildDisplay: now.replace('T', ' ').slice(0, 16) + ' UTC',
       buildStamp: stamp,
-      zipFilename: `polygun-tactical-ops-v1.6.12-${stamp}.zip`,
+      zipFilename: `polygun-tactical-ops-v1.6.21-${stamp}.zip`,
     };
   }
 }

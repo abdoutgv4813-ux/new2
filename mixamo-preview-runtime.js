@@ -204,12 +204,12 @@
   var _liveDraftOverride = null;
   var _tunerStateChangedCb = null;
   var _buildInfo = {
-    version: 'v1.6.20',
-    label: 'Sawed-Off Reload Target Match + GLB Cache Bump',
-    buildTime: '2026-12-31T12:20:00Z',
-    buildDisplay: '2026-12-31 12:20 UTC',
-    buildStamp: '20261231-1220Z',
-    zipFilename: 'polygun-tactical-ops-v1.6.20-20261231-1220Z.zip',
+    version: 'v1.6.21',
+    label: 'Sawed-Off Reload Round 2 Fixes',
+    buildTime: '2026-12-31T13:40:00Z',
+    buildDisplay: '2026-12-31 13:40 UTC',
+    buildStamp: '20261231-1340Z',
+    zipFilename: 'polygun-tactical-ops-v1.6.21-20261231-1340Z.zip',
   };
 
   function httpNoCacheSuffix() {
@@ -1091,9 +1091,9 @@
     var btnDbg = makeBtn('DBG: OFF', 'rgba(71,85,105,0.85)');
     var btnShots = makeBtn('SHOTS', 'rgba(139,92,246,0.92)');
     var btnVid = makeBtn('VIDEO', 'rgba(245,158,11,0.95)');
-    var btnZip = makeBtn('DOWNLOAD ZIP', 'rgba(16,185,129,0.96)');
+    var btnZip = makeBtn('DOWNLOAD ZIP (' + _buildInfo.version + ')', 'rgba(16,185,129,0.96)');
     btnZip.id = 'mixamo-download-zip-btn';
-    btnZip.title = 'Download live ZIP built from current project files';
+    btnZip.title = 'Download live full game ZIP: ' + _buildInfo.zipFilename;
 
     // Version & build time badge displayed cleanly on the main menu (title screen)
     var versionBadge = document.createElement('div');
@@ -1121,6 +1121,9 @@
         versionBadge.style.color = '#e2e8f0';
       }
       versionBadge.textContent = _buildInfo.version + ' · ' + _buildInfo.buildDisplay + ' · ' + animLabel;
+      if (!_zipBusy) {
+        btnZip.textContent = 'DOWNLOAD ZIP (' + _buildInfo.version + ')';
+      }
       btnZip.title = 'Download live full game ZIP: ' + _buildInfo.zipFilename;
     }
     _refreshBadgeCb = refreshBuildBadge;
@@ -1961,12 +1964,12 @@
           btnZip.style.background = 'rgba(34,197,94,0.96)';
           _zipBusy = false;
           setTimeout(function () {
-            btnZip.textContent = 'DOWNLOAD ZIP';
+            btnZip.textContent = 'DOWNLOAD ZIP (' + _buildInfo.version + ')';
             btnZip.style.background = 'rgba(16,185,129,0.96)';
           }, 4000);
         })
         .catch(function (err) {
-          btnZip.textContent = 'DOWNLOAD ZIP';
+          btnZip.textContent = 'DOWNLOAD ZIP (' + _buildInfo.version + ')';
           btnZip.style.background = 'rgba(16,185,129,0.96)';
           _zipBusy = false;
           var directUrl = new URL('./api/download-zip', window.location.href).href;
